@@ -28,7 +28,8 @@ HEEM is source-available. Install it through a HACS **custom repository**. The n
 ## What you can do
 
 - Open a room from the sidebar or the phone dock. HEEM builds rooms from your Home Assistant areas and respects manual overrides.
-- Tap a light to switch it or hold to open its native controls. Tap other devices for details. Door contacts display status only.
+- Drag to sort your devices in **⋯ → Einstellungen**.
+- Swipe a lit dimmable tile to adjust brightness, tap to switch it or hold to open its native controls. Tap other devices for details. Door contacts display status only.
 - Check temperatures, open contacts and warnings from the top row. A missing contact is flagged as unknown.
 - Pin camera previews, then expand a feed to request live video. Streaming requires a compatible camera and Home Assistant setup.
 - Choose **Classic**, **Hybrid** or **Liquid Glass** in **⋯ → Darstellung**. Each browser remembers the theme for the current Home Assistant user. Select **Abend** for the sunset look above.
@@ -38,22 +39,36 @@ HEEM is source-available. Install it through a HACS **custom repository**. The n
 1. Open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
 2. Search for **HEEM Dashboard Strategy** and download the latest release.
 3. Check **Settings → Dashboards → ⋮ → Resources**. If the HEEM module is missing, add `/hacsfiles/ha-heem/ha-heem.js` as a JavaScript module. Keep an existing HACS version parameter. Use only one copy of the resource.
-4. Reload the frontend. Create a new empty dashboard. Open **Edit dashboard → ⋮ → Raw configuration editor** and paste the block below as the entire configuration. Save and reload.
+4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Einstellungen** as an administrator. Keep the existing dashboard.
+5. For a new installation, open **Settings → Dashboards → Add dashboard** and choose **HEEM** under community dashboards when available. Create the dashboard, open it, then use **⋯ → Einstellungen**.
 
-```yaml
-strategy:
-  type: custom:heem
-  title: HEEM
-  default_theme: hybrid
-  appearance: auto
-  discover: true
-```
-
-**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/releases/latest/download/ha-heem.js), place it in `/config/www/ha-heem.js`, register `/local/ha-heem.js?v=1.0.1` as a JavaScript module and continue from step 4. Restart Home Assistant if you just created the www directory.
+**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/releases/latest/download/ha-heem.js), place it in `/config/www/ha-heem.js`, register `/local/ha-heem.js?v=1.1.0` as a JavaScript module and continue from step 4. Restart Home Assistant if you just created the www directory.
 
 ## Configure your home
 
-Start with discovery, then add only the overrides you need under `strategy`. Replace the fictional IDs below with your own. The first two cameras appear on the home screen. The **Kameras** page shows every configured feed.
+Open **⋯ → Einstellungen** in HEEM. Choose **Speichern** to save changes to the current Home Assistant dashboard for everyone who uses it. **Abbrechen** discards your draft. The same form is available from the native strategy editor on supported Home Assistant versions. Use Home Assistant’s save button there.
+
+| In HEEM | What you can change |
+| --- | --- |
+| Allgemein | Set the title, default design, background, weather entity, automatic area discovery and local preference key. Personal appearance choices in **⋯** still take priority. |
+| Startseite | Drag sections into position or hide them. The overview with warnings stays available. |
+| Favoriten | Select **Entität hinzufügen**, search by name or entity ID and choose a result. Edit the display name directly. Clear the list to hide it or restore automatic suggestions. |
+| Räume | Add a room or tap a room name to edit its icon, aliases and devices. Dragging devices enables your custom order across device types. Turn it off to group by type again. |
+| Kameras, Personen, Kalender, Technik | Pick entities, edit names and arrange them. The first two cameras appear on the home screen. Set camera preview mode and choose a sensor for the 24-hour history here. |
+| Türen & Fenster, Warnmelder | Review detected sensors or choose them individually. Removing a sensor makes that list manual. |
+| Ausgeblendet | Hide an entity across the entire dashboard. Remove it from this list to show it again. Hiding an entity does not change permissions. |
+
+Move rows by their grip, with the on-screen arrows or with ↑ and ↓ when the grip has focus. Changing a room’s device list pins the current entries. Discovery still adds new matching devices. Removing an entry from a room keeps it out of that room’s automatic suggestions.
+
+**Lights** · Tap to toggle. Hold to open Home Assistant controls. When a dimmable light is on, swipe horizontally across its tile to preview the brightness, then release to apply 1–100%. Use ← or → on a focused tile for five-point steps. Scroll vertically as usual.
+
+The settings page requires an administrator and a dashboard managed in the Home Assistant UI. HEEM checks for intervening edits before saving. If you see a conflict, reopen settings and review the current configuration. File-managed YAML dashboards remain read-only in HEEM.
+
+<details>
+<summary>Optional YAML example and fallback for older Home Assistant versions</summary>
+
+If your frontend does not show community dashboards, use a current Home Assistant version or create a separate empty dashboard and set its strategy once in the raw configuration editor. Only the first two lines below are required. Replace fictional IDs if using the full example. The in-dashboard settings page handles later changes on UI-managed dashboards.
+
 
 ```yaml
 strategy:
@@ -95,6 +110,8 @@ strategy:
 | `exclude` | List of entity IDs to omit, including explicit mappings. |
 | `camera_view` | `auto` for lighter previews or `live` for live requests on the grid. |
 | `storage_key` | Set a different value for each dashboard if you use multiple copies. |
+
+</details>
 
 ## Upgrades and troubleshooting
 

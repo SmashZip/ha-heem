@@ -1,5 +1,14 @@
 # HEEM changelog
 
+## v1.1.0 · Visual setup, ordering and light dimming
+
+- Added **⋯ → Einstellungen** for administrators and a native Home Assistant strategy editor. Existing configurations continue to work.
+- Search for devices, edit names, manage rooms, select cameras and sensors, and control discovery. Drag entities, rooms and home sections into order or use the arrow buttons.
+- Swipe across an active dimmable light tile to preview brightness and release to apply it. Tap and hold gestures remain available.
+- Check for intervening dashboard changes before saving and preserve unrelated configuration fields. File-managed dashboards remain read-only.
+- Added regression tests for ordering, brightness, storage guards and compatibility with existing configurations.
+
+
 ## v1.0.1 · Noncommercial terms
 
 - Added the HEEM Noncommercial License for the original release and this update. Noncommercial use, changes and free redistribution are allowed under the license. Commercial use is prohibited.

@@ -52,7 +52,7 @@ not liable for losses or damages arising from its use.
 
 Project: https://github.com/SmashZip/ha-heem
 */
-/* HEEM 1.0.1 | Home Assistant dashboard strategy + responsive panel
+/* HEEM 1.1.0 | Home Assistant dashboard strategy + responsive panel
  * Standalone ES module. All household configuration comes from Lovelace.
  */
 const CSS = `:host{display:block;width:100%;height:var(--zh-height,100dvh);container-type:inline-size;isolation:isolate;text-align:left}
@@ -183,6 +183,14 @@ dialog.full{width:min(97vw,125dvh);max-height:98dvh}
 dialog.full.edge{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;background:#050609}
 .edge article{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
 .edge .stream{width:min(100%,calc((100dvh - 135px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1.7778));border-radius:0;margin:auto;flex:none}
+dialog.settings{width:min(94vw,740px);border-radius:22px;overflow:hidden}
+.setup{margin-top:16px;padding:14px;width:100%;border-radius:16px;background:#ffffff14}
+.tile[data-dim]{position:relative;touch-action:pan-y pinch-zoom;cursor:ew-resize}
+.tile[data-dim]:active{transform:none}
+.track{position:absolute;height:4px;left:14%;right:14%;bottom:8px;background:#352a241f;border-radius:8px;pointer-events:none}
+.track:before,.track:after{content:'';position:absolute;left:0;top:0;width:var(--level);height:100%;border-radius:8px;background:#f39d17}
+.track:after{left:var(--level);width:9px;height:9px;top:50%;transform:translate(-50%,-50%);box-shadow:0 1px 3px #71410a44}
+.sliding .track{height:6px}.sliding .track:after{width:14px;height:14px}
 `;
 const list = o => Object.keys(o || {});
 const unique = a => [...new Set(a)];
@@ -205,9 +213,10 @@ const hazards = ['smoke','gas','carbon_monoxide','moisture','safety'];
 const hidden = e => e && (e.hidden_by || e.disabled_by || e.hidden || e.disabled);
 function generateModel(c,h) {
   const skip = new Set(c.exclude || []);
-  const copy = o => Object.fromEntries(Object.entries(o||{}).filter(([id])=>!skip.has(id)));
-  const rooms = (c.rooms||[]).map(r=>({...r,entities:copy(r.entities)}));
-  const cameras=copy(c.cameras), people=copy(c.people), technical=copy(c.technical), calendars=copy(c.calendars), favorites=copy(c.favorites);
+  const copy=(o,order=[])=>Object.fromEntries(unique([...order,...list(o)])
+    .filter(id=>Object.hasOwn(o||{},id)&&!skip.has(id)).map(id=>[id,o[id]]));
+  const rooms = (c.rooms||[]).map(r=>({...r,entities:copy(r.entities,r.entity_order)}));
+  const cameras=copy(c.cameras,c.entity_order?.cameras), people=copy(c.people,c.entity_order?.people), technical=copy(c.technical,c.entity_order?.technical), calendars=copy(c.calendars,c.entity_order?.calendars), favorites=copy(c.favorites,c.entity_order?.favorites);
   const known = new Set([...rooms.flatMap(r=>list(r.entities)),...list(technical),...list(cameras),...list(people),...list(calendars)]);
   const batteries={}, index=new Map();
   for(const a of Object.values(h.areas||{})){
@@ -224,7 +233,7 @@ function generateModel(c,h) {
     if(d==='binary_sensor' && ![...contacts,...hazards,'motion','occupancy','presence'].includes(attr.device_class))continue;
     const aid=reg?.area_id||h.devices?.[reg?.device_id]?.area_id;
     const area=h.areas?.[aid];
-    if(!area) continue;
+    if(!area||c.hidden_areas?.includes(aid)||index.get(aid)?.ignored?.includes(id)) continue;
     if(!index.has(aid)){
       const room={name:area.name,icon:area.icon||'mdi:home-outline',entities:{}};
       index.set(aid,room);rooms.push(room);
@@ -234,17 +243,329 @@ function generateModel(c,h) {
   const names=Object.assign({},...rooms.map(r=>r.entities),technical,cameras,people,calendars,batteries,favorites);
   const ids=list(names), roomIds=unique(rooms.flatMap(r=>list(r.entities)));
   const ofClass = cls=>roomIds.filter(id=>domain(id)==='binary_sensor'&&cls.includes(h.states[id]?.attributes.device_class));
-  const openings=unique([...(c.openings||[]),...ofClass(contacts)]).filter(id=>!skip.has(id));
-  const alarms=unique([...(c.alarms||[]),...ofClass(hazards)]).filter(id=>!skip.has(id));
+  const openings=unique([...(c.openings||[]),...(c.auto_openings===false?[]:ofClass(contacts))]).filter(id=>!skip.has(id));
+  const alarms=unique([...(c.alarms||[]),...(c.auto_alarms===false?[]:ofClass(hazards))]).filter(id=>!skip.has(id));
   const lights=ids.filter(id=>domain(id)==='light');
   const climate=roomIds.filter(id=>domain(id)==='climate'||domain(id)==='sensor'&&['humidity','temperature'].includes(h.states[id]?.attributes.device_class));
-  if(!list(favorites).length)for(const id of [...lights,...climate,...openings].slice(0,6))favorites[id]=names[id];
+  if(!c.manual_favorites&&!list(favorites).length)for(const id of [...lights,...climate,...openings].slice(0,6))favorites[id]=names[id];
   const weather=skip.has(c.weather)?null:c.weather||list(h.states).find(id=>domain(id)==='weather'&&!skip.has(id)&&!hidden(h.entities?.[id]));
   const history=skip.has(c.history)?null:c.history;
   const watch=unique([...ids,...alarms,...openings,weather,history,'sun.sun'].filter(Boolean));
   return {rooms,cameras,people,technical,calendars,favorites,batteries,names,openings,alarms,lights,climate,weather,history,watch};
 }
+const sections={summary:'Übersicht',favorites:'Favoriten',cameras:'Kameras',people:'Personen',calendars:'Kalender',rooms:'Räume'};
+const pages={
+  general:['Allgemein','tune-variant'],sections:['Startseite','view-dashboard-outline'],
+  favorites:['Favoriten','star-outline'],rooms:['Räume','view-grid-outline'],
+  cameras:['Kameras','video-outline','camera'],people:['Personen','account-multiple-outline','person'],
+  calendars:['Kalender','calendar-month-outline','calendar'],technical:['Technik','cog-outline'],
+  openings:['Türen & Fenster','door','binary_sensor'],alarms:['Warnmelder','shield-outline','binary_sensor'],
+  exclude:['Ausgeblendet','eye-off-outline']
+};
+const sortedSections=c=>unique([...(c.sections||[]),...list(sections)]).filter(k=>Object.hasOwn(sections,k));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const pathFor=h=>{
+  const path=window.location.pathname.split('/')[1];
+  if(!path||!h.user?.is_admin||h.connected===false||h.panels?.[path]?.config?.mode==='yaml')
+    throw Error('Bitte ein verbundenes, über die Oberfläche verwaltetes Dashboard als Administrator öffnen.');
+  return path==='lovelace'?null:path;
+};
+async function readDashboard(h,path){
+  if(path!==pathFor(h))throw Error('Dashboard gewechselt. Bitte Einstellungen neu öffnen.');
+  const raw=await h.callWS({type:'lovelace/config',url_path:path,force:true});
+  if(raw?.strategy?.type!=='custom:heem')throw Error('Dieses Dashboard verwendet keine HEEM-Strategie.');
+  return raw;
+}
+async function writeDashboard(h,path,base,config){
+  const current=await readDashboard(h,path);
+  if(JSON.stringify(current)!==JSON.stringify(base)||pathFor(h)!==path)
+    throw Error('Das Dashboard wurde inzwischen geändert. Bitte neu öffnen und Änderungen prüfen.');
+  await h.callWS({type:'lovelace/config/save',url_path:path,config:{...current,strategy:{...config,type:'custom:heem'}}});
+}
+const editorCSS=`
+:host{display:block;color:white;color-scheme:dark;font:500 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em;container-type:inline-size}
+ha-icon{display:inline-flex;flex:none;width:var(--mdc-icon-size,23px);height:var(--mdc-icon-size,23px)}
+*{box-sizing:border-box}button,input,select{font:inherit;color:inherit;min-width:0;border:0;border-radius:12px;padding:10px;background:#ffffff12}
+input,select{width:100%;font-size:16px;background:#080e2559;border:1px solid #ffffff20}option{background:#1b253e}
+input::placeholder{color:#b4bfd6}input[type=checkbox]{width:21px;height:21px;accent-color:#ffc36a;flex:none}
+button{cursor:pointer;min-height:40px;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+button:hover{background:#ffffff24}button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:2px solid #ffca7b;outline-offset:1px}
+.frame{background:radial-gradient(ellipse at 2% -25%,#675372,transparent 58%),linear-gradient(140deg,#263350,#121c32);border-radius:20px;display:flex;flex-direction:column;max-height:76dvh;overflow:hidden}
+:host([standalone]) .frame{height:min(88dvh,780px);max-height:90dvh}
+header,footer,.line,.item,.field{display:flex;align-items:center;gap:9px}
+header,footer{padding:14px 18px;background:#10162c42}header{border-bottom:1px solid #ffffff18}footer{border-top:1px solid #ffffff18;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+footer .save{background:#ffca81;color:#271a12;font-weight:700;padding-inline:20px;margin-left:auto}
+main{padding:16px 18px 24px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:-.04em}h3{margin:18px 0 9px}
+small,p,.field{color:#d5dbec}p{font-size:14px;margin-bottom:14px}small{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.menu button{background:#ffffff0e;border:1px solid #ffffff16;padding:14px;min-height:66px;text-align:left;border-radius:18px}
+.menu button:hover,.item.over{background:#ffffff1f}.menu ha-icon:first-child,.accent,.add{color:#ffcb83}
+.menu ha-icon:first-child{margin-right:4px}.menu ha-icon:last-child{--mdc-icon-size:18px;color:#c5ccdd}
+.grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.grow small{margin-top:3px}
+.field{justify-content:space-between;margin:9px 0;flex-wrap:wrap}.field span{flex:1 1 32%}.field :is(select,input:not([type=checkbox])){flex:1 1 55%}
+.item{margin:6px 0;padding:7px;background:#ffffff0d;position:relative;border-radius:15px;gap:6px}
+.item button{padding:5px;flex-shrink:0;min-width:34px;background:transparent;--mdc-icon-size:21px}
+.item button:hover{background:#ffffff15}.item .grow{flex-shrink:1;justify-content:flex-start;text-align:left}
+.item input[type=text]{font-weight:600;background:transparent;padding:3px;border:0;border-radius:5px}
+.handle{touch-action:none;cursor:grab;color:#cbd4e9;user-select:none;-webkit-user-select:none}
+.dragging{z-index:5;pointer-events:none;background:#48516e;box-shadow:0 6px 16px #05081866;outline:1px solid #ffcb83}
+.remove{color:#ffb6b5}.add{width:100%;margin:12px 0}.picker{background:#0d152b80;padding:10px;border-radius:16px;margin:12px 0}
+.results{max-height:32dvh;overflow:auto;margin-top:8px}.results button{width:100%;margin:4px 0;text-align:left}
+.error{background:#722c40;padding:10px 15px}.error:empty{display:none}
+@container(max-width:520px){.menu{grid-template-columns:1fr;gap:6px}.menu button{padding:10px 12px;min-height:53px}main{padding:12px}header,footer{padding-inline:12px}.item{gap:1px;padding:6px 3px}.item button{min-width:30px;padding:3px}.field span{flex-basis:100%}.field:has([type=checkbox]) span{flex-basis:65%}}
+`;
+class HeemEditor extends HTMLElement {
+  constructor(){
+    super();
+    const root=this.attachShadow({mode:'open'});
+    this.q=s=>root.querySelector(s);
+    this.page='index';
+    root.addEventListener('click',e=>{
+      const b=e.target.closest('button');
+      if(b&&!b.disabled)this.action(b.dataset.do);
+    });
+    root.addEventListener('input',e=>this.input(e.target));
+    root.addEventListener('pointerdown',e=>this.startDrag(e));
+    root.addEventListener('pointermove',e=>{if(this.drag?.id===e.pointerId)this.drag.y=e.clientY});
+    for(const ev of ['pointerup','pointercancel','lostpointercapture'])root.addEventListener(ev,e=>{
+      if(this.drag?.id===e.pointerId)this.endDrag(ev==='pointerup',e.clientY);
+    });
+    root.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&this.drag){e.preventDefault();this.endDrag(false)}
+      if(e.target.matches('.handle')&&['ArrowUp','ArrowDown'].includes(e.key)){
+        e.preventDefault();const i=+e.target.closest('.item').dataset.i;
+        this.move(i,i+(e.key==='ArrowDown'?1:-1));
+      }
+    });
+  }
+  disconnectedCallback(){this.endDrag(false)}
+  set hass(h){const first=!this.h;this.h=h;if(first&&this.c)this.render()}
+  get hass(){return this.h}
+  setConfig(config){
+    if(this.c&&JSON.stringify(this.c)===JSON.stringify(config))return;
+    this.c=clone(config||{});this.dirty=false;
+    if(this.h)this.render();
+  }
+  changed(){
+    this.dirty=true;
+    if(this.onSave){this.q('.save').disabled=false;return}
+    this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:clone(this.c)},bubbles:true,composed:true}));
+  }
+  name(id){return this.h.states[id]?.attributes.friendly_name||id}
+  field(k,label,value,options){
+    const attrs=`data-field="${k}"`;
+    const input=options?`<select ${attrs}>${list(options).map(o=>`<option value="${esc(o)}" ${value===o?'selected':''}>${esc(options[o])}</option>`).join('')}</select>`:
+      typeof value==='boolean'?`<input type="checkbox" ${attrs} ${value?'checked':''}>`:`<input type="text" ${attrs} value="${esc(value)}">`;
+    return `<label class="field"><span>${label}</span>${input}</label>`;
+  }
+  single(key,label,domains,empty){
+    const ids=list(this.h.states).filter(id=>domains.includes(domain(id))).sort((a,b)=>this.name(a).localeCompare(this.name(b)));
+    const cur=this.c[key]||'';
+    return this.field(key,label,cur,{'':empty,...Object.fromEntries(unique([cur,...ids].filter(Boolean)).map(id=>[id,this.name(id)+' · '+id]))});
+  }
+  render(reset=false){
+    this.endDrag(false);
+    const top=reset?0:this.q('main')?.scrollTop||0;
+    const p=this.page,c=this.c;
+    const title=p==='index'?'Einstellungen':p==='room'?'Raum bearbeiten':pages[p][0];
+    const back=p==='index'?'':button('back',ic('chevron-left'),'','aria-label="Zurück"');
+    this.shadowRoot.innerHTML=`<style>${editorCSS}</style><div class="frame"><header>${back}<h2 class="grow">${title}</h2><small class="accent">HEEM</small></header><main>${this.content()}</main><div role="alert" class="error"></div>${this.onSave?`<footer>${button('cancel','Abbrechen')}${button('save','Speichern','save',this.dirty?'':'disabled')}</footer>`:''}</div>`;
+    this.q('main').scrollTop=top;
+    if(this.picking){this.search('');this.q('[data-search]').focus()}
+  }
+  content(){
+    const c=this.c,p=this.page,f=this.field.bind(this);
+    if(p==='index'){
+      const m=generateModel(c,this.h);
+      const note={general:'Design, Wetter & Erkennung',sections:'Anzeigen & sortieren',exclude:(c.exclude||[]).length,rooms:m.rooms.length,openings:m.openings.length,alarms:m.alarms.length};
+      return '<p>Änderungen gelten für alle Nutzer dieses Dashboards.</p><div class="menu">'+list(pages).map(k=>
+        button('page:'+k,ic(pages[k][1])+`<span class="grow">${pages[k][0]}<small>${note[k]??list(m[k]).length}</small></span>`+ic('chevron-right'))).join('')+'</div>';
+    }
+    if(p==='general')return f('title','Titel',c.title||'HEEM')+f('default_theme','Standarddesign',c.default_theme||'hybrid',themes)+f('appearance','Hintergrund',c.appearance||'auto',modes)+
+      '<p>Die persönliche Auswahl im Menü ⋯ hat auf diesem Gerät Vorrang.</p>'+
+      f('discover','Geräte in Bereichen automatisch ergänzen',c.discover!==false)+
+      this.single('weather','Wetter',['weather'],'Automatisch')+f('storage_key','Kennung für lokale Einstellungen',c.storage_key||'');
+    const m=generateModel({...c,exclude:[]},this.h);
+    if(p==='favorites'&&!list(c.favorites).length&&!c.manual_favorites)m.favorites=generateModel(c,this.h).favorites;
+    // Keep automatically discovered entities dynamic until their own list is edited.
+    this.rooms=m.rooms.map((r,i)=>({...r,entities:c.rooms?.[i]?.entities||{}}));
+    let intro='',add='',items=[];
+    if(p==='sections'){
+      items=sortedSections(c).map(k=>[k,sections[k]]);
+      intro='<p>Die Übersicht mit Sicherheitswarnungen bleibt sichtbar. Leere Bereiche werden übersprungen.</p>';
+    }else if(p==='rooms'){
+      items=this.rooms.map((r,i)=>[i,r.name]);add=button('new',ic('plus')+'Raum hinzufügen','add');
+      if(c.hidden_areas?.length)intro=button('restore','Ausgeblendete Bereiche wieder erkennen','add');
+    }else{
+      if(p==='room'){
+        const r=this.rooms[this.room];
+        intro=f('name','Raumname',r.name)+f('icon','Symbol (MDI)',r.icon||'mdi:home-outline')+f('aliases','Weitere Bereichsnamen',(r.aliases||[]).join(', '))+f('manual_order','Eigene Reihenfolge statt Gruppen',!!r.manual_order);
+        items=Object.entries(m.rooms[this.room].entities);
+      }else if(p==='exclude'){
+        intro='<p>Diese Geräte bleiben in den Listen gespeichert, sind aber im gesamten Dashboard ausgeblendet.</p>';
+        items=(c.exclude||[]).map(id=>[id,this.name(id)]);
+      }else if(['openings','alarms'].includes(p)){
+        intro=f('auto_'+p,'Passende Raumsensoren automatisch ergänzen',c['auto_'+p]!==false)+'<p>Beim Entfernen eines Sensors wechselt diese Liste zur manuellen Auswahl.</p>';
+        items=m[p].map(id=>[id,this.name(id)]);
+      }else{
+        if(p==='cameras')intro=f('camera_view','Vorschau',c.camera_view||'auto',{auto:'Automatisch',live:'Live'})+'<p>Die ersten beiden Kameras erscheinen auf der Startseite.</p>';
+        if(p==='technical')intro=this.single('history','Verlauf · 24 Stunden',['sensor'],'Kein Verlauf');
+        if(p==='favorites')intro=button('auto','Automatische Favoriten verwenden','add');
+        items=Object.entries(m[p]);
+      }
+      add=this.picking?'<div class="picker"><div class="line"><input type="search" data-search aria-label="Entität suchen" placeholder="Name oder Entitäts-ID"><button type="button" data-do="unpick" aria-label="Suche schließen">×</button></div><div class="results"></div></div>':button('pick',ic('plus')+'Entität hinzufügen','add');
+    }
+    this.items=items;
+    return intro+add+(items.length?'<p>Am Griff ziehen oder mit den Pfeilen sortieren.</p>':'<p>Noch keine Einträge.</p>')+items.map(([id,label],i)=>{
+      const name=esc(label||(p==='rooms'?'Neuer Raum':this.name(id)));
+      let middle='';
+      if(p==='rooms')middle=button('room:'+i,name+ic('chevron-right'),'grow');
+      else if(p==='sections')middle=`<span class="grow">${name}</span>${id==='summary'?'':`<input type="checkbox" data-section="${id}" aria-label="${name} anzeigen" ${c.hidden_sections?.includes(id)?'':'checked'}>`}`;
+      else middle=`<div class="grow">${['exclude','openings','alarms'].includes(p)?name:`<input type="text" aria-label="Anzeigename ${esc(id)}" data-label="${i}" value="${name}">`}<small>${p!=='exclude'&&c.exclude?.includes(id)?'Ausgeblendet · ':''}${esc(id)}</small></div>`;
+      const arrow=(op,dir,title,disabled)=>button(op+':'+i,ic('chevron-'+dir),'',`aria-label="${title} · ${name}" ${disabled?'disabled':''}`);
+      return `<div class="item" data-i="${i}">${button('handle',ic('drag-horizontal-variant'),'handle',`aria-label="Sortieren · ${name}"`)}${middle}${arrow('up','up','Nach oben',i===0)}${arrow('down','down','Nach unten',i===items.length-1)}${p==='sections'?'':button('remove:'+i,ic('minus-circle-outline'),'remove',`aria-label="Entfernen · ${name}"`)}</div>`;
+    }).join('');
+  }
+  search(query){
+    const d=pages[this.page]?.[2],used=new Set(this.items.map(([id])=>id));
+    const matches=list(this.h.states).filter(id=>(!d||d===domain(id))&&!used.has(id)&&(this.page==='exclude'||!this.c.exclude?.includes(id))&&
+      (id+' '+this.name(id)).toLowerCase().includes(query.trim().toLowerCase()));
+    this.q('.results').innerHTML=matches.slice(0,40).map(id=>button('add:'+id,ic('plus')+`<span class="grow">${esc(this.name(id))}<small>${esc(id)}</small></span>`)).join('')+(matches.length>40?'<p>Suche verfeinern für weitere Treffer.</p>':matches.length?'':'<p>Keine passenden Entitäten.</p>');
+  }
+  input(t){
+    const c=this.c,p=this.page,{field:k,label,section}=t.dataset;
+    if(t.hasAttribute('data-search'))return this.search(t.value);
+    if(section){
+      const hidden=new Set(c.hidden_sections||[]);
+      if(t.checked)hidden.delete(section);else hidden.add(section);
+      c.hidden_sections=[...hidden];
+    }else if(label!==undefined){
+      const pair=this.items[+label];pair[1]=t.value||this.name(pair[0]);this.storeItems(false);
+    }else if(k){
+      const value=t.type==='checkbox'?t.checked:t.value;
+      if(p==='room'){
+        const r=this.rooms[this.room];
+        if(k==='name'&&r.name!==value&&!this.renaming){
+          r.aliases=unique([...(r.aliases||[]),r.name]);this.renaming=true;
+          this.q('[data-field=aliases]').value=r.aliases.join(', ');
+        }
+        r[k]=k==='aliases'?value.split(',').map(s=>s.trim()).filter(Boolean):value;
+        c.rooms=this.rooms;
+      }else if(value==='')delete c[k];else c[k]=value;
+    }else return;
+    this.changed();
+    if(k?.startsWith('auto_'))this.render();
+  }
+  storeItems(reorder=true){
+    const p=this.page,c=this.c,ids=this.items.map(([id])=>id);
+    if(p==='rooms')c.rooms=ids.map(i=>this.rooms[i]);
+    else if(p==='sections'||p==='exclude'||p==='openings'||p==='alarms')c[p]=ids;
+    else if(p==='room'){
+      const r=this.rooms[this.room];
+      r.entities=Object.fromEntries(this.items);r.entity_order=ids;if(reorder)r.manual_order=true;
+      c.rooms=this.rooms;
+    }else{
+      c[p]=Object.fromEntries(this.items);c.entity_order={...c.entity_order,[p]:ids};
+      if(p==='favorites')c.manual_favorites=true;
+    }
+  }
+  move(i,j){
+    if(j<0||j>=this.items.length||i===j)return;
+    this.items.splice(j,0,...this.items.splice(i,1));
+    this.storeItems();this.changed();this.render();
+    this.q(`[data-i="${j}"] .handle`)?.focus({preventScroll:true});
+  }
+  async action(action){
+    if(!action||this.busy)return;
+    const [op,v]=action.split(':'),i=+v,c=this.c,p=this.page;
+    if(op==='handle')return;
+    if(op==='cancel')return this.onCancel();
+    if(op==='save'){
+      if(!this.dirty)return;
+      if(c.rooms?.some(r=>!r.name?.trim())){this.q('.error').textContent='Bitte allen Räumen einen Namen geben.';return}
+      this.busy=true;this.q('.frame').inert=true;
+      try{await this.onSave(clone(c))}
+      catch(err){this.q('.error').textContent=err.message||'Speichern fehlgeschlagen. Bitte Berechtigungen prüfen.'}
+      finally{this.busy=false;this.q('.frame').inert=false}
+      return;
+    }
+    if(['page','back','room'].includes(op)){
+      this.picking=false;this.renaming=false;
+      this.page=op==='page'?v:op==='room'?'room':p==='room'?'rooms':'index';
+      if(op==='room')this.room=i;
+      return this.render(true);
+    }
+    if(op==='unpick'){this.picking=false;return this.render(true)}
+    if(op==='pick'){this.picking=true;return this.render(true)}
+    if(op==='up'||op==='down')return this.move(i,i+(op==='up'?-1:1));
+    if(op==='new'){
+      this.room=this.rooms.length;this.renaming=true;
+      c.rooms=[...this.rooms,{name:'Neuer Raum',entities:{},manual_order:true}];this.page='room';
+    }else if(op==='restore')delete c.hidden_areas;
+    else if(op==='auto'){delete c.favorites;delete c.manual_favorites;if(c.entity_order)delete c.entity_order.favorites}
+    else if(op==='add'&&this.h.states[v]){
+      if(this.items.some(([id])=>id===v))return;
+      this.items.push([v,this.name(v)]);this.picking=false;
+      if(p==='room'){
+        const r=this.rooms[this.room];r.ignored=(r.ignored||[]).filter(id=>id!==v);
+      }
+      this.storeItems();
+    }else if(op==='remove'){
+      const id=this.items[i][0];
+      if(p==='rooms'){
+        const r=this.rooms[i];
+        if(!window.confirm('Raum „'+r.name+'“ aus HEEM entfernen?'))return;
+        const areas=Object.values(this.h.areas||{}).filter(a=>[r.name,...(r.aliases||[])].some(n=>[a.name,a.area_id].some(x=>norm(x)===norm(n))));
+        c.hidden_areas=unique([...(c.hidden_areas||[]),...areas.map(a=>a.area_id)]);
+      }
+      if(p==='room'){
+        const r=this.rooms[this.room];r.ignored=unique([...(r.ignored||[]),id]);
+      }
+      if(p==='openings'||p==='alarms')c['auto_'+p]=false;
+      this.items.splice(i,1);this.storeItems();
+    }else return;
+    this.changed();this.render(op==='new');
+    if(op==='new')this.q('[data-field=name]').select();
+    if(op==='add')this.q('.item:last-child')?.scrollIntoView({block:'nearest'});
+  }
+  startDrag(e){
+    const grip=e.target.closest('.handle');
+    if(!grip||e.button!==0||this.drag)return;
+    e.preventDefault();grip.setPointerCapture(e.pointerId);
+    const el=grip.closest('.item'),main=this.q('main'),i=+el.dataset.i;
+    const d=this.drag={el,main,i,j:i,id:e.pointerId,y:e.clientY,start:e.clientY,top:main.scrollTop,rows:[...main.querySelectorAll('.item')]};
+    const tick=()=>{
+      if(this.drag!==d)return;
+      const box=main.getBoundingClientRect();
+      if(Math.abs(d.y-d.start)>4)main.scrollTop+=d.y<box.top+40?-7:d.y>box.bottom-40?7:0;
+      this.positionDrag(d);d.frame=requestAnimationFrame(tick);
+    };
+    el.classList.add('dragging');tick();
+  }
+  positionDrag(d){
+    d.el.style.transform=`translateY(${d.y-d.start+d.main.scrollTop-d.top}px)`;
+    d.j=d.i;
+    d.rows.forEach((row,i)=>{
+      if(i===d.i)return;
+      const b=row.getBoundingClientRect(),mid=b.top+b.height/2;
+      if(i<d.i&&d.y<mid)d.j=Math.min(i,d.j);
+      if(i>d.i&&d.y>mid)d.j=Math.max(i,d.j);
+    });
+    d.rows.forEach((row,i)=>row.classList.toggle('over',i===d.j&&d.j!==d.i));
+  }
+  endDrag(commit,y){
+    const d=this.drag;if(!d)return;
+    this.drag=null;cancelAnimationFrame(d.frame);
+    if(commit){d.y=y;this.positionDrag(d)}
+    d.el.style.transform='';d.rows.forEach(r=>r.classList.remove('dragging','over'));
+    if(commit)this.move(d.i,d.j);
+  }
+}
+
 class HeemStrategy extends HTMLElement {
+  static getConfigElement(){return document.createElement('heem-strategy-editor')}
   static getCreateSuggestions(){return {title:'HEEM',icon:'mdi:home'}}
   static async generate(config,hass){
     const title=config.title||'HEEM';
@@ -263,7 +584,7 @@ class HeemPanel extends HTMLElement {
     root.innerHTML=`<style>${CSS}</style><div class="shell"><div class="sky"></div><aside class="glass"></aside><main><div class="wrap"><header></header><div class="content"></div></div></main><nav class="glass"></nav><dialog></dialog><div class="notice" role="status"></div></div>`;
     this.q=s=>root.querySelector(s);
     this.shell=this.q('.shell');this.dialog=this.q('dialog');
-    this.dialog.addEventListener('click',e=>{if(e.target===this.dialog)this.dialog.close()});
+    this.dialog.addEventListener('click',e=>{if(e.target===this.dialog&&!this.q('heem-strategy-editor'))this.dialog.close()});
     this.dialog.addEventListener('close',()=>{if(!this.dialog.open){this.dialog.innerHTML='';this.fullCard=null}});
     root.addEventListener('click',e=>{
       const b=e.target.closest('button[data-do]'); if(!b)return;
@@ -271,22 +592,26 @@ class HeemPanel extends HTMLElement {
       this.act(b.dataset.do);
     });
     this.stopHold=()=>clearTimeout(this.hold);
-    root.addEventListener('pointerdown',e=>{
-      this.stopHold();this.held=null;
-      const b=e.target.closest('[data-do^="toggle:"]');
-      if(!b||e.button!==0)return;
-      this.xy=[e.clientX,e.clientY];
-      this.hold=setTimeout(()=>{this.held=b;this.info(b.dataset.do.slice(7))},550);
+    root.addEventListener('pointerdown',e=>this.beginLight(e));
+    root.addEventListener('pointermove',e=>this.moveLight(e));
+    for(const ev of ['pointerup','pointercancel','lostpointercapture'])root.addEventListener(ev,e=>this.endLight(e));
+    root.addEventListener('keydown',e=>{
+      const b=e.target.closest('[data-do^="toggle:"]'),id=b?.dataset.do.slice(7);
+      if(b&&['ArrowLeft','ArrowRight'].includes(e.key)&&this.dimmable(id)){
+        e.preventDefault();this.brightness(id,this.percent(id)+(e.key==='ArrowRight'?5:-5));
+      }
     });
-    root.addEventListener('pointermove',e=>{if(this.xy&&Math.hypot(e.clientX-this.xy[0],e.clientY-this.xy[1])>9)this.stopHold()});
-    for(const ev of ['pointerup','pointercancel','lostpointercapture'])root.addEventListener(ev,this.stopHold);
+    this.dialog.addEventListener('cancel',e=>{
+      const editor=this.q('heem-strategy-editor');
+      if(editor){e.preventDefault();editor.onCancel()}
+    });
     root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-do^="toggle:"]'))e.preventDefault()});
     root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!this.dialog.open&&this.page!=='home')this.go('home')});
     this.size=()=>{
       const top=Math.max(0,this.getBoundingClientRect().top);
       this.style.setProperty('--zh-height',Math.max(300,window.innerHeight-top)+'px');
     };
-    this.visibility=()=>{this.stopHold();if(!document.hidden){this.size();this.paint()}};
+    this.visibility=()=>{this.endLight();if(!document.hidden){this.size();this.paint()}};
   }
   connectedCallback(){
     this.size();requestAnimationFrame(this.size);
@@ -297,7 +622,7 @@ class HeemPanel extends HTMLElement {
     this.paint();
   }
   disconnectedCallback(){
-    this.stopHold();clearInterval(this.clock);clearTimeout(this.toastTimer);this.resize?.disconnect();
+    this.endLight();clearInterval(this.clock);clearTimeout(this.toastTimer);this.resize?.disconnect();
     window.removeEventListener('resize',this.size);document.removeEventListener('visibilitychange',this.visibility);
     this.dialog.close();
   }
@@ -310,6 +635,7 @@ class HeemPanel extends HTMLElement {
     const prev=this.h;this.h=h;
     for(const el of this.parts.values())el.hass=h;
     if(this.fullCard)this.fullCard.hass=h;
+    const editor=this.q('heem-strategy-editor');if(editor)editor.hass=h;
     if(!this.m||document.hidden)return;
     if(!prev||prev.user?.id!==h.user?.id||prev.connected!==h.connected||this.m.watch.some(id=>prev.states[id]!==h.states[id]))this.paint();
   }
@@ -352,6 +678,7 @@ class HeemPanel extends HTMLElement {
     if(op==='info'){this.dialog.close();return this.info(v)}
     if(op==='close')return this.dialog.close();
     if(op==='menu')return this.menu();
+    if(op==='settings')return this.settings();
     if(op==='camera')return this.camera(v);
     if(op==='expand'){
       const expanded=this.dialog.classList.toggle('edge');
@@ -387,7 +714,79 @@ class HeemPanel extends HTMLElement {
     this.show(`<div class="row"><h2>Darstellung</h2>${button('close',ic('close'),'round','aria-label="Schließen"')}</div>
     <h3>Design</h3>${choices(themes,'theme')}<h3>Hintergrund</h3>${choices(modes,'mode')}
     <p>Automatisch folgt dem Sonnenstand und Wetter. Die Auswahl gilt für diesen Browser.</p>
-    <div class="quick">${['people','calendar','security','tech'].map(k=>button('go:'+k,ic(extra[k]?.[1]||mainNav[k][1])+esc((extra[k]||mainNav[k])[0]))).join('')}</div>`);
+    <div class="quick">${['people','calendar','security','tech'].map(k=>button('go:'+k,ic(extra[k]?.[1]||mainNav[k][1])+esc((extra[k]||mainNav[k])[0]))).join('')}</div>
+    ${this.h.user?.is_admin?button('settings',ic('tune-variant')+'Einstellungen','setup'):''}`);
+  }
+  async settings(){
+    if(!this.h.user?.is_admin)return;
+    const dialog=this.dialog;
+    this.show('<p>Einstellungen werden geladen …</p>','settings');
+    dialog.setAttribute('aria-label','HEEM Einstellungen');
+    const loading=dialog.firstElementChild;
+    try{
+      const path=pathFor(this.h),base=await readDashboard(this.h,path);
+      if(!dialog.open||!loading.isConnected)return;
+      const editor=document.createElement('heem-strategy-editor');
+      editor.setAttribute('standalone','');
+      editor.onCancel=()=>{
+        if(!editor.busy&&(!editor.dirty||window.confirm('Ungespeicherte Änderungen verwerfen?')))dialog.close();
+      };
+      editor.onSave=async config=>{
+        await writeDashboard(this.h,path,base,config);
+        dialog.close();
+        this.setConfig({settings:config,model:generateModel(config,this.h)});
+        this.q('main').scrollTop=0;this.toast('Einstellungen gespeichert');
+      };
+      editor.hass=this.h;editor.setConfig(base.strategy);
+      dialog.replaceChildren(editor);
+      editor.q('button')?.focus({preventScroll:true});
+    }catch(err){
+      if(dialog.open&&loading.isConnected)this.show(`<h2>Einstellungen</h2><p>${esc(err.message||'Dashboard konnte nicht geladen werden.')}</p>${button('close','Schließen','detail')}`);
+    }
+  }
+  dimmable(id){
+    const s=this.h.states[id],a=s?.attributes,colors=a?.supported_color_modes;
+    return domain(id)==='light'&&s?.state==='on'&&this.h.connected!==false&&
+      (Array.isArray(colors)&&colors.length?colors.some(m=>['brightness','color_temp','hs','xy','rgb','rgbw','rgbww','white'].includes(m)):Number.isFinite(a?.brightness));
+  }
+  percent(id){
+    const b=this.h.states[id]?.attributes.brightness;
+    return Number.isFinite(b)?Math.max(1,Math.min(100,Math.round(b/2.55))):100;
+  }
+  async brightness(id,value){
+    if(!this.m.lights.includes(id)||!this.dimmable(id)||this.pending.has(id)||!Number.isFinite(value))return;
+    this.pending.add(id);
+    try{await this.h.callService('light','turn_on',{entity_id:id,brightness_pct:Math.max(1,Math.min(100,Math.round(value)))})}
+    catch{this.toast('Dimmen fehlgeschlagen · '+this.m.names[id])}
+    finally{this.pending.delete(id);this.paint()}
+  }
+  beginLight(e){
+    const b=e.target.closest('[data-do^="toggle:"]');
+    if(!b||e.button!==0||this.gesture)return;
+    this.held=null;const id=b.dataset.do.slice(7);
+    this.gesture={id,b,pointer:e.pointerId,x:e.clientX,y:e.clientY,canDim:this.dimmable(id)};
+    b.setPointerCapture(e.pointerId);
+    this.hold=setTimeout(()=>{this.gesture=null;this.held=b;this.info(id)},550);
+  }
+  moveLight(e){
+    const g=this.gesture;
+    if(!g||g.pointer!==e.pointerId||g.scroll)return;
+    const dx=Math.abs(e.clientX-g.x),dy=Math.abs(e.clientY-g.y);
+    if(!g.sliding&&Math.max(dx,dy)<7)return;
+    this.stopHold();this.held=g.b;
+    if(!g.sliding&&(!g.canDim||dy>dx)){g.scroll=true;return}
+    const track=g.b.querySelector('.track');
+    if(!track||!this.dimmable(g.id)){g.scroll=true;return}
+    const rect=track.getBoundingClientRect();
+    g.sliding=true;g.pct=Math.max(1,Math.min(100,Math.round(100*(e.clientX-rect.left)/rect.width)));
+    g.b.style.setProperty('--level',g.pct+'%');g.b.classList.add('sliding');
+    g.b.querySelector('small').textContent=g.pct+' %';
+  }
+  endLight(e){
+    const g=this.gesture;if(!g||e&&e.pointerId!==g.pointer)return;
+    this.stopHold();this.gesture=null;
+    if(e?.type==='pointerup'&&g.sliding&&!g.scroll&&this.dimmable(g.id))this.brightness(g.id,g.pct);
+    else if(g.sliding)this.paint();
   }
   async camera(id){
     if(!valid(this.h.states[id]))return this.info(id);
@@ -426,12 +825,12 @@ class HeemPanel extends HTMLElement {
     const active=d==='light'&&on,alert=on&&(this.m.openings.includes(id)||this.m.alarms.includes(id));
     const sym=active?'lightbulb':d==='light'?glyph.light:this.m.openings.includes(id)?(id.includes('garag')?'garage-variant':classes[a.device_class]||'door'):a.icon||classes[a.device_class]||glyph[d]||'circle-outline';
     const label=name||this.m.names[id]||a.friendly_name||id;
-    const desc=this.describe(id);
+    const dim=this.dimmable(id),desc=dim?this.percent(id)+' %':this.describe(id);
     const date=d==='calendar' && a.start_time?new Date(String(a.start_time).replace(' ','T').replace(/^(\d{4}-\d{2}-\d{2})$/,'$1T00:00:00')):null;
     const when=date&&!isNaN(date)?date.toLocaleDateString('de-DE',{day:'numeric',month:'short',weekday:'short'})+' · ':'';
     const toggle=d==='light'&&['on','off'].includes(s?.state);
-    return button((toggle?'toggle:':'info:')+id,`<i>${ic(sym)}</i><span><b>${esc(label)}</b><small>${esc(when+desc)}</small></span>`,
-      'tile'+(active?' on':'')+(alert?' warn':'')+(!valid(s)?' dim':''),`title="${esc(label+' · '+desc+' ('+id+')')}"`);
+    return button((toggle?'toggle:':'info:')+id,`<i>${ic(sym)}</i><span><b>${esc(label)}</b><small>${esc(when+desc)}</small></span>${dim?'<span class="track" aria-hidden="true"></span>':''}`,
+      'tile'+(active?' on':'')+(alert?' warn':'')+(!valid(s)?' dim':''),`${dim?`data-dim style="--level:${this.percent(id)}%" aria-description="Zum Dimmen wischen oder Pfeiltasten links und rechts verwenden" aria-keyshortcuts="ArrowLeft ArrowRight"`:''} title="${esc(label+' · '+desc+' ('+id+')')}"`);
   }
   tiles(ids,labels,cls=''){
     if(!ids.length)return '<p class="empty">Keine Einträge vorhanden.</p>';
@@ -483,14 +882,21 @@ class HeemPanel extends HTMLElement {
     const group=(title,ids,map,page)=>ids.length?this.heading(title,page)+this.tiles(ids,map):'';
     const people=()=>this.tiles(list(m.people),m.people,'people');
     const room=(r,i)=>button('go:r'+i,ic(r.icon||'home-outline')+`<span><b>${esc(r.name)}</b><small>${list(r.entities).length} ${list(r.entities).length===1?"Entität":"Entitäten"}${this.temp(list(r.entities))==='—'?'':' · '+this.temp(list(r.entities))}</small></span>`+ic('chevron-right'),'room');
-    if(p==='home')return this.summary()+this.heading('Favoriten')+this.tiles(list(m.favorites),m.favorites,'favs')+
-      (list(m.cameras).length?this.heading('Kameras','cams')+this.cameras(true):'')+
-      (list(m.people).length?this.heading('Personen','people')+people():'')+
-      group('Nächste Abholungen',list(m.calendars),m.calendars,'calendar')+
-      this.heading('Räume','rooms')+`<div class="grid">${rooms.map(room).join('')}</div>`;
+    if(p==='home'){
+      const render={
+        summary:()=>this.summary(),
+        favorites:()=>list(m.favorites).length?this.heading('Favoriten')+this.tiles(list(m.favorites),m.favorites,'favs'):'',
+        cameras:()=>list(m.cameras).length?this.heading('Kameras','cams')+this.cameras(true):'',
+        people:()=>list(m.people).length?this.heading('Personen','people')+people():'',
+        calendars:()=>group('Kalender',list(m.calendars),m.calendars,'calendar'),
+        rooms:()=>rooms.length?this.heading('Räume','rooms')+`<div class="grid">${rooms.map(room).join('')}</div>`:''
+      };
+      return sortedSections(this.c).filter(k=>k==='summary'||!this.c.hidden_sections?.includes(k)).map(k=>render[k]()).join('');
+    }
     if(p==='rooms')return `<div class="grid first">${rooms.map(room).join('')}</div>`+this.heading('Übersicht')+this.summary();
     if(/^r\d+$/.test(p)){
       const r=rooms[Number(p.slice(1))],ids=list(r.entities);
+      if(r.manual_order)return this.tiles(ids,r.entities,'first');
       const groups=[['Licht',['light']],['Klima',['climate','humidifier','fan']],['Rollued',['cover']],['Multimedia',['media_player']],['Schalter',['switch']]];
       const other=ids.filter(id=>!groups.some(([,ds])=>ds.includes(domain(id))));
       return groups.map(([n,ds])=>group(n,ids.filter(id=>ds.includes(domain(id))),r.entities)).join('')+group('Weitere Geräte & Sensoren',other,r.entities);
@@ -509,14 +915,14 @@ class HeemPanel extends HTMLElement {
     if(p==='people')return '<div class="first">'+people()+'</div>';
     if(p==='calendar'){
       const ids=list(m.calendars).filter(id=>s[id]);
-      return group('Abholungen',list(m.calendars),m.calendars)+(ids.length?this.heading('Wochenansicht')+this.slot('schedule',{type:'calendar',entities:ids,initial_view:'listWeek'}):'<p>Kein Kalender verfügbar.</p>');
+      return group('Kalender',list(m.calendars),m.calendars)+(ids.length?this.heading('Wochenansicht')+this.slot('schedule',{type:'calendar',entities:ids,initial_view:'listWeek'}):'<p>Kein Kalender verfügbar.</p>');
     }
     if(p==='tech'){
       const missing=m.watch.filter(id=>id!=='sun.sun'&&!valid(s[id]));
       const batteries=list(m.batteries).sort((a,b)=>parseFloat(s[a]?.state)-parseFloat(s[b]?.state));
       return this.heading('Systemstatus')+`<p class="health">${this.h.connected===false?'Verbindung unterbrochen':'Home Assistant verbunden'} · ${missing.length} unbekannt oder nicht verfügbar</p>`+
-        group('Bitte prüfen',missing)+group('Warmwasser',list(m.technical),m.technical)+
-        (m.history&&s[m.history]?this.heading('Boilertemperatur · 24 Stunden')+this.slot('history',{type:'history-graph',hours_to_show:24,entities:[m.history]}):'')+
+        group('Bitte prüfen',missing)+group('Geräte',list(m.technical),m.technical)+
+        (m.history&&s[m.history]?this.heading('Verlauf · 24 Stunden')+this.slot('history',{type:'history-graph',hours_to_show:24,entities:[m.history]}):'')+
         group('Batterien',batteries,m.batteries);
     }
     return '';
@@ -525,6 +931,7 @@ class HeemPanel extends HTMLElement {
   sync(parent,html){
     const t=document.createElement('template');t.innerHTML=html;
     const patch=(a,b)=>{
+      if(this.gesture?.sliding&&a===this.gesture.b)return;
       if(a.nodeName!==b.nodeName||a.nodeType!==b.nodeType||a.dataset?.slot!==b.dataset?.slot){a.replaceWith(b.cloneNode(true));return}
       if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
       if(a.dataset.slot)return;
@@ -568,6 +975,7 @@ class HeemPanel extends HTMLElement {
     this.mount();
   }
 }
+if(!customElements.get('heem-strategy-editor'))customElements.define('heem-strategy-editor',HeemEditor);
 if(!customElements.get('heem-panel'))customElements.define('heem-panel',HeemPanel);
 if(!customElements.get('ll-strategy-dashboard-heem'))customElements.define('ll-strategy-dashboard-heem',HeemStrategy);
 

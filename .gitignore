@@ -1,0 +1,21 @@
+# Only publish the dashboard module, docs, CI and tests.
+/*
+!/.gitignore
+!/hacs.json
+!/README.md
+!/CHANGELOG.md
+!/dist/
+/dist/*
+!/dist/ha-heem.js
+!/docs/
+/docs/*
+!/docs/phone.jpg
+!/docs/tablet.jpg
+!/docs/heem.png
+!/tests/
+/tests/*
+!/tests/validate.cjs
+!/.github/
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/validate.yml

@@ -1,4 +1,58 @@
-/* HEEM 1.0.0 | Home Assistant dashboard strategy + responsive panel
+/* SPDX-License-Identifier: LicenseRef-HEEM-Noncommercial-1.0
+HEEM Noncommercial License 1.0
+
+Copyright (c) 2026 SmashZip
+
+1. Scope
+
+This license covers HEEM, including the dashboard code, documentation
+and bundled assets, to the extent that SmashZip holds the relevant rights.
+It also covers the original HEEM v1.0.0 release. Third-party materials
+remain subject to their own terms.
+
+2. Permission
+
+You may use, run, study, copy, modify and share HEEM, in whole or in
+part, including modified versions, worldwide and without a fee, solely
+for noncommercial purposes and subject to the conditions below.
+
+3. No commercial use
+
+You may not use HEEM or any modified version directly or indirectly
+for commercial advantage, business operations, compensation or revenue.
+This applies even when HEEM itself is offered free of charge.
+
+Prohibited uses include selling, renting, commercially licensing or
+monetizing HEEM, bundling it with a paid product or service, paid
+installation, customization, support or hosting, using it in a business,
+and offering ad-supported, sponsored, subscription or paywalled versions.
+You may not solicit or accept payment, donations or other consideration
+in exchange for access, distribution, features or work on HEEM.
+
+4. Sharing and changes
+
+You may redistribute HEEM and modified versions only free of charge.
+Include this entire license and the existing copyright notices in every
+copy you share. Identify your changes and credit the original project.
+Distribute changes to HEEM under the same license. Do not impose terms
+that conflict with this license or imply endorsement by SmashZip.
+You do not have to publish changes that you keep private.
+
+5. Limits
+
+All rights not expressly granted are reserved. This license does not
+restrict rights that applicable law grants independently of it. Your
+permission under this license ends automatically if you breach its terms.
+
+6. Disclaimer
+
+HEEM is provided as is, without warranties of any kind. To the fullest
+extent permitted by applicable law, the authors and rights holders are
+not liable for losses or damages arising from its use.
+
+Project: https://github.com/SmashZip/ha-heem
+*/
+/* HEEM 1.0.1 | Home Assistant dashboard strategy + responsive panel
  * Standalone ES module. All household configuration comes from Lovelace.
  */
 const CSS = `:host{display:block;width:100%;height:var(--zh-height,100dvh);container-type:inline-size;isolation:isolate;text-align:left}

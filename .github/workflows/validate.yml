@@ -15,9 +15,13 @@ jobs:
       - run: node --check dist/ha-heem.js
       - run: node tests/validate.cjs
   hacs:
+    name: HACS custom repository (noncommercial)
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request'
     steps:
       - uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa
         with:
           category: plugin
+          # Only the default catalog requires an OSI license. The dashboard
+          # job separately enforces the full HEEM noncommercial license.
+          ignore: license

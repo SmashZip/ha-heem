@@ -17,6 +17,14 @@
 
 *Hybrid theme in a browser preview with simulated devices and sample camera images. The interface is in German.*
 
+## Noncommercial use only
+
+You may use, modify and share HEEM for free for noncommercial purposes. Keep the full [HEEM Noncommercial License](LICENSE), credit the original project, identify changes and share them under the same terms. Personal modifications can stay private.
+
+No sales, paid installations, commercial hosting, business use, ad-supported versions or other direct or indirect monetization. This applies to forks and earlier v1.0.0 code too.
+
+HEEM is source-available. Install it through a HACS **custom repository**. The noncommercial terms exclude it from the default HACS catalog.
+
 ## What you can do
 
 - Open a room from the sidebar or the phone dock. HEEM builds rooms from your Home Assistant areas and respects manual overrides.
@@ -41,7 +49,7 @@ strategy:
   discover: true
 ```
 
-**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/releases/latest/download/ha-heem.js), place it in `/config/www/ha-heem.js`, register `/local/ha-heem.js?v=1.0.0` as a JavaScript module and continue from step 4. Restart Home Assistant if you just created the www directory.
+**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/releases/latest/download/ha-heem.js), place it in `/config/www/ha-heem.js`, register `/local/ha-heem.js?v=1.0.1` as a JavaScript module and continue from step 4. Restart Home Assistant if you just created the www directory.
 
 ## Configure your home
 
@@ -99,6 +107,6 @@ Apply published updates through HACS and refresh all clients. If moving from a d
 
 ## Development
 
-The standalone module in `dist/` contains its own styles and mountain wallpaper. No build step is required. Run `node --check dist/ha-heem.js` and `node tests/validate.cjs` with Node.js 20 or newer. Tests use synthetic Home Assistant state. Validate real streams, history and permissions on your installation.
+The standalone module in `dist/` contains its own styles and mountain wallpaper. No build step is required. Run `node --check dist/ha-heem.js` and `node tests/validate.cjs` with Node.js 20 or newer. Tests use synthetic Home Assistant state and verify that the standalone module includes the full license. The HACS job checks custom repository packaging and explicitly excludes the default catalog’s open-source license requirement. Validate real streams, history and permissions on your installation.
 
 [Home Assistant dashboard strategies](https://contributors.home-assistant.io/frontend/custom-ui/strategy/) · [HACS custom repositories](https://www.hacs.xyz/docs/faq/custom_repositories/)

@@ -7,6 +7,10 @@ assert.equal(manifest.filename,'ha-heem.js');
 assert.equal(manifest.name,'HEEM Dashboard Strategy');
 assert.deepEqual(fs.readdirSync('dist'), [manifest.filename]);
 const src = fs.readFileSync('dist/'+manifest.filename,'utf8');
+const license = fs.readFileSync('LICENSE','utf8').replace(/\r\n/g,'\n');
+const digest = require('node:crypto').createHash('sha256').update(license).digest('hex');
+assert.equal(digest, 'd984f4350a0e5fe9e865c65f42d12f1c515ef176a4e6dbd948331cadc067d8bf', 'Review HEEM license changes');
+assert.ok(src.replace(/\r\n/g,'\n').includes(license), 'Bundle must carry full noncommercial terms');
 const registry = new Map();
 const local = new Map();
 const context = {

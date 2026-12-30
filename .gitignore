@@ -4,6 +4,7 @@
 !/hacs.json
 !/README.md
 !/CHANGELOG.md
+!/LICENSE
 !/dist/
 /dist/*
 !/dist/ha-heem.js

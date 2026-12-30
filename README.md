@@ -5,6 +5,10 @@
 <p align="center">A Home Assistant dashboard for the phone in your pocket and the tablet on your wall.</p>
 
 <p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=SmashZip&amp;repository=ha-heem&amp;category=plugin"><img src="docs/add-to-home-assistant.svg" width="270" height="48" alt="Add to Home Assistant"></a>
+</p>
+
+<p align="center">
   <a href="#install-with-hacs">Install with HACS</a> ·
   <a href="#configure-your-home">Configuration</a> ·
   <a href="CHANGELOG.md">Changelog</a>
@@ -36,7 +40,7 @@ HEEM is source-available. Install it through a HACS **custom repository**. The n
 
 ## Install with HACS
 
-1. Open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
+1. Select **Add to Home Assistant** above, confirm your instance and open HEEM in HACS or Marketplace. If the link is unavailable, open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
 2. Search for **HEEM Dashboard Strategy** and download the latest release.
 3. Check **Settings → Dashboards → ⋮ → Resources**. If the HEEM module is missing, add `/hacsfiles/ha-heem/ha-heem.js` as a JavaScript module. Keep an existing HACS version parameter. Use only one copy of the resource.
 4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Einstellungen** as an administrator. Keep the existing dashboard.

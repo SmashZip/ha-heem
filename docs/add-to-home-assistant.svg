@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="48" viewBox="0 0 270 48" role="img" aria-labelledby="title">
+  <title id="title">Add to Home Assistant</title>
+  <defs>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#90e5ff"/>
+      <stop offset="1" stop-color="#42c6fa"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="269" height="47" rx="14" fill="url(#glass)" stroke="#57c5ed"/>
+  <g fill="none" stroke="#09223a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+    <path d="M15 23 27 12 39 23M18 21v14h18V21"/>
+    <path d="M27 21v9m-4.5-4.5h9"/>
+  </g>
+  <text x="54" y="30" fill="#09223a" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17">Add to Home Assistant</text>
+  <path d="m242 19 5 5-5 5" fill="none" stroke="#09223a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

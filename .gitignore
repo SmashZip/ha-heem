@@ -13,6 +13,7 @@
 !/docs/phone.jpg
 !/docs/tablet.jpg
 !/docs/heem.png
+!/docs/add-to-home-assistant.svg
 !/tests/
 /tests/*
 !/tests/validate.cjs

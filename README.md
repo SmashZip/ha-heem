@@ -19,7 +19,7 @@
   <img src="docs/tablet.jpg" width="64%" alt="HEEM on a tablet">
 </p>
 
-*Earlier Hybrid home screen in a browser preview with simulated devices and sample camera images. The interface is in German.*
+*Earlier German Hybrid home screen in a browser preview with simulated devices and sample camera images.*
 
 ## Noncommercial use only
 
@@ -29,63 +29,99 @@ No sales, paid installations, commercial hosting, business use, ad-supported ver
 
 HEEM is source-available. Install it through a HACS **custom repository**. The noncommercial terms exclude it from the default HACS catalog.
 
+## Try HEEM 2.0
+
+This guide covers [v2.0.0-rc.1](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.1). The [stable release](https://github.com/SmashZip/ha-heem/releases/latest) remains available. Back up your dashboard before trying the release candidate. A resource update affects every dashboard loading the same module. Use a test instance for isolation.
+
+**English is the default** for new dashboards and upgrades without a language preference. Administrators can select English, Deutsch, Français or Lëtzebuergesch under **⋯ → Settings → Design & language → Language**. Use **⋯ → This device → Language** for a personal override, or choose **Default** to follow the dashboard. Personal preferences apply to the current Home Assistant user in this browser. Home Assistant cards, integration-provided text and entity names may follow their own language. Some secondary messages still use German, especially in French and Luxembourgish.
+
+### First steps
+
+1. Open **⋯ → Settings → Setup** as an administrator. Choose your theme, review automatic discovery and select any sensors you want to use. Finish with **Done → Save**. Existing dashboards can skip setup.
+2. Open **⋯ → Edit layout** or hold an empty area of the home screen. Move sections with the handles or arrows. Drag the name buttons to sort favorites, scenes, people and cameras. Keyboard users can focus a handle and press an arrow key. Adjust section widths on larger screens, hide sections and save. **Default → Save** restores the shared layout.
+3. Administrators can use **⋯ → Shared layout** to set the baseline for everyone. Personal changes take priority. Use **Settings → Cards** to insert a native or installed custom card, configure its entity and preview it. HEEM loads a card's visual editor when available. Advanced options on some third-party cards require the optional JSON field. Install those cards separately.
+4. Under **Design & language**, adjust opacity, corner radius, spacing, size, accent or wallpaper. Add room photos and search for icons in **Rooms**. Small JPEG, PNG and WebP images work best. Uploaded photos are resized in the browser and saved with the shared dashboard.
+5. Under **Backup**, export the shared configuration before making larger changes. Import a trusted HEEM backup or load the previous local snapshot, review it and save. A snapshot is attempted before an in-dashboard shared write. Browser storage limits apply. Exported JSON can include photos, entity names and card settings. Keep it private. Per-device preferences and PINs stay in this browser.
+
+### Device controls and suggestions
+
+Tap a device for controls or hold a light tile. Available features depend on the entity. Lights can show brightness presets, a color wheel and white temperature. Thermostats offer a dial and slider. Covers show position and movement. HEEM asks before moving a cover, starting a mower or activating a scene. Check scene actions before enabling them on a shared screen.
+
+Players can show artwork, transport, volume and source controls. Directional keys require a remote on the same Home Assistant device that understands the displayed commands. Fans and purifiers can show speed, presets and linked filter or air quality sensors. Mowers can show battery sensors, start, pause and dock controls. Open **Home Assistant** in a control panel for native details, or disable **Device controls** in Design & language.
+
+**Settings → Suggestions** controls seven on-screen reminders. These cover a garage left open, heating with a window open in the same room, tomorrow’s pinned collection, low batteries, lights left on when all selected people are away, rain during irrigation and vehicle service due within 14 days. The default garage delay is 30 minutes. Use the close button to dismiss a suggestion for an hour. HEEM runs these checks in the open dashboard. It sends no background notifications and takes no automatic device actions.
+
+### More views
+
+| View | What it shows | What to set up |
+| --- | --- | --- |
+| Energy | Grid power, solar output, storage charge, consumption, cost, top power readings and 1, 7 or 30 days of charts | Check detected entities under Settings → Energy. Use a recorded energy meter with statistics, power sensors in W or kW and an existing cost sensor. Cost shows the sensor value. Review the ranking for overlapping meters. |
+| Security | Cameras, garage doors, alarm panels, contacts and recent motion | Select cameras and contacts. Discovery adds available alarm and motion entities. A recorded history and appropriate access are needed for past motion. |
+| Weather | Conditions, forecast, wind compass, rain, radar, warnings and indoor and outdoor history | Bind the weather entity and optional station sensors, including Davis sensors already exposed in Home Assistant. Radar uses an image or camera entity. Hourly forecasts depend on provider support. |
+| Garage | Door controls, temperature, humidity, vehicle photos, status, charger and service dates | Add vehicles and map each entity in Settings → Garage. Enter a service description and due date for each vehicle. |
+
+### Wall tablet
+
+Open **⋯ → This device** to choose a start page, sidebar behavior, idle return, night dimming, screen saver, wake-on-motion sensor and screen wake lock. Full screen and wake lock depend on browser support. Motion dismisses HEEM’s clock while the page is running. It cannot wake a powered-off tablet. The optional local PIN requires Web Crypto in a secure context such as HTTPS. It discourages casual settings changes. It can be cleared with browser data and does not replace Home Assistant permissions. Use a dedicated, appropriately restricted tablet account.
+
+
 ## What you can do
 
 - Open a room from the sidebar or the phone dock. HEEM builds rooms from your Home Assistant areas and respects manual overrides.
-- Drag to sort your devices in **⋯ → Einstellungen**.
-- Swipe a lit dimmable tile to adjust brightness, tap to switch it or hold to open its native controls. Tap other devices for details. Door contacts display status only.
+- Drag to sort your devices in **⋯ → Settings**.
+- Swipe a lit dimmable tile to adjust brightness, tap to switch it or hold to open its controls. Tap other devices for details. Door contacts display status only.
 - Check temperatures, open contacts and warnings from the top row. A missing contact is flagged as unknown.
 - Pin camera previews, then expand a feed to request live video. Streaming requires a compatible camera and Home Assistant setup.
-- Choose **Classic**, **Hybrid** or **Liquid Glass** in **⋯ → Darstellung**. Each browser remembers the theme for the current Home Assistant user. Select **Abend** for the sunset look above.
+- Choose **Classic**, **Hybrid** or **Liquid Glass** in **⋯ → Appearance**. Each browser remembers the theme for the current Home Assistant user. Select **Dusk** for the sunset look above.
 
 ## Install with HACS
 
 1. Select **Add to Home Assistant** above, confirm your instance and open HEEM in HACS or Marketplace. If the link is unavailable, open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
-2. Search for **HEEM Dashboard Strategy** and download the latest release.
+2. Search for **HEEM Dashboard Strategy** and choose **v2.0.0-rc.1** from the available versions to test 2.0. Enable pre-releases if offered. If it is unavailable, use the manual method below.
 3. Check **Settings → Dashboards → ⋮ → Resources**. If the HEEM module is missing, add `/hacsfiles/ha-heem/ha-heem.js` as a JavaScript module. Keep an existing HACS version parameter. Use only one copy of the resource.
-4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Einstellungen** as an administrator. Keep the existing dashboard.
-5. For a new installation, open **Settings → Dashboards → Add dashboard** and choose **HEEM** under community dashboards when available. Create the dashboard, open it, then use **⋯ → Einstellungen**.
+4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Settings** as an administrator. Keep the existing dashboard.
+5. For a new installation, open **Settings → Dashboards → Add dashboard** and choose **HEEM** under community dashboards when available. Create the dashboard, open it, then use **⋯ → Settings**.
 
-**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/releases/latest/download/ha-heem.js), place it in `/config/www/ha-heem.js`, register `/local/ha-heem.js?v=1.2.0` as a JavaScript module and continue from step 4. Restart Home Assistant if you just created the www directory.
+**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/releases/download/v2.0.0-rc.1/ha-heem.js), place it in `/config/www/ha-heem.js`, register `/local/ha-heem.js?v=2.0.0-rc.1` as a JavaScript module and continue from step 4. Restart Home Assistant if you just created the www directory.
 
-## Rooms and collection dates in v1.2
+## Rooms and collection dates
 
-On phones the dock shows **HEEM**, **Räume**, **Kalender** and **Mehr**. Find cameras, technical information and all calendar events in **Mehr**. Tablets also have a sidebar.
+On phones the dock shows **HEEM**, **Rooms**, **Calendar** and **More**. Find cameras, technical information and all calendar events in **More**. Tablets also have a sidebar.
 
 ### Room cards
 
-1. Open **⋯ → Einstellungen → Räume**, then select a room. HEEM reads the floor from Home Assistant if available. Enter an **Etage** to override it. Clear the field to restore automatic assignment.
-2. Add any missing devices to the room. Open **Schnellzugriffe bearbeiten** and choose up to four of those devices. Drag the handles to change the order. Each shortcut can have its own MDI icon. **Automatisch auswählen** restores suggestions.
-3. Choose direct switching or details for lights, fans and switches. Other devices open their Home Assistant controls. Door contacts show status. Removing a shortcut leaves the device in the room.
-4. Save, then open **Räume**. Tap the room name for all devices. Swipe horizontally from a dimmable light shortcut to adjust brightness. Tap to toggle or hold for details.
+1. Open **⋯ → Settings → Rooms**, then select a room. HEEM reads the floor from Home Assistant if available. Enter a **Floor** to override it. Clear the field to restore automatic assignment.
+2. Add any missing devices to the room. Open **Edit shortcuts** and choose up to four of those devices. Drag the handles to change the order. Each shortcut can have its own MDI icon. **Select automatically** restores suggestions.
+3. Choose direct switching or details for lights, fans and switches. Other devices open their device controls. Door contacts show status. Removing a shortcut leaves the device in the room.
+4. Save, then open **Rooms**. Tap the room name for all devices. Swipe horizontally from a dimmable light shortcut to adjust brightness. Tap to toggle or hold for details.
 
 ### Waste collection
 
-1. Select one or more existing Home Assistant calendar entities in **⋯ → Einstellungen → Abfallkalender**. Existing calendar selections carry over automatically. HEEM reads those calendars and never writes to them.
-2. Open **Abfallarten** to edit the name, MDI icon, color, visibility, default pin and comma-separated search terms for each collection type. Start with Glas, Papier, Valorlux, Bioabfall, Sperrmüll and Restmüll, or add your own. For a dedicated collection calendar, select the source and clear the search terms to use every event. For a shared calendar, use terms that match the event titles.
-3. Select **Kalender** in the dock. Tap the month name to switch between week and month, use the arrows to browse and tap any date to see its pickups. Multiple dots mean multiple types. **Mehr → Alle Termine** keeps unrelated events available.
-4. Tap a pin to show or hide that type on your home and room screens. Personal pins are saved per user and browser and override shared defaults. The default preview is 48 hours. Change it in **Abfallarten** or turn it off. An optional evening reminder appears on the open dashboard. It does not send push notifications.
+1. Select one or more existing Home Assistant calendar entities in **⋯ → Settings → Waste calendar**. Existing calendar selections carry over automatically. HEEM reads those calendars and never writes to them.
+2. Open **Waste types** to edit the name, MDI icon, color, visibility, default pin and comma-separated search terms for each collection type. Start with Glass, Paper, Valorlux, Organic waste, Bulky waste and Residual waste, or add your own. For a dedicated collection calendar, select the source and clear the search terms to use every event. For a shared calendar, use terms that match the event titles.
+3. Select **Calendar** in the dock. Tap the month name to switch between week and month, use the arrows to browse and tap any date to see its pickups. Multiple dots mean multiple types. **More → All events** keeps unrelated events available.
+4. Tap a pin to show or hide that type on your home and room screens. Personal pins are saved per user and browser and override shared defaults. The default preview is 48 hours. Change it in **Waste types** or turn it off. An optional evening reminder appears on the open dashboard. It does not send push notifications.
 
 The calendar uses the time zone configured in Home Assistant. The initial agenda looks ahead about two months. You can browse six months in either direction. A failed calendar request shows a warning and falls back to the next event reported by the entity when possible.
 
 
 ## Configure your home
 
-Open **⋯ → Einstellungen** in HEEM. Choose **Speichern** to save changes to the current Home Assistant dashboard for everyone who uses it. **Abbrechen** discards your draft. The same form is available from the native strategy editor on supported Home Assistant versions. Use Home Assistant’s save button there.
+Open **⋯ → Settings** in HEEM. Choose **Save** to save changes to the current Home Assistant dashboard for everyone who uses it. **Cancel** discards your draft. The same form is available from the native strategy editor on supported Home Assistant versions. Use Home Assistant’s save button there.
 
 | In HEEM | What you can change |
 | --- | --- |
-| Allgemein | Set the title, default design, background, weather entity, automatic area discovery and local preference key. Personal appearance choices in **⋯** still take priority. |
-| Startseite | Drag sections into position or hide them. The overview with warnings stays available. |
-| Favoriten | Select **Entität hinzufügen**, search by name or entity ID and choose a result. Edit the display name directly. Clear the list to hide it or restore automatic suggestions. |
-| Räume | Add a room or tap a room name to edit its icon, aliases and devices. Dragging devices enables your custom order across device types. Turn it off to group by type again. |
-| Kameras, Personen, Abfallkalender, Technik | Pick entities, edit names and arrange them. The first two cameras appear on the home screen. Set camera preview mode and choose a sensor for the 24-hour history here. |
-| Türen & Fenster, Warnmelder | Review detected sensors or choose them individually. Removing a sensor makes that list manual. |
-| Ausgeblendet | Hide an entity across the entire dashboard. Remove it from this list to show it again. Hiding an entity does not change permissions. |
+| General | Set the title, default design, background, weather entity, automatic area discovery and local preference key. Personal appearance choices in **⋯** still take priority. |
+| Home | Drag sections into position or hide them. The overview with warnings stays available. |
+| Favorites | Select **Add entity**, search by name or entity ID and choose a result. Edit the display name directly. Clear the list to hide it or restore automatic suggestions. |
+| Rooms | Add a room or tap a room name to edit its icon, aliases and devices. Dragging devices enables your custom order across device types. Turn it off to group by type again. |
+| Cameras, People, Waste calendar, System | Pick entities, edit names and arrange them. The first two cameras appear on the home screen. Set camera preview mode and choose a sensor for the 24-hour history here. |
+| Doors & windows, Detectors | Review detected sensors or choose them individually. Removing a sensor makes that list manual. |
+| Hidden | Hide an entity across the entire dashboard. Remove it from this list to show it again. Hiding an entity does not change permissions. |
 
 Move rows by their grip, with the on-screen arrows or with ↑ and ↓ when the grip has focus. Changing a room’s device list pins the current entries. Discovery still adds new matching devices. Removing an entry from a room keeps it out of that room’s automatic suggestions.
 
-**Lights** · Tap to toggle. Hold to open Home Assistant controls. When a dimmable light is on, swipe horizontally across its tile to preview the brightness, then release to apply 1–100%. Use ← or → on a focused tile for five-point steps. Scroll vertically as usual.
+**Lights** · Tap to toggle. Hold to open device controls. When a dimmable light is on, swipe horizontally across its tile to preview the brightness, then release to apply 1–100%. Use ← or → on a focused tile for five-point steps. Scroll vertically as usual.
 
 The settings page requires an administrator and a dashboard managed in the Home Assistant UI. HEEM checks for intervening edits before saving. If you see a conflict, reopen settings and review the current configuration. File-managed YAML dashboards remain read-only in HEEM.
 
@@ -99,6 +135,7 @@ If your frontend does not show community dashboards, use a current Home Assistan
 strategy:
   type: custom:heem
   title: HEEM
+  language: en
   discover: true
   camera_view: auto
   weather: weather.example
@@ -142,11 +179,11 @@ strategy:
 
 ## Upgrades and troubleshooting
 
-Apply published updates through HACS and refresh all clients. If moving from a different strategy, back up your dashboard and try HEEM on a separate one first. Change the strategy type to `custom:heem`. Keep your personal configuration in Home Assistant.
+To revert, restore your saved dashboard configuration and load the previous stable module. Apply published updates through HACS and refresh all clients. If moving from a different strategy, back up your dashboard and try HEEM on a separate one first. Change the strategy type to `custom:heem`. Keep your personal configuration in Home Assistant.
 
 - **Unknown strategy** — Check that the JavaScript module loads, refresh the browser and verify the spelling of `custom:heem`.
 - **Missing room** — Check area assignments, hidden status and user permissions. Add a manual room for unsupported sensor classes.
-- **Missing data** — Check **Technik**. History requires recorded data. Cameras, people, calendars and boiler sensors use explicit mappings.
+- **Missing data** — Check **System**. History requires recorded data. Cameras, people, calendars and boiler sensors use explicit mappings.
 - **Shared tablet** — Use an appropriately restricted Home Assistant user. Hiding a tile does not restrict access. Keep personal configuration and credentials outside public repositories and the www directory.
 
 ## Development

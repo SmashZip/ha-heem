@@ -46,7 +46,7 @@ const hass = {
   callService:async(...args)=>calls.push(args)
 };
 (async()=>{
-  const config={type:'custom:heem',exclude:['light.excluded'],cameras:{'camera.test':'Porch'}};
+  const config={type:'custom:heem',language:'de',exclude:['light.excluded'],cameras:{'camera.test':'Porch'}};
   const result=await strategy.generate(config,hass);
   assert.equal(result.title,'HEEM');
   assert.equal(result.views[0].type,'panel');
@@ -61,6 +61,12 @@ const hass = {
   Object.assign(p,{m,c:config,h:hass,pending:new Set(),desired:new Map(),page:'home',backdrop(){},stopHold(){}});
   p.prefs();
   assert.equal(p.theme,'hybrid');
+  assert.equal(p.lang,'de');
+  const firstVisit=Object.assign(Object.create(panel.prototype),{h:hass,c:{title:'New install'}});
+  firstVisit.prefs();
+  assert.equal(firstVisit.lang,'en');
+  local.set(firstVisit.localKey,JSON.stringify({language:'lb'}));
+  firstVisit.key=null;firstVisit.prefs();assert.equal(firstVisit.lang,'lb');
   for(const name of ['liquid','classic','hybrid']){
     p.theme=name;
     p.save();
@@ -237,6 +243,96 @@ const hass = {
   const pending=p.loadAgenda(true);
   p.resetAgenda();done(events);await pending;
   assert.equal(p.events.length,0,'Ignore responses for a previous dashboard');
+
+  // Combined 2.0 build. No live devices, connections, credentials or outside dependencies.
+  const util=vm.runInNewContext('({supports,layoutFor,validateConfig,knownImage,translateText,reorder,dayFormat})',context);
+  assert.throws(()=>util.validateConfig({type:'custom:heem',rooms:[{name:'Lab',controls:{}}]}));
+  assert.throws(()=>util.validateConfig({type:'custom:heem',blocks:[{config:{type:'custom:heem-panel'}}]}));
+  assert.throws(()=>util.validateConfig({type:'custom:heem',item_order:{favorites:'bad'}}));
+  assert.throws(()=>util.validateConfig(JSON.parse('{"type":"custom:heem","__proto__":{}}')));
+  assert.equal(util.knownImage('javascript:alert(1)'),'');
+  assert.equal(util.knownImage('/local/test.webp'),'/local/test.webp');
+  assert.equal(util.translateText('Papier lösen','en'),'Paper unpin');
+  assert.equal(util.translateText('Abfallkalender','en'),'Waste calendar');
+  assert.equal(util.translateText('2 offen','en'),'2 open');
+  assert.equal(util.translateText('Räume','lb'),'Zëmmeren');
+  assert.equal(util.translateText('Räume','fr'),'Pièces');
+  assert.equal(util.dayFormat(p.today(),{month:'long'},'en'),'December');
+  const current={...env,entities:{...env.entities,'media_player.screen':{device_id:'media'},'remote.screen':{device_id:'media'},
+    'fan.clean':{device_id:'air'},'sensor.filter_test':{device_id:'air'}},states:{...env.states}};
+  const addState=(id,v,attrs)=>current.states[id]={...state(id,v,attrs),last_changed:new Date(Date.now()-40*60000).toISOString()};
+  addState('scene.study','unknown',{friendly_name:'Study'});
+  addState('scene.night','unavailable');
+  addState('cover.test','open',{supported_features:7,current_position:80,device_class:'garage'});
+  addState('light.test','on',{brightness:128,supported_color_modes:['hs','color_temp']});
+  addState('climate.test','heat',{current_temperature:20,temperature:22,hvac_action:'heating',supported_features:1});
+  addState('binary_sensor.glass','on',{device_class:'window'});
+  addState('binary_sensor.test_motion','on',{device_class:'motion'});
+  addState('sensor.test_grid','2',{unit_of_measurement:'kW',device_class:'power'});
+  addState('sensor.test_load','300',{unit_of_measurement:'W',device_class:'power'});
+  addState('sensor.test_battery','12',{device_class:'battery'});
+  addState('fan.clean','on',{supported_features:9,preset_modes:['Auto'],percentage:52});
+  addState('sensor.filter_test','30',{unit_of_measurement:'%'});
+  addState('media_player.screen','playing',{supported_features:2053,volume_level:.4,source_list:['Line']});
+  addState('remote.screen','on');addState('lawn_mower.test','docked',{supported_features:5});
+  addState('weather.test','rainy',{temperature:8,wind_bearing:250});
+  addState('person.test','not_home');addState('switch.sprinkler','on');
+  const next=util.validateConfig({...config,rooms:[{name:'Den',entities:{'binary_sensor.glass':'Window','climate.test':'Heating'}}],
+    people:{'person.test':'Resident'},weather:'weather.test',link_power:'sensor.test_grid',link_irrigation:'switch.sprinkler',
+    favorites:{'light.test':'Reading','fan.clean':'Air','media_player.screen':'Screen','lawn_mower.test':'Mower'},
+    vehicles:[{name:'Demo',due:'2027-01-03',door:'cover.test'}],blocks:[{title:'Demo',config:{type:'tile',entity:'light.test'}}]});
+  const built=await genWith(next,current),startCalls=calls.length;
+  const panel2=Object.assign(Object.create(panel.prototype),{h:current,c:next,m:built,personal:{},page:'home',pending:new Set(),
+    events:[],today:p.today,paint(){},toast(){},dialog:{open:true},desired:new Map(),q(){return null},sync(){}});
+  const alerts=panel2.suggestions();
+  for(const key of ['heat','door','battery','away','rain','service'])assert.ok(alerts.includes('dismiss:'+key),key);
+  assert.match(panel2.summary(),/radiator/);
+  assert.equal(util.supports(current,'scene.study','turn_on'),true);
+  assert.equal(util.supports(current,'scene.night','turn_on'),false);
+  assert.equal(util.supports({...current,connected:false},'cover.test','open_cover'),false);
+  assert.match(panel2.deviceSheet('light.test'),/class="wheel"/);
+  assert.match(panel2.deviceSheet('climate.test'),/thermo adjustable/);
+  assert.match(panel2.deviceSheet('fan.clean'),/filter_test/);
+  assert.match(panel2.deviceSheet('media_player.screen'),/remote:LEFT/);
+  assert.match(panel2.deviceSheet('lawn_mower.test'),/start_mowing/);
+  assert.doesNotMatch(panel2.deviceSheet('lawn_mower.test'),/device:pause/);
+  assert.doesNotMatch(panel2.deviceSheet('cover.test'),/stop_cover/);
+  for(const page of ['home','energy2','weather2','garage2','security']){
+    panel2.page=page;const view=panel2.body();
+    assert.ok(view.length);assert.doesNotMatch(view,/NaN|undefined/);
+  }
+  assert.equal(panel2.desired.get('custom-block_0').type,'tile');
+  assert.match(panel2.energyPage(),/test_load/);
+  panel2.energyPeriod='month';panel2.energyPage();assert.equal(panel2.desired.get('watts-month').hours_to_show,720);
+  const sparse=Object.assign(Object.create(panel.prototype),{h:{states:{}},c:{},m:await genWith({},{states:{}}),desired:new Map(),events:[],today:p.today});
+  for(const page of ['home','energy2','weather2','garage2','security']){
+    sparse.page=page;assert.doesNotMatch(sparse.body(),/NaN|undefined/);
+  }
+  Object.assign(editor,{c:JSON.parse(JSON.stringify(next)),h:current,lang:'de'});
+  for(const page of ['wizard','design2','scenes','energy2','weather2','garage2','blocks','rules','backup']){
+    editor.page=page;const html=editor.content();assert.ok(html.length);assert.doesNotMatch(html,/NaN|undefined/);
+  }
+  panel2.draft=util.layoutFor(next,{hidden:['summary','people']});
+  assert.deepEqual([...panel2.draft.hidden],['people']);
+  panel2.moveItem('favorites',0,1);assert.equal(panel2.ordered('favorites')[0],'fan.clean');
+  panel2.localKey='heem.test';await panel2.builderAction('saveLayout');
+  assert.equal(JSON.parse(local.get('heem.test')).layout.items.favorites[0],'fan.clean');
+  assert.equal(calls.length,startCalls,'Render, edit and save must not call device services');
+  panel2.deviceId='cover.test';context.window.confirm=()=>false;
+  await panel2.deviceAction('close_cover');assert.equal(calls.length,startCalls);
+  context.window.confirm=()=>true;
+  await panel2.deviceAction('position','105');assert.equal(calls.at(-1)[2].position,100);
+  panel2.deviceId='media_player.screen';
+  await panel2.deviceAction('volume','35');assert.equal(calls.at(-1)[2].volume_level,.35);
+  await panel2.deviceAction('remote','LEFT');assert.equal(calls.at(-1)[2].entity_id,'remote.screen');
+  current.connected=false;const offline=calls.length;
+  await panel2.deviceAction('volume','90');assert.equal(calls.length,offline);
+  current.connected=true;let forecastCallback,stopped=false;
+  current.connection={subscribeMessage:async cb=>{forecastCallback=cb;return ()=>{stopped=true}}};
+  panel2.page='weather2';panel2.watchWeather();await Promise.resolve();
+  forecastCallback({forecast:[{datetime:new Date(Date.now()+3600000).toISOString(),precipitation_probability:80}]});
+  assert.ok(panel2.rainSoon());panel2.stopWeather();await Promise.resolve();assert.ok(stopped);
+  forecastCallback({forecast:[{}]});assert.equal(panel2.forecast.length,0);
 
   console.log('HEEM checks passed');
 })().catch(err=>{console.error(err);process.exitCode=1});

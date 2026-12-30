@@ -1,5 +1,18 @@
 # HEEM changelog
 
+## v2.0.0-rc.1 · Home controls and visual editing
+
+This pre-release combines the planned v1.3 through v2.0 work into one upgrade from v1.2.0.
+
+- English is the default. Choose German, French or Luxembourgish for a dashboard or a personal browser profile.
+- Use guided setup, visual design controls, custom images, icon search, card previews, drag-and-drop layouts, backup and restore.
+- Open new controls for lighting, climate, blinds, media players, garage covers, fans, air purifiers and mowers. Activate scenes and review configurable suggestions.
+- Explore energy, security, weather and garage views using Home Assistant entities.
+- Configure wall display behavior, screen saver, motion wake, local PIN and a personal start page.
+- Existing strategy type, resource name, three themes, room shortcuts and waste calendar are retained.
+
+Tested with simulated Home Assistant data. Verify hardware controls, native cards, real camera streams, history and kiosk support on a test installation. See the [setup guide](README.md#try-heem-20).
+
 ## v1.2.0 · Rooms and waste collection
 
 - Group rooms by floor. Show temperature, humidity or garage status and up to four configurable shortcuts per room.

@@ -52,7 +52,7 @@ not liable for losses or damages arising from its use.
 
 Project: https://github.com/SmashZip/ha-heem
 */
-/* HEEM 1.2.0 | Home Assistant dashboard strategy + responsive panel
+/* HEEM 2.0.0-rc.1 | Home Assistant dashboard strategy + responsive panel
  * Standalone ES module. All household configuration comes from Lovelace.
  */
 const CSS = `:host{display:block;width:100%;height:var(--zh-height,100dvh);container-type:inline-size;isolation:isolate;text-align:left}
@@ -276,6 +276,114 @@ nav.glass{border-radius:34px}nav button{border-radius:26px}
 @container(min-width:1230px){.roomgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-transparency:reduce){.shell .roomcard,.shell .dates,.shell .pickup{background:#1b2b45}}
 
+
+:host(:fullscreen){height:100dvh;background:#0b1528}
+.shell{--warm:var(--gold);--space:var(--gap);--round2:22px;--density:1;--panelglass:linear-gradient(150deg,#cbddfa30,#8a9ecc12),#11203b8a}
+.shell .zone .inside{min-width:0;container:zone/inline-size}
+.builder,.vehicles,.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space);align-items:start}
+.zone{min-width:0;grid-column:span 2}
+.zone.editable{border:1px dashed #ffffff78;border-radius:20px;margin-top:12px;padding:8px;min-height:60px;background:#1f314844}
+.zone.lift{opacity:.55}.zone.drop{border:2px solid var(--gold);box-shadow:0 0 0 3px #ffd37033}
+.edithead,.editbar,.buttons,.dpad,.suggest,.rail2,.metrics,.compass,.linked button,.vehicle button,.disk,.entrytool{display:flex;align-items:center;gap:10px}
+.edithead{position:sticky;z-index:6;top:4px;padding:7px;margin-top:8px;background:#1a243aeb;border-radius:20px}
+.editbar{gap:4px;position:relative;z-index:1}.editbar span,.edithead b,.suggest span,.linked button span,.vehicle span{flex:1;min-width:0;overflow-wrap:anywhere}
+.editbar button{height:36px;width:32px;justify-content:center;--mdc-icon-size:19px;border-radius:12px;background:#ffffff16}
+.grab{touch-action:none;cursor:grab}.grab ha-icon{pointer-events:none}
+.editable .inside{opacity:.8}.editbar:has([icon="mdi:eye-off"])~.inside{opacity:.25;max-height:120px;overflow:hidden}
+.builder .zone .inside>.native{margin-top:16px}
+.scene,.pill{min-height:43px;border-radius:24px;padding:9px 16px;flex:none;font-size:.93em;font-weight:600;white-space:nowrap}
+.scene ha-icon,.suggest>ha-icon,.datum ha-icon,.disk ha-icon,.compass ha-icon,.vehicle>ha-icon,.due{color:var(--warm)}
+.rail2{overflow:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:1px 0 5px}
+.rail2>*{scroll-snap-align:start}
+.suggest{padding:10px 12px;border-radius:19px;margin-top:10px;font-size:.9em}
+.suggest .x{min-height:32px;--mdc-icon-size:18px}.pill,.command,.entrytool{background:#ffffff1a;justify-content:center}
+.primary,.setup.primary{background:var(--warm);color:#142038;font-weight:660}
+button:disabled{opacity:.48;cursor:default}
+.metrics,.vehicles,.plots{gap:var(--space);margin:18px 0;flex-wrap:wrap}
+.datum{flex:1 1 175px;min-height:95px;gap:14px;padding:15px}
+.datum b{font-size:clamp(20px,3cqw,35px);margin-top:4px}.datum small,.datum b{white-space:normal;overflow-wrap:anywhere}
+.plots>*:only-child{grid-column:span 2}
+.linked{margin:14px 0;padding:10px 15px}
+.linked button,.vehicle button{min-height:45px;padding:8px 0;width:100%;border-bottom:1px solid #ffffff1a}
+.linked button:last-child{border:0}.linked i{height:4px;display:block;margin-top:6px;border-radius:4px;background:var(--warm)}
+.vehicle{padding:15px}.vehicle img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
+.vehicle h3{margin:10px 0;font-size:1.28em}.vehicle p{font-size:.9em;margin:10px 0}
+.vehicle>ha-icon{--mdc-icon-size:68px}
+.skyhero{display:flex;width:100%;justify-content:space-between;padding:20px 30px;margin:17px 0;min-height:160px;overflow:hidden}
+.skyhero b{font-weight:500;letter-spacing:-.06em;font-size:4em}.skyhero ha-icon{--mdc-icon-size:4.7em;animation:float2 5s ease-in-out infinite}
+.skyhero.sunny{background:linear-gradient(120deg,#1d4b8c99,#ffac4daa)}.sunny ha-icon{color:#ffe49e}
+.rainfall:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.24;background:repeating-linear-gradient(105deg,transparent 0 20px,#9dd7ff 21px,transparent 22px 40px);animation:rain2 1.8s linear infinite}
+.skyhero{position:relative}.hourly{padding:17px 10px}.hourly div{text-align:center;min-width:66px}.hourly ha-icon{margin:8px 0;--mdc-icon-size:30px}
+.compass{padding:14px;gap:20px;margin-top:16px}.compass i{width:92px;height:92px;display:grid;place-items:center;position:relative;border-radius:50%;border:3px dotted #ffffff66}
+.compass i:before{content:'N';position:absolute;top:1px;font-style:normal;font-size:.75em}
+.compass ha-icon{transform:rotate(var(--bearing));--mdc-icon-size:42px}
+.roomcard.photo{background-size:cover!important;background-position:center!important}
+dialog.sheet{max-height:89dvh;border-radius:32px;background:linear-gradient(140deg,#425276ed,#121a2cf5);backdrop-filter:blur(35px);-webkit-backdrop-filter:blur(35px)}
+.sheet .row>span{min-width:0;flex:1}.sheet .row b{font-size:1.25em}
+.disk{background:#ffffff1c;min-width:46px;height:46px;border-radius:50%;justify-content:center}
+.buttons{gap:7px;margin:14px 0;flex-wrap:wrap}
+.command,.entrytool{min-width:42px;min-height:46px;flex:1 1 auto;padding:10px;font-size:.9em;font-weight:600;border-radius:19px}
+.buttons .command{flex-direction:column;gap:4px}.command ha-icon{--mdc-icon-size:22px}
+.meter{display:grid;gap:8px;margin:14px 0;font-size:.93em;color:#d9e3fa}
+.meter output{float:right;color:white;font-weight:640}
+.meter input{margin:0;width:100%;height:34px;accent-color:var(--warm);cursor:pointer}
+.meter select,.newPin,.pinCheck{border:1px solid #ffffff24;background:#141e35;color:white;border-radius:15px;min-height:44px;padding:10px;width:100%;font-size:16px;margin-top:6px}
+.wheel{width:170px;height:170px;position:relative;border-radius:50%;margin:16px auto;touch-action:none;cursor:crosshair;background:radial-gradient(closest-side,white,transparent),conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
+.wheel i{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:22px;height:22px;border:3px solid white;box-shadow:0 0 8px #0007;border-radius:50%;pointer-events:none}
+.thermo{display:grid;place-items:center;margin:20px auto;background:conic-gradient(from 180deg,#74d3fa,var(--warm) var(--value),#ffffff24 var(--value));width:190px;height:190px;border-radius:50%}
+.thermo div{height:166px;width:166px;border-radius:50%;background:#212e48;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.thermo b{font-size:2.4em}.thermo small{color:#bfcfe8}
+.blind{height:190px;width:160px;background:#90d3ed6e;margin:20px auto;position:relative;overflow:hidden;border:5px solid #ffffff33;border-radius:20px}
+.blind i{position:absolute;top:0;width:100%;height:var(--pos);background:repeating-linear-gradient(#f2f6ffcc 0 10px,#516987 11px 13px);transition:height .25s}
+.blind.moving i{animation:roll2 1s ease-in-out infinite alternate}
+.blind .meter{position:absolute;inset:0;display:flex;margin:0;padding:10px;justify-content:space-between;color:#10203a}
+.blind input{writing-mode:vertical-lr;direction:rtl;height:100%;width:32px}.blind output{display:block;float:none;color:#17233c;font-size:1.8em}
+.album{text-align:center}.album img{width:160px;max-height:170px;object-fit:cover;border-radius:22px}.album b{margin-top:6px}
+.dpad{display:grid;margin:10px auto;max-width:210px;grid-template-columns:repeat(3,1fr);gap:5px}
+.deviceError{color:#ffc59e;margin-top:8px}
+.ambient{position:absolute;inset:0;z-index:20;background:linear-gradient(#040a21ce,#050711e0);width:100%;height:100%;flex-direction:column;justify-content:center;gap:8px;font-size:clamp(17px,3cqw,40px);backdrop-filter:blur(14px);border-radius:0}
+.ambient[hidden]{display:none}.ambient b{font-size:clamp(64px,18cqw,210px);letter-spacing:-.07em;font-weight:450}
+.shell.dimNight:after{content:'';position:absolute;inset:0;z-index:30;background:#01061361;pointer-events:none}
+.shell.gated nav,.shell.gated aside{pointer-events:none;opacity:.35}
+.shell[data-sidebar=hide] aside{display:none}
+@container(min-width:811px){
+ .zone.half{grid-column:span 1}
+ .shell[data-sidebar=hide] nav{display:flex;position:absolute;bottom:15px;width:520px;left:50%;transform:translateX(-50%);padding:6px;z-index:4}
+ .shell[data-sidebar=hide] nav button{flex:1;flex-direction:column;border-radius:33px;padding:9px;font-size:14px}
+ .shell[data-sidebar=hide] main{padding-bottom:115px}
+}
+@container(min-width:720px) and (max-width:810px){
+ .shell[data-sidebar=show] aside{display:block;width:178px}.shell[data-sidebar=show] nav{display:none}
+}
+@container zone (max-width:620px){
+ .inside .roomgrid,.inside .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .inside .summary{font-size:.82em;gap:6px}.inside .summary button{padding:9px 5px}
+ .inside .roomcard{padding:9px}.inside .controls{gap:4px}.inside .roomhead{font-size:15px}
+}
+@container zone (max-width:330px){.inside .roomgrid,.inside .grid{grid-template-columns:minmax(0,1fr)}.inside .summary{grid-template-columns:1fr}}
+@container(max-width:680px){
+ dialog.sheet{width:100%;max-width:100%;margin:auto 0 0;border-radius:30px 30px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ .vehicles,.plots{grid-template-columns:minmax(0,1fr)}.plots>*:only-child{grid-column:auto}
+ .datum{flex-basis:135px;font-size:14px;gap:8px;min-height:82px;padding:12px}
+ .datum b{font-size:19px}.datum small{font-size:12px}
+ .edithead{gap:4px;font-size:14px}.edithead .pill{padding:8px 10px}.editbar{font-size:13px}
+}
+.shell.tuned :is(.tile,.roomcard,.summary button,.glass:not(nav,aside,.photo,.pickup,.round)){border-radius:var(--round2);background:var(--panelglass)}
+.shell.tuned :is(.grid,.roomgrid,.summary,.feeds){gap:var(--space)}
+.shell.tuned .tile{min-height:calc(76px * var(--density))}
+.shell.tuned .roomcard{gap:calc(14px * var(--density))}
+.shell.tuned .tile.on{background:#fffaf0;color:#111927}
+@keyframes rain2{to{background-position:-41px 0}}
+@keyframes float2{50%{transform:translateY(-5px)}}
+@keyframes roll2{to{height:55%}}
+@media(prefers-reduced-motion:reduce){.shell *,.shell *:after{animation:none!important;transition:none!important}}
+
+.reorderItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:10px 0}
+.itemGrip{display:flex;align-items:center;text-align:left;gap:4px;padding:8px;min-height:44px;background:#1a2539ad;border-radius:12px;--mdc-icon-size:18px}
+.itemGrip span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.itemGrip.lift{opacity:.6}.itemGrip.drop{outline:2px solid var(--gold)}
+.thermo.adjustable{touch-action:none;cursor:grab}
+
 `;
 const list = o => Object.keys(o || {});
 const unique = a => [...new Set(a)];
@@ -283,16 +391,16 @@ const domain = id => id?.split('.')[0];
 const valid = s => !!s && !['unknown','unavailable',''].includes(s.state);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-const fmt = x => Number(x).toLocaleString('de-DE',{maximumFractionDigits:1});
+const fmt = (x,lang='de') => Number(x).toLocaleString(lang,{maximumFractionDigits:1});
 const ic = name => `<ha-icon icon="${esc(name?.includes(':')?name:'mdi:'+name)}" aria-hidden="true"></ha-icon>`;
 const button = (action,body,cls='',attrs='') => `<button type="button" class="${cls}" data-do="${esc(action)}" ${attrs}>${body}</button>`;
 const mainNav = {home:['HEEM','home'],rooms:['Räume','sofa'],waste:['Kalender','calendar-month-outline'],more:['Mehr','dots-horizontal']};
 const secondaryNav={cams:['Kameras','video-outline'],tech:['Technik','cog-outline']};
-const extra = {...secondaryNav,people:['Personen','account-multiple-outline'],calendar:['Kalender','calendar-month-outline'],lights:['Licht','lightbulb-outline'],climate:['Klima','thermometer'],security:['Sicherheit','shield-outline']};
+const extra = {...secondaryNav,energy2:['Energie','lightning-bolt'],weather2:['Wetter','weather-partly-cloudy'],garage2:['Garage','garage'],people:['Personen','account-multiple-outline'],calendar:['Kalender','calendar-month-outline'],lights:['Licht','lightbulb-outline'],climate:['Klima','thermometer'],security:['Sicherheit','shield-outline']};
 const themes = {classic:'Classic',hybrid:'Hybrid',liquid:'Liquid Glass'};
 const modes = {auto:'Automatisch',day:'Hell',dusk:'Abend',night:'Dunkel'};
 const classes = {temperature:'thermometer',humidity:'water-percent',battery:'battery-medium',door:'door',window:'window-closed-variant',garage_door:'garage-variant',smoke:'smoke-detector-outline',motion:'motion-sensor',presence:'account-outline',power:'flash-outline',energy:'lightning-bolt-outline',occupancy:'account-outline',moisture:'water-alert-outline'};
-const glyph = {light:'lightbulb-outline',climate:'thermometer',binary_sensor:'radiobox-marked',sensor:'chart-line',switch:'power-socket-eu',media_player:'speaker',cover:'blinds-horizontal',person:'account-outline',calendar:'calendar-month-outline',camera:'video-outline',fan:'fan',vacuum:'robot-vacuum',lock:'lock-outline',weather:'weather-partly-cloudy'};
+const glyph = {lawn_mower:'robot-mower',light:'lightbulb-outline',climate:'thermometer',binary_sensor:'radiobox-marked',sensor:'chart-line',switch:'power-socket-eu',media_player:'speaker',cover:'blinds-horizontal',person:'account-outline',calendar:'calendar-month-outline',camera:'video-outline',fan:'fan',vacuum:'robot-vacuum',lock:'lock-outline',weather:'weather-partly-cloudy'};
 const deviceTypes = new Set([...list(glyph),'humidifier','water_heater','lawn_mower','alarm_control_panel','valve']);
 const contacts = ['door','garage_door','window','opening'];
 const hazards = ['smoke','gas','carbon_monoxide','moisture','safety'];
@@ -301,7 +409,7 @@ const hidden = e => e && (e.hidden_by || e.disabled_by || e.hidden || e.disabled
 const DAY=86400000;
 const dayDate=n=>new Date(n*DAY);
 const dayISO=n=>dayDate(n).toISOString().slice(0,10);
-const dayFormat=(n,opts)=>dayDate(n).toLocaleDateString('de-DE',{...opts,timeZone:'UTC'});
+const dayFormat=(n,opts,lang='de')=>dayDate(n).toLocaleDateString(lang,{...opts,timeZone:'UTC'});
 function civilDay(value,zone){
   const raw=value?.dateTime??value?.date??value;
   if(!raw)return NaN;
@@ -379,6 +487,543 @@ const quickGlyph=(id,h)=>{
   return a.icon||(d==='media_player'&&a.device_class==='tv'?'television':d==='cover'&&['garage','door','gate'].includes(a.device_class)?'garage-variant':classes[a.device_class]||glyph[d]||'circle-outline');
 };
 
+// HEEM 2.0 · shared configuration, device capabilities and layout
+const bound=(n,min,max,fallback=min)=>Number.isFinite(+n)?Math.min(max,Math.max(min,+n)):fallback;
+const active=s=>valid(s)&&['open','opening','on','playing','unlocked','mowing','cleaning','home'].includes(s.state);
+const languageNames={de:'Deutsch',en:'English',fr:'Français',lb:'Lëtzebuergesch'};
+const langOf=(c,h)=>Object.hasOwn(languageNames,c?.language)?c.language:'en';
+const localRead=(key,defaultValue={})=>{try{return JSON.parse(localStorage.getItem(key))??defaultValue}catch{return defaultValue}};
+const localWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+const knownImage=v=>typeof v==='string'&&(/^(?:\/(?!\/)|https:\/\/|data:image\/(?:jpeg|png|webp);base64,)/i.test(v))&&!/[\s"'()\\<>]/.test(v)?v:'';
+const labelOf=(h,id)=>h.states[id]?.attributes?.friendly_name||id;
+const iconNames=unique([...Object.values(glyph),...Object.values(classes),
+  ...'home home-outline home-floor-0 home-floor-1 sofa bed-outline silverware-fork-knife fridge shower toilet desk desktop-tower-monitor controller-classic garage garage-open gate car car-sports car-electric bicycle wrench tools battery-charging hammer table-chair stairs tree flower water pump pool grill patio-heater outdoor-lamp wall-sconce ceiling-light lamp floor-lamp lightbulb-group light-switch led-strip-variant chandelier television remote soundbar music headphones speaker-multiple fan air-purifier air-filter robot-mower robot-vacuum radiator thermostat fireplace washing-machine coffee maker microwave dishwasher power plug clock-outline star star-outline weather-sunny weather-night weather-partly-cloudy sun-wireless solar-power home-battery lightning-bolt motion-sensor shield-lock bell-ring account-group video lock-open curtain roller-shade blinds window-open bottle-wine layers-triple recycle leaf trash-can cinema movie-open party-popper sleep run exit-run heart palette image camera-iris'.split(' ')]);
+const bindings={
+  power:['Netzleistung','power'],solar:['Solarleistung','power'],storage:['Batteriestand','battery'],
+  consumption:['Energiezähler','energy'],cost:['Kosten','monetary'],indoor:['Innentemperatur','temperature'],
+  outside:['Außentemperatur','temperature'],wind:['Windgeschwindigkeit','wind_speed'],direction:['Windrichtung','wind_direction'],
+  rain:['Niederschlag','precipitation'],warning:['Wetterwarnung','problem'],radar:['Regenradar','camera'],
+  irrigation:['Bewässerung','switch'],movement:['Bewegung zum Aufwecken','motion'],
+  garageTemp:['Garagentemperatur','temperature'],garageHumidity:['Garagenfeuchte','humidity']
+};
+const ruleNames={service:'Wartung',door:'Garage offen',heat:'Heizung bei offenem Fenster',trash:'Abholung morgen',battery:'Batterien',away:'Licht bei Abwesenheit',rain:'Regen und Bewässerung'};
+const garageDoor=s=>['garage','garage_door','gate'].includes(s?.attributes?.device_class);
+const motionSensor=s=>['motion','occupancy','presence'].includes(s?.attributes?.device_class);
+function enrich(m,c,h,skip){
+  const visible=id=>!skip.has(id)&&!hidden(h.entities?.[id]);
+  const ids=list(h.states).filter(visible),d=id=>domain(id),dc=id=>h.states[id]?.attributes?.device_class;
+  const auto=c.discover!==false;
+  m.scenes=Object.fromEntries(unique([...(c.entity_order?.scenes||[]),...list(c.scenes)]).filter(id=>d(id)==='scene'&&visible(id)&&Object.hasOwn(c.scenes||{},id)).map(id=>[id,c.scenes[id]]));
+  if(auto&&c.scenes===undefined)for(const id of ids.filter(id=>d(id)==='scene').slice(0,8))m.scenes[id]=labelOf(h,id);
+  const scope=auto?ids:ids.filter(id=>m.watch.includes(id));
+  m.motion=scope.filter(id=>d(id)==='binary_sensor'&&motionSensor(h.states[id]));
+  m.panels=scope.filter(id=>d(id)==='alarm_control_panel');
+  m.doors=scope.filter(id=>['cover','binary_sensor'].includes(d(id))&&garageDoor(h.states[id]));
+  m.consumers=scope.filter(id=>d(id)==='sensor'&&dc(id)==='power');
+  m.links={};
+  for(const [k,[,cls]] of Object.entries(bindings)){
+    const selected=c['link_'+k];
+    const suggested=auto&&['wind','direction','rain','consumption','cost','solar','power','storage','radar'].includes(k)?ids.find(id=>{
+      const text=norm(id+' '+labelOf(h,id));
+      if(k==='radar')return ['camera','image'].includes(d(id))&&/radar/.test(text);
+      if(dc(id)!==cls)return false;
+      if(k==='solar')return /solar|photovolta|pvpower|pvleistung/.test(text);
+      if(k==='power')return /grid|netz|wholehouse|totalpower|hausverbrauch/.test(text);
+      if(k==='storage')return /speicher|homebattery|powerwall/.test(text);
+      if(k==='cost'||k==='consumption')return /electric|strom|grid|netz|totalenergy/.test(text);
+      return true;
+    }):null;
+    const id=selected||suggested;
+    if(id&&id!=='none'&&visible(id))m.links[k]=id;
+  }
+  m.related={};
+  for(const id of m.watch.filter(id=>['fan','lawn_mower','media_player'].includes(d(id)))){
+    const device=h.entities?.[id]?.device_id;
+    if(device)m.related[id]=ids.filter(x=>h.entities?.[x]?.device_id===device&&['sensor','remote'].includes(d(x)));
+  }
+  m.vehicles=(c.vehicles||[]).map(v=>({...v,charger:visible(v.charger)?v.charger:'',status:visible(v.status)?v.status:'',door:visible(v.door)?v.door:''}));
+  const watch=unique([...m.watch,...m.motion,...m.panels,...m.doors,...m.consumers,...Object.values(m.links),...Object.values(m.related).flat(),...m.vehicles.flatMap(v=>[v.charger,v.status,v.door]),...list(m.scenes)].filter(Boolean));
+  m.watch=watch;return m;
+}
+const homes=c=>({...sections,...Object.fromEntries((c.blocks||[]).map((b,i)=>['block_'+i,b.title||'Karte '+(i+1)]))});
+function layoutFor(c,over={}){
+  const names=homes(c);
+  const order=unique([...(over.order||[]),...(c.sections||[]),...list(names)]).filter(k=>Object.hasOwn(names,k));
+  return {order,hidden:(over.hidden||c.hidden_sections||[]).filter(k=>k!=='summary'),sizes:{...c.sizes,...over.sizes},titles:{...c.titles,...over.titles},items:{...c.item_order,...over.items}};
+}
+const orderItems=(ids,order=[])=>unique([...order,...ids]).filter(id=>ids.includes(id));
+function reorder(ids,from,to){
+  const a=[...ids];
+  if(from>=0&&to>=0&&from<a.length&&to<a.length)a.splice(to,0,...a.splice(from,1));
+  return a;
+}
+function validateConfig(config){
+  if(!config||typeof config!=='object'||Array.isArray(config)||config.type!=='custom:heem')throw Error('Keine HEEM-Konfiguration');
+  const validate=(v,depth=0)=>{
+    if(depth>32)throw Error('Konfiguration zu tief');
+    if(!v||typeof v!=='object')return;
+    for(const k of list(v)){
+      if(['__proto__','prototype','constructor'].includes(k))throw Error('Ungültiger Schlüssel');
+      validate(v[k],depth+1);
+    }
+  };
+  validate(config);
+  for(const key of ['sections','hidden_sections','exclude','rooms','vehicles','blocks','waste_types','alarms','openings'])if(config[key]!=null&&!Array.isArray(config[key]))throw Error('Ungültig · '+key);
+  for(const r of config.rooms||[])if(!r?.name?.trim()||r.controls&&!Array.isArray(r.controls))throw Error('Raumname oder Schnellzugriff fehlt');
+  for(const b of config.blocks||[])if(!b?.config?.type||b.config.type==='custom:heem-panel')throw Error('Ungültige Karte');
+  for(const k of ['cameras','calendars','favorites','people','technical','scenes'])if(config[k]&&(typeof config[k]!=='object'||Array.isArray(config[k])))throw Error('Ungültig · '+k);
+  const object=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+  const strings=v=>Array.isArray(v)&&v.every(item=>typeof item==='string');
+  for(const key of ['exclude','sections','hidden_sections','hidden_areas','alarms','openings'])
+    if(config[key]!=null&&!strings(config[key]))throw Error('Ungültig · '+key);
+  for(const key of ['entity_order','item_order','sizes','titles'])
+    if(config[key]!=null&&!object(config[key]))throw Error('Ungültig · '+key);
+  for(const key of ['entity_order','item_order'])for(const order of Object.values(config[key]||{}))
+    if(!strings(order))throw Error('Ungültig · '+key);
+  for(const v of [...(config.vehicles||[]),...(config.waste_types||[])])
+    if(!object(v)||typeof v.name!=='string'||!v.name.trim())throw Error('Name fehlt');
+  for(const r of config.rooms||[]){
+    for(const k of ['controls','ignored','aliases','entity_order'])if(r[k]!=null&&!strings(r[k]))throw Error('Ungültig · '+k);
+    if(r.entities!=null&&!object(r.entities))throw Error('Ungültiger Raum');
+  }
+  for(const b of config.blocks||[])if(typeof b.config.type!=='string'||!b.config.type.trim()||b.config.type==='custom:')throw Error('Ungültige Karte');
+  return config;
+}
+function saveJSON(value,name){
+  const href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=href;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(href),30000);
+}
+async function resizePhoto(file){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>16000000)throw Error('JPG, PNG oder WebP bis 16 MB');
+  const bitmap=await createImageBitmap(file);
+  const f=Math.min(1,1440/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*f);canvas.height=Math.round(bitmap.height*f);
+  canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+  const data=canvas.toDataURL('image/webp',.74);
+  if(data.length>360000)throw Error('Bild zu groß. Bitte kleineres Bild wählen.');
+  return data;
+}
+const photoField=(key,label,value)=>`<div class="photoEdit"><label>${esc(label)}<input type="file" accept="image/png,image/jpeg,image/webp" data-photo="${key}"></label>${knownImage(value)?`<img alt="" src="${esc(value)}">${button('clearPhoto:'+key,ic('close'),'','aria-label="Bild entfernen"')}`:''}</div>`;
+const visualSlider=(k,label,v,min,max,step=1)=>`<label class="vslider">${esc(label)}<input type="range" min="${min}" max="${max}" step="${step}" value="${bound(v,min,max)}" data-field="${k}"><output>${bound(v,min,max)}</output></label>`;
+const serviceCapabilities={
+  light:{turn_on:0,turn_off:0},climate:{set_temperature:1,set_hvac_mode:0},fan:{set_percentage:1,set_preset_mode:8,turn_on:0,turn_off:0},
+  cover:{open_cover:1,close_cover:2,set_cover_position:4,stop_cover:8},
+  media_player:{media_play:16384,media_pause:1,volume_set:4,volume_mute:8,media_previous_track:16,media_next_track:32,select_source:2048,turn_on:128,turn_off:256},
+  lawn_mower:{start_mowing:1,pause:2,dock:4,stop:8},scene:{turn_on:0},switch:{turn_on:0,turn_off:0},remote:{send_command:0}
+};
+function supports(h,id,action){
+  const s=h.states[id],d=domain(id),flag=serviceCapabilities[d]?.[action];
+  return (valid(s)||(d==='scene'&&s?.state==='unknown'))&&h.connected!==false&&flag!==undefined&&(!flag||!!(s.attributes.supported_features&flag))&&(!h.services?.[d]||!!h.services[d][action]);
+}
+
+const translationRows=`Räume|Rooms|Pièces|Zëmmeren
+Raum|Room|Pièce|Zëmmer
+Raum hinzufügen|Add room|Ajouter une pièce|Zëmmer dobäisetzen
+Raum bearbeiten|Edit room|Modifier la pièce|Zëmmer änneren
+Raumname|Room name|Nom de la pièce|Numm vum Zëmmer
+Etage|Floor|Étage|Stack
+Weitere Räume|Other rooms|Autres pièces|Aner Zëmmeren
+Kameras|Cameras|Caméras|Kameraen
+Kalender|Calendar|Calendrier|Kalenner
+Alle Termine|All events|Tous les événements|All Terminer
+Mehr|More|Plus|Méi
+Übersicht|Overview|Vue d’ensemble|Iwwersiicht
+Favoriten|Favorites|Favoris|Favoritten
+Personen|People|Personnes|Persounen
+Licht|Lights|Éclairage|Luuchten
+Klima|Climate|Climat|Klima
+Sicherheit|Security|Sécurité|Sécherheet
+Technik|System|Système|Technik
+Szenen|Scenes|Scènes|Zeenen
+Startseite|Home|Accueil|Startsäit
+Energie|Energy|Énergie|Energie
+Wetter|Weather|Météo|Wieder
+Garage|Garage|Garage|Garage
+Hinweise|Suggestions|Suggestions|Hiweiser
+Einrichten|Set up|Configurer|Ariichten
+Einrichtung|Setup|Configuration|Ariichten
+Einrichtung abgeschlossen|Setup complete|Configuration terminée|Fäerdeg ageriicht
+Automatische Erkennung|Auto discovery|Détection automatique|Automatesch Erkennung
+Einstellungen|Settings|Réglages|Astellungen
+Darstellung|Appearance|Apparence|Ausgesinn
+Darstellung und mehr|Appearance and more|Apparence et plus|Ausgesinn a méi
+Dieses Gerät|This device|Cet appareil|Dësen Apparat
+Alle|Everyone|Tout le monde|Jiddereen
+Layout bearbeiten|Edit layout|Modifier la disposition|Layout änneren
+Gemeinsames Layout|Shared layout|Disposition partagée|Gemeinsame Layout
+Design|Design|Design|Design
+Hintergrund|Background|Arrière-plan|Hannergrond
+Automatisch|Automatic|Automatique|Automatesch
+Hell|Light|Clair|Hell
+Abend|Dusk|Crépuscule|Owend
+Dunkel|Dark|Sombre|Däischter
+Allgemein|General|Général|Allgemeng
+Titel|Title|Titre|Titel
+Standarddesign|Default theme|Thème par défaut|Standarddesign
+Sprache|Language|Langue|Sprooch
+Speichern|Save|Enregistrer|Späicheren
+Abbrechen|Cancel|Annuler|Ofbriechen
+Entfernen|Remove|Supprimer|Ewechhuelen
+Übernehmen|Apply|Appliquer|Iwwerhuelen
+Schließen|Close|Fermer|Zoumaachen
+Öffnen|Open|Ouvrir|Opmaachen
+An|On|Allumé|Un
+Ein|On|Activé|Un
+Aus|Off|Éteint|Aus
+Einschalten|Turn on|Allumer|Umaachen
+Ausschalten|Turn off|Éteindre|Ausmaachen
+Offen|Open|Ouvert|Op
+Geschlossen|Closed|Fermé|Zou
+Alles zu|All closed|Tout fermé|Alles zou
+Daheim|Home|À la maison|Doheem
+Unterwegs|Away|Absent|Ënnerwee
+Zurück|Back|Retour|Zréck
+Weiter|Next|Suivant|Weider
+Fertig|Done|Terminé|Fäerdeg
+Standard|Default|Par défaut|Standard
+Zurücksetzen|Reset|Réinitialiser|Zerécksetzen
+Helligkeit|Brightness|Luminosité|Hellegkeet
+Farbe|Color|Couleur|Faarf
+Farbton|Hue|Teinte|Faarftoun
+Farbtemperatur|Color temperature|Température de couleur|Faarftemperatur
+Solltemperatur|Target temperature|Consigne|Ziltemperatur
+Betriebsart|Operating mode|Mode de fonctionnement|Betribsmodus
+Lautstärke|Volume|Volume|Lautstäerkt
+Quelle|Source|Source|Quell
+Geschwindigkeit|Speed|Vitesse|Vitesse
+Modus|Mode|Mode|Modus
+Heizung|Heating|Chauffage|Heizung
+Warnmelder|Detectors|Détecteurs|Melder
+Türen & Fenster|Doors & windows|Portes et fenêtres|Dieren a Fënsteren
+Ausgeblendet|Hidden|Masqué|Verstoppt
+Schnellzugriffe bearbeiten|Edit shortcuts|Modifier les raccourcis|Ofkierzungen änneren
+Schnellzugriffe|Shortcuts|Raccourcis|Ofkierzungen
+Entität hinzufügen|Add entity|Ajouter une entité|Entitéit dobäisetzen
+Entität suchen|Search entities|Rechercher une entité|Entitéit sichen
+Entität|Entity|Entité|Entitéit
+Name oder Entitäts-ID|Name or entity ID|Nom ou ID d’entité|Numm oder Entitéits-ID
+Am Griff ziehen oder mit den Pfeilen sortieren.|Drag a handle or use the arrows.|Glissez une poignée ou utilisez les flèches.|Zéi um Grëff oder benotz d’Feiler.
+Noch keine Einträge.|No entries yet.|Aucune entrée.|Nach keng Einträg.
+Änderungen gelten für alle Nutzer dieses Dashboards.|Changes apply to everyone using this dashboard.|Les changements concernent tous les utilisateurs.|D’Ännerunge gëlle fir all Benotzer.
+Anzeigen & sortieren|Show & arrange|Afficher et trier|Weisen an zortéieren
+Design, Wetter & Erkennung|Design, weather and discovery|Design, météo et détection|Design, Wieder an Erkennung
+Design & Sprache|Design & language|Design et langue|Design a Sprooch
+Gerätesteuerung|Device controls|Commandes|Steierung
+Akzentfarbe|Accent color|Couleur d’accent|Akzentfaarf
+Deckkraft|Opacity|Opacité|Deckkraaft
+Ecken|Corners|Coins|Ecken
+Abstand|Spacing|Espacement|Ofstand
+Kartengröße|Card size|Taille des cartes|Kaartegréisst
+Hintergrundbild|Wallpaper|Fond d’écran|Hannergrondbild
+Raumbild|Room image|Photo de la pièce|Foto vum Zëmmer
+Karten|Cards|Cartes|Kaarten
+Karte hinzufügen|Add card|Ajouter une carte|Kaart dobäisetzen
+Karte entfernen|Remove card|Supprimer la carte|Kaart ewechhuelen
+Kartentyp|Card type|Type de carte|Kaartentyp
+Vorschau|Preview|Aperçu|Virschau
+Sicherung|Backup|Sauvegarde|Sécherung
+Exportieren|Export|Exporter|Exportéieren
+Importieren|Import|Importer|Importéieren
+Letzte Sicherung laden|Restore last backup|Charger la dernière sauvegarde|Lescht Sécherung lueden
+Seitenleiste|Sidebar|Barre latérale|Säiteleeschte
+Bildschirmschoner|Screen saver|Écran de veille|Bildschiermschoner
+Zurück zur Startseite|Return home|Retour à l’accueil|Zréck op d’Startsäit
+Bewegung zum Aufwecken|Wake on motion|Réveil par mouvement|Mat Beweegung erwächen
+Nachtdimmung|Dim at night|Atténuation de nuit|Nuets ofdonkelen
+Display aktiv halten|Keep screen awake|Garder l’écran allumé|Bildschierm uloossen
+Vollbild|Full screen|Plein écran|Vollbild
+PIN entfernen|Remove PIN|Supprimer le PIN|PIN ewechhuelen
+Aktion bestätigen|Confirm action|Confirmer l’action|Aktioun bestätegen
+Aktion fehlgeschlagen|Action failed|Échec de l’action|Aktioun feelgeschloen
+Einstellungen gespeichert|Settings saved|Réglages enregistrés|Astellunge gespäichert
+Alarmanlage|Alarm panel|Alarme|Alarmanlag
+Bewegung · 24 Stunden|Motion · 24 hours|Mouvements · 24 h|Beweegung · 24 Stonnen
+Netzleistung|Grid power|Puissance réseau|Netzleeschtung
+Solarleistung|Solar power|Puissance solaire|Solarleeschtung
+Batteriestand|Battery level|Niveau de batterie|Batteriestand
+Energiezähler|Energy meter|Compteur d’énergie|Energiezieler
+Kosten|Cost|Coût|Käschten
+Größte Verbraucher|Top consumers|Principaux consommateurs|Gréisst Verbraucher
+Tag|Day|Jour|Dag
+Woche|Week|Semaine|Woch
+Monat|Month|Mois|Mount
+Innentemperatur|Indoor temperature|Température intérieure|Bannentemperatur
+Außentemperatur|Outdoor temperature|Température extérieure|Baussentemperatur
+Windgeschwindigkeit|Wind speed|Vitesse du vent|Wandvitesse
+Windrichtung|Wind direction|Direction du vent|Wandrichtung
+Niederschlag|Rainfall|Précipitations|Nidderschlag
+Regenradar|Rain radar|Radar de pluie|Reerad­ar
+Wetterwarnung|Weather alert|Alerte météo|Wiederwarnung
+Bewässerung|Irrigation|Arrosage|Bewässerung
+Garagentore|Garage doors|Portes de garage|Garagepaarten
+Garagenfeuchte|Garage humidity|Humidité du garage|Fiichtegkeet an der Garage
+Garagentemperatur|Garage temperature|Température du garage|Garagentemperatur
+Fahrzeug hinzufügen|Add vehicle|Ajouter un véhicule|Gefier dobäisetzen
+Wartung|Maintenance|Entretien|Ënnerhalt
+Ladegerät|Charger|Chargeur|Chargeur
+Garagentor|Garage door|Porte de garage|Garagepaart
+Garage offen|Garage open|Garage ouvert|Garage op
+Heizung bei offenem Fenster|Heating with an open window|Chauffage et fenêtre ouverte|Heizung bei oppener Fënster
+Batterie schwach|Low battery|Batterie faible|Batterie schwaach
+Batterien|Batteries|Batteries|Batterien
+Regen und Bewässerung|Rain and irrigation|Pluie et arrosage|Reen a Bewässerung
+Prüfen|Review|Vérifier|Nokucken
+Licht aus|Lights off|Éteindre|Luuchten aus
+Abfallkalender|Waste calendar|Calendrier des déchets|Offallkalenner
+Abfallarten|Waste types|Types de déchets|Offallzorten
+Nächste Abholung|Next collection|Prochaine collecte|Nächst Kollekt
+Weitere Abholungen|Upcoming collections|Collectes suivantes|Weider Kollekte
+Abholung morgen|Collection tomorrow|Collecte demain|Muer Kollekt
+Abholungen im Monat|This month|Ce mois-ci|Dëse Mount
+Abholungen der Woche|This week|Cette semaine|Dës Woch
+Heute|Today|Aujourd’hui|Haut
+Morgen|Tomorrow|Demain|Muer
+Zurück zu heute|Back to today|Retour à aujourd’hui|Zréck op haut
+Heute Abend bereitstellen|Put out tonight|Sortir ce soir|Haut den Owend erausstellen
+Nicht verfügbar|Unavailable|Indisponible|Net verfügbar
+Unbekannt|Unknown|Inconnu|Onbekannt
+Schalter|Switches|Interrupteurs|Schalter
+Weitere Geräte & Sensoren|More devices & sensors|Autres appareils et capteurs|Aner Apparater a Sensoren
+Systemstatus|System status|État du système|Systemstatus
+Verlauf · 24 Stunden|History · 24 hours|Historique · 24 h|Verlaf · 24 Stonnen
+Noch keine Räume eingerichtet.|No rooms set up yet.|Aucune pièce configurée.|Nach keng Zëmmeren ageriicht.
+Keine Einträge vorhanden.|No entries.|Aucune entrée.|Keng Einträg.
+Wetterstation auswählen.|Choose a weather station.|Choisissez une station météo.|Wiederstatioun auswielen.
+Energiezähler oder Leistungssensor auswählen.|Choose an energy meter or power sensor.|Choisissez un compteur ou un capteur de puissance.|Energiezieler oder Leeschtungssensor auswielen.
+Keine aufgezeichnete Bewegung|No motion recorded|Aucun mouvement enregistré|Keng Beweegung opgeholl
+Verlauf nicht verfügbar|History unavailable|Historique indisponible|Verlaf net disponibel
+Automatisch folgt dem Sonnenstand und Wetter. Die Auswahl gilt für diesen Browser.|Automatic follows the sun and weather. Choices apply to this browser.|Le mode automatique suit le soleil et la météo. Le choix reste dans ce navigateur.|Automatesch follegt der Sonn an dem Wieder. De Choix gëllt fir dëse Browser.
+an|on|allumé(s)|un
+offen|open|ouvert(s)|op
+unklar|unknown|inconnu(s)|onkloer
+Sicherheitsstatus unbekannt|unknown security states|états de sécurité inconnus|Sécherheetszoustänn onbekannt
+Ausblenden|Dismiss|Masquer|Ausblenden
+Zum Dimmen wischen oder Pfeiltasten links und rechts verwenden|Swipe or use arrow keys to dim|Balayez ou utilisez les flèches pour régler la luminosité|Wëschen oder Feiltaste benotzen
+Dialog schließen|Close dialog|Fermer la fenêtre|Fënster zoumaachen
+Bild entfernen|Remove image|Retirer l’image|Bild ewechhuelen
+Ungespeicherte Änderungen verwerfen?|Discard unsaved changes?|Abandonner les modifications ?|Ännerunge verwerfen?
+Änderungen gelten für alle Nutzer dieses Dashboards.|Changes apply to everyone using this dashboard.|Les changements concernent tous les utilisateurs de ce tableau de bord.|D'Ännerunge gëlle fir all Benotzer vun dësem Dashboard.
+Die persönliche Auswahl im Menü ⋯ hat auf diesem Gerät Vorrang.|Personal choices in ⋯ take priority on this device.|Les choix personnels du menu ⋯ sont prioritaires sur cet appareil.|Perséinlech Astellungen am Menü ⋯ hunn op dësem Apparat Virrang.
+Nur vertrauenswürdige HEEM-Dateien verwenden. Die Sicherung enthält Bilder und Gerätekonfigurationen.|Only import trusted HEEM files. Backups include photos and device settings.|Importez uniquement des fichiers HEEM fiables. La sauvegarde contient les photos et paramètres des appareils.|Nëmme vertrauenswierdeg HEEM-Dateien importéieren. D'Sécherung enthält Fotoen an Astellunge vun den Apparater.
+Lokaler Bedienungsschutz. Home Assistant verwaltet die Zugriffsrechte.|Local settings lock. Home Assistant manages access.|Verrouillage local. Home Assistant gère les accès.|Lokal Spär. Home Assistant geréiert d'Zougrëffsrechter.
+Energiezähler oder Leistungssensor auswählen.|Select an energy meter or power sensor.|Choisissez un compteur d’énergie ou un capteur de puissance.|Wielt en Energiezieler oder e Leeschtungssensor.
+Wetterstation auswählen.|Select a weather station.|Choisissez une station météo.|Wielt eng Wiederstatioun.
+Karte nicht verfügbar|Card unavailable|Carte indisponible|Kaart net disponibel
+Fertig|Done|Terminer|Fäerdeg
+Nach oben|Move up|Monter|No uewen
+Nach unten|Move down|Descendre|No ënnen
+Leer|Empty|Vide|Eidel
+Termin|Due date|Échéance|Datum
+PIN entfernen|Remove PIN|Supprimer le PIN|PIN ewechhuelen
+PIN ungültig|Invalid PIN|PIN incorrect|Falsche PIN
+Standarddesign|Default theme|Thème par défaut|Standarddesign
+Einrichtung abgeschlossen|Setup complete|Configuration terminée|Ariichtung fäerdeg
+Einrichten|Set up|Configurer|Ariichten
+Kennung für lokale Einstellungen|Local settings key|Clé des préférences locales|Schlëssel fir lokal Astellungen
+Geräte in Bereichen automatisch ergänzen|Discover devices in areas|Détecter les appareils des pièces|Apparater an de Beräicher erkennen
+Wiedergabe|Playing|Lecture|Spillt
+Normal|Normal|Normal|Normal
+Keine Sensoren eingerichtet.|No sensors configured.|Aucun capteur configuré.|Keng Sensoren ageriicht.
+Keine Kameras eingerichtet.|No cameras configured.|Aucune caméra configurée.|Keng Kameraen ageriicht.
+Noch keine Einträge.|No entries yet.|Aucune entrée.|Nach keng Einträg.
+Entwurf ersetzen?|Replace draft?|Remplacer le brouillon ?|Entworf ersetzen?
+Am Griff ziehen oder mit den Pfeilen sortieren.|Drag the handle or use the arrows to reorder.|Glissez la poignée ou utilisez les flèches pour trier.|Um Grëff zéien oder mat de Feile sortéieren.`;
+const moreStrings=`Abfallart entfernen|Remove waste type
+Abfallart hinzufügen|Add waste type
+Abfallarten, Farben & Pins|Waste types, colors & pins
+Abfallkalender unvollständig|Waste calendar incomplete
+Alarm · Sensoren prüfen|Alarm · Check sensors
+Alle ausgewählten Kalender|All selected calendars
+Ausgeblendete Bereiche wieder erkennen|Restore hidden areas
+Automatisch auswählen|Select automatically
+Automatische Favoriten verwenden|Use automatic favorites
+Batterie|Battery
+Beim Entfernen eines Sensors wechselt diese Liste zur manuellen Auswahl.|Removing a sensor switches this list to manual selection.
+Beim Tippen|Tap action
+Bereit|Idle
+Bezeichnung|Label
+Bild zu groß. Bitte kleineres Bild wählen.|Choose a smaller image.
+Bilder zu groß|Images exceed the size limit
+Bioabfall|Organic waste|Biodéchets|Biooffall
+Bitte allen Räumen einen Namen geben.|Give each room a name.
+Bitte die Strategie custom:heem verwenden.|Use the custom:heem strategy.
+Bitte ein verbundenes, über die Oberfläche verwaltetes Dashboard als Administrator öffnen.|Open a connected, UI-managed dashboard as an administrator.
+Bitte prüfen|Needs attention
+Breite|Width
+Das Dashboard wurde inzwischen geändert. Bitte neu öffnen und Änderungen prüfen.|Someone edited this dashboard. Reopen it and review the changes.
+Dashboard gewechselt. Bitte Einstellungen neu öffnen.|Dashboard changed. Reopen settings.
+Dashboard konnte nicht geladen werden.|Could not load the dashboard.
+Datei zu groß|File too large
+Der Hinweis erscheint auf dem geöffneten Dashboard. Uhrzeit leer lassen zum Deaktivieren. Persönliche Pins haben Vorrang.|Reminders appear while the dashboard is open. Leave the time blank to turn them off. Personal pins take priority.
+Die ersten beiden Kameras erscheinen auf der Startseite.|The first two cameras appear on the home screen.
+Die Übersicht mit Sicherheitswarnungen bleibt sichtbar. Leere Bereiche werden übersprungen.|The summary and security alerts stay visible. Empty sections are skipped.
+Diese Geräte bleiben in den Listen gespeichert, sind aber im gesamten Dashboard ausgeblendet.|These devices remain in your lists and are hidden throughout the dashboard.
+Dieses Dashboard verwendet keine HEEM-Strategie.|This dashboard does not use HEEM.
+Dimmen fehlgeschlagen|Could not change brightness
+Display-Sperre nicht verfügbar|Screen wake lock unavailable
+Eigene Reihenfolge statt Gruppen|Use custom order across groups
+Einstellung nur für diese Sitzung gespeichert.|Preference saved for this session only.
+Einstellungen werden geladen …|Loading settings…
+Entität nicht gefunden|Entity not found
+Farben, Pins & Hinweise|Colors, pins & reminders
+Fehlt|Missing
+Foto|Photo
+Gerät|Device
+Gerät nicht erreichbar.|Device unavailable.
+Geräte|Devices
+Glas|Glass|Verre|Glas
+HEEM Einstellungen|HEEM settings
+Hinweis am Vorabend|Evening reminder
+Home Assistant verbunden|Home Assistant connected
+Im Kalender anzeigen|Show in calendar
+JPG, PNG oder WebP bis 16 MB|Choose a JPG, PNG or WebP up to 16 MB
+Kalender unter „Abfallkalender“ auswählen. Suchbegriffe mit Kommas trennen. Bei einem eigenen Kalender für eine Abfallart das Suchfeld leeren, um alle Termine zu übernehmen.|Select calendars under Waste calendar. Separate keywords with commas. For a dedicated calendar, clear the keywords to include every event.
+Kalender unvollständig|Incomplete calendar
+Erneut laden|Retry
+Kalender wird geladen …|Loading calendar…
+Kamera|Camera
+Kameradetails|Camera details
+Karte|Card
+Kein Kalender verfügbar.|No calendar available.
+Kein Verlauf|No history
+Keine Geräte verfügbar.|No devices available.
+Keine HEEM-Konfiguration|Invalid HEEM configuration
+Keine Termine|No events
+Keine passenden Abholungen in diesem Zeitraum.|No matching collections for this period.
+Keine passenden Entitäten.|No matching entities.
+Konfiguration zu tief|Too many nested configuration levels
+Licht bei Abwesenheit|Lights on while away
+Licht nicht erreichbar.|Light unavailable.
+Name fehlt|Name required
+Neue Abfallart|New waste type
+Neuer Raum|New room
+Niemand daheim|Nobody home
+Letzte bekannte Werte|Last known values
+Papier|Paper|Papier|Pabeier
+Passende Raumsensoren automatisch ergänzen|Automatically add matching room sensors
+Pausiert|Paused
+Pin gilt nur für diese Sitzung.|Pin saved for this session only.
+Raumname oder Schnellzugriff fehlt|Missing room name or shortcut
+Restmüll|Residual waste|Déchets résiduels|Reschtoffall
+Rollued|Blinds|Volets|Rolllueden
+Schalten|Toggle
+Schalten fehlgeschlagen|Switching failed
+Schließt|Closing
+Schnellzugriff hinzufügen|Add shortcut
+Sicherung fehlgeschlagen|Backup failed
+Sichtbarkeit|Visibility
+Speichern fehlgeschlagen|Save failed
+Speichern fehlgeschlagen. Bitte Berechtigungen prüfen.|Could not save. Check your permissions.
+Sperrmüll|Bulky waste|Encombrants|Sperrmüll
+Standardmäßig anheften|Pin by default
+Station|Dock
+Stopp|Stop
+Stream nicht verfügbar. Bitte Kameradetails öffnen.|Stream unavailable. Open camera details.
+Suchbegriffe|Keywords
+Suche schließen|Close search
+Suche verfeinern für weitere Treffer.|Refine your search to see more results.
+Symbol (MDI)|Icon (MDI)
+Ungültig|Invalid
+Ungültige Karte|Invalid card
+Ungültiger Raum|Invalid room
+Ungültiger Schlüssel|Invalid key
+Unter Einstellungen → Abfallkalender einen Kalender hinzufügen.|Add a calendar in Settings → Waste calendar.
+Verbindung unterbrochen|Disconnected
+Verkleinern|Exit full screen
+Vier Plätze belegt. Zum Austauschen zuerst einen Eintrag entfernen.|All four shortcuts are in use. Remove one to make space.
+Vollbild nicht verfügbar|Full screen unavailable
+Vorschau auf Startseite und in Räumen|Preview on Home and Rooms
+Vorschau bis sechs Monate.|Preview available for up to six months.
+Weiterblättern|Next
+Weitere|Other
+Weitere Bereichsnamen|Other area names
+Weitere Geräte zuerst dem Raum hinzufügen.|Add more devices to this room first.
+Wochenansicht|Week view
+Wähle die Kalender für die Abholung aus. Andere Termine bleiben in der Wochenansicht verfügbar.|Select your collection calendars. Other events remain available in week view.
+Zum Dimmen wischen|Swipe to dim
+Zurückblättern|Previous
+Öffnet|Opening
+＋ Gerät aus diesem Raum wählen|＋ Choose a device in this room
+Bis zu vier Tasten. Ziehen zum Sortieren. Tore, Schlösser und Rollläden öffnen zur Bedienung den Gerätedialog.|Add up to four shortcuts. Drag to reorder. Gates, locks and blinds open device controls.
+* Nicht alle Lichter sind erreichbar.|* Some lights are unavailable.
+24 Stunden|24 hours
+48 Stunden|48 hours
+72 Stunden|72 hours
+7 Tage|7 days
+Woche anzeigen|Show week
+Monat anzeigen|Show month
+Sortieren|Reorder
+Anzeigename|Display name
+unbekannt oder nicht verfügbar|unknown or unavailable
+Gerätedetails|Device details
+Position|Position
+Daten|Data
+Sensoren prüfen|Check sensors
+Entfernen?|Remove?
+Raum aus HEEM entfernen?|Remove this room from HEEM?
+anheften|pin
+lösen|unpin
+angeheftet|pinned
+gelöst|unpinned
+media_previous_track|Previous track
+media_pause|Pause
+media_next_track|Next track
+media_play|Play
+volume_mute|Mute or unmute
+docked|Docked
+mowing|Mowing
+sunny|Sunny
+partlycloudy|Partly cloudy
+clear-night|Clear night
+cloudy|Cloudy
+rainy|Rainy
+pouring|Heavy rain
+lightning-rainy|Thunderstorms
+snowy|Snow
+windy|Windy
+snowy-rainy|Sleet
+fog|Fog
+windy-variant|Windy
+hail|Hail
+lightning|Lightning
+exceptional|Exceptional conditions`;
+const words=new Map((translationRows+'\n'+moreStrings).split('\n').map(l=>{const row=l.split('|');return [row[0],row]}));
+function translateText(value,lang){
+  if(typeof value!=='string'||!lang||lang==='de')return value;
+  const i=list(languageNames).indexOf(lang);
+  const tr=s=>{
+    if(words.has(s))return words.get(s)[i]||s;
+    if(lang==='en'){
+      const counted=s.match(/^(\d+) (Gerät|Geräte|unbekannt oder nicht verfügbar)$/);
+      if(counted)return counted[1]+' '+words.get(counted[2])[1].toLowerCase();
+      if(/^Anzeigename /.test(s))return s.replace(/^Anzeigename /,'Display name ');
+      if(/^Karte \d+$/.test(s))return s.replace('Karte','Card');
+      if(/ anzeigen$/.test(s))return 'Show '+tr(s.slice(0,-9));
+      if(/ (anheften|lösen|angeheftet|gelöst)$/.test(s))return s.replace(/^(.+) (\S+)$/,(_,n,a)=>tr(n)+' '+tr(a));
+    }
+    const counter=s.match(/^(\d+) (an|offen|unklar|Sicherheitsstatus unbekannt)( \*)?$/);
+    if(counter)return counter[1]+' '+(words.get(counter[2])?.[i]||counter[2])+(counter[3]||'');
+    const days=s.match(/^In (\d+) Tagen$/);
+    if(days)return ['','In '+days[1]+' days','Dans '+days[1]+' jours','An '+days[1]+' Deeg'][i];
+    return s;
+  };
+  if(words.has(value.trim()))return value.replace(value.trim(),tr(value.trim()));
+  return value.split(' · ').map(s=>s.replace(s.trim(),()=>tr(s.trim()))).join(' · ');
+}
+function translateUI(root,lang){
+  if(!lang||lang==='de'||!root)return;
+  const walk=document.createTreeWalker(root,5);
+  const skip='style,textarea,.native,[data-raw],.cardEditor,.cardPreview,.itemGrip,.vehicle h3,.feed .overlay b,.album b,.album small,[data-control] option';
+  while(walk.nextNode()){
+    const n=walk.currentNode;
+    if(n.nodeType===3){
+      if(n.parentElement?.closest(skip))continue;
+      const t=translateText(n.data,lang);if(t!==n.data)n.data=t;
+    }else if(!n.closest(skip))for(const attr of ['aria-label','aria-description','placeholder','title']){
+      const v=n.getAttribute(attr);if(v){const t=translateText(v,lang);if(t!==v)n.setAttribute(attr,t)}
+    }
+  }
+}
 function generateModel(c,h) {
   const skip = new Set(c.exclude || []);
   const copy=(o,order=[])=>Object.fromEntries(unique([...order,...list(o)])
@@ -419,10 +1064,13 @@ function generateModel(c,h) {
   const weather=skip.has(c.weather)?null:c.weather||list(h.states).find(id=>domain(id)==='weather'&&!skip.has(id)&&!hidden(h.entities?.[id]));
   const history=skip.has(c.history)?null:c.history;
   const watch=unique([...ids,...alarms,...openings,weather,history,'sun.sun'].filter(Boolean));
-  return {rooms,cameras,people,technical,calendars,favorites,batteries,names,openings,alarms,lights,climate,weather,history,watch};
+  return enrich({rooms,cameras,people,technical,calendars,favorites,batteries,names,openings,alarms,lights,climate,weather,history,watch},c,h,skip);
 }
-const sections={summary:'Übersicht',favorites:'Favoriten',cameras:'Kameras',people:'Personen',calendars:'Kalender',rooms:'Räume'};
+const sections={summary:'Übersicht',suggestions:'Hinweise',scenes:'Szenen',favorites:'Favoriten',cameras:'Kameras',people:'Personen',calendars:'Kalender',rooms:'Räume'};
 const pages={
+  wizard:['Einrichtung','creation'],design2:['Design & Sprache','palette'],
+  scenes:['Szenen','movie-open','scene'],rules:['Hinweise','bell-ring'],
+  energy2:extra.energy2,weather2:extra.weather2,garage2:extra.garage2,blocks:['Karten','view-dashboard-outline'],backup:['Sicherung','backup-restore'],
   general:['Allgemein','tune-variant'],sections:['Startseite','view-dashboard-outline'],
   favorites:['Favoriten','star-outline'],rooms:['Räume','view-grid-outline'],
   cameras:['Kameras','video-outline','camera'],people:['Personen','account-multiple-outline','person'],
@@ -430,7 +1078,7 @@ const pages={
   openings:['Türen & Fenster','door','binary_sensor'],alarms:['Warnmelder','shield-outline','binary_sensor'],
   exclude:['Ausgeblendet','eye-off-outline']
 };
-const sortedSections=c=>unique([...(c.sections||[]),...list(sections)]).filter(k=>Object.hasOwn(sections,k));
+const sortedSections=c=>layoutFor(c).order;
 const clone=o=>JSON.parse(JSON.stringify(o));
 const pathFor=h=>{
   const path=window.location.pathname.split('/')[1];
@@ -488,6 +1136,10 @@ small,p,.field{color:#d5dbec}p{font-size:14px;margin-bottom:14px}small{display:b
 .results{max-height:32dvh;overflow:auto;margin-top:8px}.results button{width:100%;margin:4px 0;text-align:left}
 .error{background:#722c40;padding:10px 15px}.error:empty{display:none}
 @container(max-width:520px){.menu{grid-template-columns:1fr;gap:6px}.menu button{padding:10px 12px;min-height:53px}main{padding:12px}header,footer{padding-inline:12px}.item{gap:1px;padding:6px 3px}.item button{min-width:30px;padding:3px}.field span{flex-basis:100%}.field:has([type=checkbox]) span{flex-basis:65%}}
+.vslider,.photoEdit{margin:12px 0;display:flex;align-items:center;gap:12px}.vslider input{flex:1;accent-color:#ffc67c}.vslider output{width:38px}.photoEdit label{flex:1;min-width:0}.photoEdit img{width:60px;height:50px;border-radius:14px;object-fit:cover}
+.iconBox{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px;max-height:138px;overflow:auto}
+.iconBox button{padding:7px}.cardEditor,.cardPreview{margin:15px 0;border-radius:16px;overflow:hidden}
+textarea{background:#111c35;color:white;width:100%;border-radius:12px;border:0;padding:10px;box-sizing:border-box}
 `;
 class HeemEditor extends HTMLElement {
   constructor(){
@@ -499,7 +1151,8 @@ class HeemEditor extends HTMLElement {
       const b=e.target.closest('button');
       if(b&&!b.disabled)this.action(b.dataset.do);
     });
-    root.addEventListener('input',e=>this.input(e.target));
+    root.addEventListener('input',e=>{if(e.target.type!=='file')this.input(e.target)});
+    root.addEventListener('change',e=>{if(e.target.type==='file')this.importFile(e.target)});
     root.addEventListener('pointerdown',e=>this.startDrag(e));
     root.addEventListener('pointermove',e=>{if(this.drag?.id===e.pointerId)this.drag.y=e.clientY});
     for(const ev of ['pointerup','pointercancel','lostpointercapture'])root.addEventListener(ev,e=>{
@@ -542,11 +1195,179 @@ class HeemEditor extends HTMLElement {
     this.endDrag(false);
     const top=reset?0:this.q('main')?.scrollTop||0;
     const p=this.page,c=this.c;
-    const title=p==='index'?'Einstellungen':p==='room'?'Raum bearbeiten':p==='controls'?'Schnellzugriffe':pages[p][0];
+    this.lang=this.overrideLang||langOf(c,this.h);
+    const title=p==='block'?'Karten':p==='index'?'Einstellungen':p==='room'?'Raum bearbeiten':p==='controls'?'Schnellzugriffe':pages[p][0];
     const back=p==='index'?'':button('back',ic('chevron-left'),'','aria-label="Zurück"');
     this.shadowRoot.innerHTML=`<style>${editorCSS}</style><div class="frame"><header>${back}<h2 class="grow">${title}</h2><small class="accent">HEEM</small></header><main>${this.content()}</main><div role="alert" class="error"></div>${this.onSave?`<footer>${button('cancel','Abbrechen')}${button('save','Speichern','save',this.dirty?'':'disabled')}</footer>`:''}</div>`;
+    this.q('main').lang=this.lang;this.iconPicker();this.previewCard();translateUI(this.shadowRoot,this.lang);
     this.q('main').scrollTop=top;
     if(this.picking){this.search('');this.q('[data-search]').focus()}
+  }
+  choose(k,title,value,domains,empty='Automatisch'){
+    const ids=list(this.h.states).filter(id=>!domains||domains.includes(domain(id))).sort((a,b)=>this.name(a).localeCompare(this.name(b)));
+    return this.field(k,title,value||'',{'':empty,...(empty==='Automatisch'?{none:'Aus'}:{}),...Object.fromEntries(unique([value,...ids].filter(id=>id&&id!=='none')).map(id=>[id,this.name(id)+' · '+id]))});
+  }
+  bindKeys(keys){
+    return keys.map(k=>this.choose('link_'+k,bindings[k][0],this.c['link_'+k],({radar:['image','camera'],movement:['binary_sensor'],warning:['binary_sensor','sensor'],irrigation:['switch']})[k]||['sensor'])).join('');
+  }
+  extraPage(p){
+    const c=this.c,f=this.field.bind(this);
+    if(p==='wizard'){
+      const step=this.step||0;
+      const run=[
+        ()=>f('title','Titel',c.title||'HEEM')+f('language','Sprache',langOf(c,this.h),languageNames)+f('default_theme','Standarddesign',c.default_theme||'hybrid',themes),
+        ()=>f('discover','Automatische Erkennung',c.discover!==false)+this.single('weather','Wetter',['weather'],'Automatisch')+this.bindKeys(['power','solar']),
+        ()=>this.bindKeys(['movement','warning'])+f('suggestions','Hinweise',c.suggestions!==false)+f('onboarded','Einrichtung abgeschlossen',!!c.onboarded)
+      ];
+      return `<p>HEEM · ${step+1} / 3</p>${run[step]()}<div class="line">${step?button('wizardPrev','Zurück','add'):''}${button('wizardNext',step===2?'Fertig':'Weiter','add')}</div>`;
+    }
+    if(p==='design2')return f('language','Sprache',langOf(c,this.h),languageNames)+f('sheets','Gerätesteuerung',c.sheets!==false)+
+      `<label class="field"><span>Akzentfarbe</span><input type="color" data-field="accent" value="${safeTint(c.accent||'#ffca87')}"></label>`+
+      visualSlider('opacity','Deckkraft',c.opacity??55,10,95)+visualSlider('radius','Ecken',c.radius??22,4,36)+
+      visualSlider('gap','Abstand',c.gap??12,4,28)+visualSlider('scale','Kartengröße',c.scale??100,80,130,5)+
+      photoField('wallpaper','Hintergrundbild',c.wallpaper)+button('resetDesign','Zurücksetzen','add');
+    if(p==='rules')return f('suggestions','Hinweise',c.suggestions!==false)+list(ruleNames).map(k=>f('rule_'+k,ruleNames[k],c['rule_'+k]!==false)).join('')+
+      visualSlider('door_delay','Garage · min',c.door_delay??30,0,180,5)+visualSlider('battery_limit','Batterie · %',c.battery_limit??20,1,80)+this.bindKeys(['irrigation']);
+    if(p==='energy2')return this.bindKeys(['power','solar','storage','consumption','cost']);
+    if(p==='weather2')return this.single('weather','Wetter',['weather'],'Automatisch')+this.bindKeys(['wind','direction','rain','indoor','outside','warning','radar']);
+    if(p==='garage2')return this.bindKeys(['garageTemp','garageHumidity'])+(c.vehicles||[]).map((v,i)=>{
+      const prefix='car_'+i+'_';
+      return `<details class="waste-rule"><summary>${ic('car')}${esc(v.name)}</summary>
+        ${f(prefix+'name','Name',v.name)}${photoField(prefix+'image','Foto',v.image)}
+        ${this.choose(prefix+'status','Status',v.status,['sensor','binary_sensor','device_tracker'],'Aus')}
+        ${this.choose(prefix+'charger','Ladegerät',v.charger,['sensor','binary_sensor','switch'],'Aus')}
+        ${this.choose(prefix+'door','Garagentor',v.door,['cover','binary_sensor'],'Aus')}
+        ${f(prefix+'task','Wartung',v.task)}<label class="field">Termin<input type="date" data-field="${prefix}due" value="${esc(v.due)}"></label>${button('delCar:'+i,'Entfernen','remove')}</details>`;
+    }).join('')+button('newCar',ic('plus')+'Fahrzeug hinzufügen','add');
+    if(p==='backup')return `<p>Nur vertrauenswürdige HEEM-Dateien verwenden. Die Sicherung enthält Bilder und Gerätekonfigurationen.</p>${button('download','Exportieren','add')}<label class="field">Importieren<input type="file" accept=".json,application/json" data-import></label>${button('rollback','Letzte Sicherung laden','add')}`;
+    if(p==='blocks')return (c.blocks||[]).map((b,i)=>button('block:'+i,ic('view-dashboard-outline')+esc(b.title||b.config.type),'add')).join('')+button('newBlock',ic('plus')+'Karte hinzufügen','add');
+    if(p==='block'){
+      const b=c.blocks[this.blockIndex],cfg=b.config;
+      const types=['tile','gauge','thermostat','media-control','history-graph','entities','weather-forecast','picture-entity','button','alarm-panel','calendar','markdown','custom'];
+      const custom=cfg.type.startsWith('custom:');
+      return f('blockTitle','Titel',b.title)+f('blockType','Kartentyp',custom?'custom':cfg.type,Object.fromEntries(unique([...types,custom?'custom':cfg.type]).map(t=>[t,t])))+
+        (custom?f('customTag','Custom Card',cfg.type):'')+
+        (cfg.type==='markdown'?f('cardText','Text',cfg.content||''):this.choose('blockEntity','Entität',cfg.entity||cfg.entities?.[0],null,'Aus'))+
+        '<div class="cardEditor"></div><h3>Vorschau</h3><div class="cardPreview"></div>'+
+        `<details class="waste-rule"><summary>JSON · optional</summary><textarea rows="7" aria-label="JSON">${esc(JSON.stringify(cfg,null,2))}</textarea>${button('applyCard','Übernehmen','add')}</details>`+
+        button('delBlock','Karte entfernen','remove');
+    }
+    return '';
+  }
+  async previewCard(){
+    const host=this.q('.cardPreview');if(!host)return;
+    const seq=this.previewSeq={},block=this.c.blocks[this.blockIndex];
+    const cfg=clone(block.config);
+    if(!cfg.type||cfg.type==='custom:heem-panel'||cfg.type==='custom:')return;
+    try{
+      const helpers=await window.loadCardHelpers();if(!host.isConnected||this.previewSeq!==seq)return;
+      const card=helpers.createCardElement(cfg);card.hass=this.h;host.replaceChildren(card);host.inert=true;
+      const native=this.q('.cardEditor');
+      if(!native.childElementCount&&card.constructor.getConfigElement){
+        const editor=await card.constructor.getConfigElement();
+        if(!editor||!host.isConnected||this.previewSeq!==seq)return;
+        editor.hass=this.h;editor.setConfig(cfg);
+        editor.addEventListener('config-changed',ev=>{
+          ev.stopPropagation();if(!ev.detail?.config?.type)return;
+          block.config=clone(ev.detail.config);this.q('textarea').value=JSON.stringify(block.config,null,2);this.changed();this.previewCard();
+        });
+        native.append(editor);
+      }
+    }catch{if(!host.childElementCount)host.textContent=translateText('Karte nicht verfügbar',this.lang)}
+  }
+  iconPicker(){
+    for(const input of this.shadowRoot.querySelectorAll('input[data-field]')){
+      if(!/^(?:icon\d*|waste_\d+_icon)$/.test(input.dataset.field))continue;
+      const box=document.createElement('div');box.className='iconBox';
+      input.closest('label').after(box);
+      const draw=q=>{
+        box.innerHTML=iconNames.filter(n=>n.includes(q.toLowerCase().replace(/^mdi:/,''))).slice(0,40).map(n=>button('chooseIcon:'+n,ic(n),'',`aria-label="${n}" title="${n}"`)).join('');
+      };
+      input.addEventListener('focus',()=>{input.select();draw('')});
+      input.addEventListener('input',()=>draw(input.value));
+      box.addEventListener('click',e=>{
+        const b=e.target.closest('button');if(!b)return;
+        input.value='mdi:'+b.dataset.do.split(':')[1];this.input(input);box.replaceChildren();
+      });
+    }
+  }
+  extraInput(t,k){
+    if(k?.startsWith('car_')){
+      const [,i,field]=k.split('_');this.c.vehicles[i][field]=t.value;this.changed();return true;
+    }
+    if(this.page==='block'){
+      const b=this.c.blocks[this.blockIndex],cfg=b.config;
+      if(k==='blockTitle')b.title=t.value;
+      else if(k==='cardText')cfg.content=t.value;
+      else if(k==='blockType')b.config={type:t.value==='custom'?'custom:':t.value};
+      else if(k==='customTag')cfg.type='custom:'+t.value.replace(/^custom:/,'').replace(/[^a-z0-9_-]/gi,'');
+      else if(k==='blockEntity'){
+        if(['calendar','entities','history-graph'].includes(cfg.type))cfg.entities=[t.value];else cfg.entity=t.value;
+      }else return true;
+      this.changed();
+      if(['blockType','blockEntity'].includes(k))this.render();
+      else{this.q('textarea').value=JSON.stringify(b.config,null,2);this.previewCard()}
+      return true;
+    }
+    const out=t.parentElement?.querySelector('output');if(out)out.textContent=t.value;
+    return false;
+  }
+  setImage(key,value){
+    if(key==='wallpaper')this.c.wallpaper=value;
+    else if(key==='room'){this.rooms[this.room].image=value;this.c.rooms=this.rooms}
+    else this.c.vehicles[key.split('_')[1]].image=value;
+    this.changed();this.render();
+  }
+  async importFile(t){
+    const file=t.files?.[0];if(!file)return;
+    const current=this.c,page=this.page;
+    try{
+      if(t.dataset.photo){
+        const photo=await resizePhoto(file);
+        if(t.isConnected&&this.c===current&&this.page===page)this.setImage(t.dataset.photo,photo);
+      }else if(t.hasAttribute('data-import')){
+        if(file.size>3000000)throw Error('Datei zu groß');
+        const value=JSON.parse(await file.text());
+        if(t.isConnected)this.restore(value.strategy||value);
+      }
+    }catch(e){this.q('.error').textContent=translateText(e.message,this.lang)}
+  }
+  restore(value){
+    const config=validateConfig(value);
+    generateModel(config,this.h);layoutFor(config);
+    if(!window.confirm(translateText('Entwurf ersetzen?',this.lang)))return;
+    this.c=clone(config);this.page='index';this.changed();this.render(true);
+  }
+  extraAction(op,v){
+    const c=this.c,i=Number(v);
+    if(op==='clearPhoto'){this.setImage(v,'');return true}
+    if(op==='download'){saveJSON({strategy:{...c,type:'custom:heem'}},'HEEM-backup.json');return true}
+    if(op==='rollback'){this.restore(localRead(this.backupKey,null));return true}
+    if(op==='wizardNext'||op==='wizardPrev'){
+      this.step=(this.step||0)+(op==='wizardNext'?1:-1);
+      if(this.step===3){this.step=0;c.onboarded=true;this.page='index';this.changed()}
+      this.render(true);return true;
+    }
+    if(op==='resetDesign')for(const k of ['opacity','accent','radius','gap','scale','wallpaper'])delete c[k];
+    else if(op==='newCar'){(c.vehicles??=[]).push({name:(this.lang==='en'?'Car ':'Auto ')+((c.vehicles?.length||0)+1)})}
+    else if(op==='delCar')c.vehicles.splice(i,1);
+    else if(op==='block'||op==='newBlock'){
+      if(op==='newBlock'){(c.blocks??=[]).push({title:'',config:{type:'tile'}});this.changed()}
+      this.blockIndex=op==='newBlock'?c.blocks.length-1:i;this.page='block';this.render(true);return true;
+    }else if(op==='delBlock'){
+      const key='block_'+this.blockIndex;
+      c.blocks.splice(this.blockIndex,1);
+      const rekey=k=>k.startsWith('block_')&&+k.slice(6)>this.blockIndex?'block_'+(+k.slice(6)-1):k;
+      for(const prop of ['sections','hidden_sections'])if(c[prop])c[prop]=c[prop].filter(k=>k!==key).map(rekey);
+      for(const prop of ['sizes','titles'])if(c[prop])c[prop]=Object.fromEntries(Object.entries(c[prop]).filter(([k])=>k!==key).map(([k,v])=>[rekey(k),v]));
+      this.page='blocks';
+    }else if(op==='applyCard'){
+      const cfg=JSON.parse(this.q('textarea').value);
+      validateConfig({type:'custom:heem',blocks:[{config:cfg}]});c.blocks[this.blockIndex].config=cfg;
+    }else return false;
+    this.changed();this.render();
+    if(op==='newCar'){const el=this.q('details:last-of-type');el.open=true;el.scrollIntoView({block:'nearest'})}
+    return true;
   }
   floorFields(r){
     const floor=areaFloor(this.h,r);
@@ -575,7 +1396,7 @@ class HeemEditor extends HTMLElement {
     const cards=types.map((t,i)=>{
       const f=(k,label,value,options)=>this.field('waste_'+i+'_'+k,label,value,options);
       return `<details class="waste-rule"><summary><span style="color:${safeTint(t.color)}">${ic(t.icon||'trash-can')}</span> ${esc(t.name||'Neue Abfallart')}</summary>
-        ${f('name','Bezeichnung',t.name)}${f('source','Kalender',t.source||'',t.source&&!sources[t.source]?{...sources,[t.source]:'Fehlt · '+t.source}:sources)}
+        ${f('name','Bezeichnung',wasteDefaults.some(v=>v.name===t.name)?translateText(t.name,this.lang):t.name)}${f('source','Kalender',t.source||'',t.source&&!sources[t.source]?{...sources,[t.source]:'Fehlt · '+t.source}:sources)}
         ${f('match','Suchbegriffe',t.match||'')}${f('icon','Symbol (MDI)',t.icon||'trash-can')}
         <label class="field"><span>Farbe</span><input type="color" data-field="waste_${i}_color" value="${safeTint(t.color)}"></label>
         ${f('visible','Im Kalender anzeigen',t.visible!==false)}${f('pin','Standardmäßig anheften',t.pin!==false)}
@@ -614,7 +1435,7 @@ class HeemEditor extends HTMLElement {
     const c=this.c,p=this.page,f=this.field.bind(this);
     if(p==='index'){
       const m=generateModel(c,this.h);
-      const note={types:'Farben, Pins & Hinweise',general:'Design, Wetter & Erkennung',sections:'Anzeigen & sortieren',exclude:(c.exclude||[]).length,rooms:m.rooms.length,openings:m.openings.length,alarms:m.alarms.length};
+      const note={wizard:'1 · 2 · 3',design2:languageNames[this.lang],energy2:'kW · kWh',weather2:'° · mm',rules:list(ruleNames).length,garage2:c.vehicles?.length||0,blocks:c.blocks?.length||0,backup:'JSON',types:'Farben, Pins & Hinweise',general:'Design, Wetter & Erkennung',sections:'Anzeigen & sortieren',exclude:(c.exclude||[]).length,rooms:m.rooms.length,openings:m.openings.length,alarms:m.alarms.length};
       return '<p>Änderungen gelten für alle Nutzer dieses Dashboards.</p><div class="menu">'+list(pages).map(k=>
         button('page:'+k,ic(pages[k][1])+`<span class="grow">${pages[k][0]}<small>${note[k]??list(m[k]).length}</small></span>`+ic('chevron-right'))).join('')+'</div>';
     }
@@ -623,6 +1444,7 @@ class HeemEditor extends HTMLElement {
       f('discover','Geräte in Bereichen automatisch ergänzen',c.discover!==false)+
       this.single('weather','Wetter',['weather'],'Automatisch')+f('storage_key','Kennung für lokale Einstellungen',c.storage_key||'');
     if(p==='types')return this.wasteSetup();
+    if(['wizard','design2','rules','energy2','weather2','garage2','backup','blocks','block'].includes(p))return this.extraPage(p);
     const m=generateModel({...c,exclude:[]},this.h);
     if(p==='favorites'&&!list(c.favorites).length&&!c.manual_favorites)m.favorites=generateModel(c,this.h).favorites;
     // Keep automatically discovered entities dynamic until their own list is edited.
@@ -631,7 +1453,7 @@ class HeemEditor extends HTMLElement {
     if(p==='controls'){
       ({intro,items,details}=this.quickSetup(m.rooms[this.room]));
     }else if(p==='sections'){
-      items=sortedSections(c).map(k=>[k,sections[k]]);
+      items=sortedSections(c).map(k=>[k,homes(c)[k]]);
       intro='<p>Die Übersicht mit Sicherheitswarnungen bleibt sichtbar. Leere Bereiche werden übersprungen.</p>';
     }else if(p==='rooms'){
       items=this.rooms.map((r,i)=>[i,r.name]);add=button('new',ic('plus')+'Raum hinzufügen','add');
@@ -640,7 +1462,7 @@ class HeemEditor extends HTMLElement {
       if(p==='room'){
         const r=this.rooms[this.room];
         intro=f('name','Raumname',r.name)+f('icon','Symbol (MDI)',r.icon||'mdi:home-outline')+f('aliases','Weitere Bereichsnamen',(r.aliases||[]).join(', '))+f('manual_order','Eigene Reihenfolge statt Gruppen',!!r.manual_order);
-        intro+=this.floorFields(r);
+        intro+=this.floorFields(r)+photoField('room','Raumbild',r.image);
         items=Object.entries(m.rooms[this.room].entities);
       }else if(p==='exclude'){
         intro='<p>Diese Geräte bleiben in den Listen gespeichert, sind aber im gesamten Dashboard ausgeblendet.</p>';
@@ -661,7 +1483,7 @@ class HeemEditor extends HTMLElement {
     return intro+add+(items.length?'<p>Am Griff ziehen oder mit den Pfeilen sortieren.</p>':'<p>Noch keine Einträge.</p>')+items.map(([id,label],i)=>{
       const name=esc(label||(p==='rooms'?'Neuer Raum':this.name(id)));
       let middle='';
-      if(p==='rooms')middle=button('room:'+i,name+ic('chevron-right'),'grow');
+      if(p==='rooms')middle=button('room:'+i,name+ic('chevron-right'),'grow','data-raw');
       else if(p==='sections')middle=`<span class="grow">${name}</span>${id==='summary'?'':`<input type="checkbox" data-section="${id}" aria-label="${name} anzeigen" ${c.hidden_sections?.includes(id)?'':'checked'}>`}`;
       else middle=`<div class="grow">${['controls','exclude','openings','alarms'].includes(p)?name:`<input type="text" aria-label="Anzeigename ${esc(id)}" data-label="${i}" value="${name}">`}<small>${p!=='exclude'&&c.exclude?.includes(id)?'Ausgeblendet · ':''}${esc(id)}</small></div>`;
       const arrow=(op,dir,title,disabled)=>button(op+':'+i,ic('chevron-'+dir),'',`aria-label="${title} · ${name}" ${disabled?'disabled':''}`);
@@ -673,10 +1495,11 @@ class HeemEditor extends HTMLElement {
     const matches=list(this.h.states).filter(id=>(!d||d===domain(id))&&!used.has(id)&&(this.page==='exclude'||!this.c.exclude?.includes(id))&&
       (id+' '+this.name(id)).toLowerCase().includes(query.trim().toLowerCase()));
     this.q('.results').innerHTML=matches.slice(0,40).map(id=>button('add:'+id,ic('plus')+`<span class="grow">${esc(this.name(id))}<small>${esc(id)}</small></span>`)).join('')+(matches.length>40?'<p>Suche verfeinern für weitere Treffer.</p>':matches.length?'':'<p>Keine passenden Entitäten.</p>');
+    translateUI(this.q('.results'),this.lang);
   }
   input(t){
     const c=this.c,p=this.page,{field:k,label,section}=t.dataset;
-    if(this.setupInput(t,k))return;
+    if(this.extraInput(t,k)||this.setupInput(t,k))return;
     if(t.hasAttribute('data-search'))return this.search(t.value);
     if(section){
       const hidden=new Set(c.hidden_sections||[]);
@@ -697,7 +1520,7 @@ class HeemEditor extends HTMLElement {
       }else if(value==='')delete c[k];else c[k]=value;
     }else return;
     this.changed();
-    if(k?.startsWith('auto_'))this.render();
+    if(k?.startsWith('auto_')||k==='language')this.render();
   }
   storeItems(reorder=true){
     const p=this.page,c=this.c,ids=this.items.map(([id])=>id);
@@ -709,6 +1532,7 @@ class HeemEditor extends HTMLElement {
       r.entities=Object.fromEntries(this.items);r.entity_order=ids;if(reorder)r.manual_order=true;
       c.rooms=this.rooms;
     }else{
+      if(c.item_order)delete c.item_order[p];
       c[p]=Object.fromEntries(this.items);c.entity_order={...c.entity_order,[p]:ids};
       if(p==='favorites')c.manual_favorites=true;
     }
@@ -723,6 +1547,7 @@ class HeemEditor extends HTMLElement {
     if(!action||this.busy)return;
     const [op,v]=action.split(':'),i=+v,c=this.c,p=this.page;
     if(op==='handle')return;
+    try{if(this.extraAction(op,v))return}catch(e){this.q('.error').textContent=translateText(e.message,this.lang);return}
     if(op==='controls'||op==='types'){
       this.picking=false;this.page=op;return this.render(true);
     }
@@ -731,7 +1556,7 @@ class HeemEditor extends HTMLElement {
     }
     if(op==='newType'||op==='deleteType'){
       c.waste_types??=clone(wasteDefaults);
-      if(op==='newType')c.waste_types.push({name:'Neue Abfallart',icon:'trash-can',color:'#a698ed',match:'',visible:true,pin:true});
+      if(op==='newType')c.waste_types.push({name:translateText('Neue Abfallart',this.lang),icon:'trash-can',color:'#a698ed',match:'',visible:true,pin:true});
       else c.waste_types.splice(i,1);
       this.changed();this.render();
       if(op==='newType'){
@@ -742,16 +1567,16 @@ class HeemEditor extends HTMLElement {
     if(op==='cancel')return this.onCancel();
     if(op==='save'){
       if(!this.dirty)return;
-      if(c.rooms?.some(r=>!r.name?.trim())){this.q('.error').textContent='Bitte allen Räumen einen Namen geben.';return}
+      if(c.rooms?.some(r=>!r.name?.trim())){this.q('.error').textContent=translateText('Bitte allen Räumen einen Namen geben.',this.lang);return}
       this.busy=true;this.q('.frame').inert=true;
-      try{await this.onSave(clone(c))}
-      catch(err){this.q('.error').textContent=err.message||'Speichern fehlgeschlagen. Bitte Berechtigungen prüfen.'}
+      try{validateConfig({...c,type:'custom:heem'});if(JSON.stringify(c).length>2600000)throw Error('Bilder zu groß');await this.onSave(clone(c))}
+      catch(err){this.q('.error').textContent=translateText(err.message||'Speichern fehlgeschlagen. Bitte Berechtigungen prüfen.',this.lang)}
       finally{this.busy=false;this.q('.frame').inert=false}
       return;
     }
     if(['page','back','room'].includes(op)){
       this.picking=false;this.renaming=false;
-      this.page=op==='page'?v:op==='room'?'room':p==='room'?'rooms':p==='controls'?'room':'index';
+      this.page=op==='page'?v:op==='room'?'room':p==='block'?'blocks':p==='room'?'rooms':p==='controls'?'room':'index';
       if(op==='room')this.room=i;
       return this.render(true);
     }
@@ -760,7 +1585,7 @@ class HeemEditor extends HTMLElement {
     if(op==='up'||op==='down')return this.move(i,i+(op==='up'?-1:1));
     if(op==='new'){
       this.room=this.rooms.length;this.renaming=true;
-      c.rooms=[...this.rooms,{name:'Neuer Raum',entities:{},manual_order:true}];this.page='room';
+      c.rooms=[...this.rooms,{name:translateText('Neuer Raum',this.lang),entities:{},manual_order:true}];this.page='room';
     }else if(op==='restore')delete c.hidden_areas;
     else if(op==='auto'){delete c.favorites;delete c.manual_favorites;if(c.entity_order)delete c.entity_order.favorites}
     else if(op==='add'&&this.h.states[v]){
@@ -774,7 +1599,7 @@ class HeemEditor extends HTMLElement {
       const id=this.items[i][0];
       if(p==='rooms'){
         const r=this.rooms[i];
-        if(!window.confirm('Raum „'+r.name+'“ aus HEEM entfernen?'))return;
+        if(!window.confirm(translateText('Raum aus HEEM entfernen?',this.lang)+' · '+r.name))return;
         const areas=Object.values(this.h.areas||{}).filter(a=>[r.name,...(r.aliases||[])].some(n=>[a.name,a.area_id].some(x=>norm(x)===norm(n))));
         c.hidden_areas=unique([...(c.hidden_areas||[]),...areas.map(a=>a.area_id)]);
       }
@@ -840,14 +1665,16 @@ class HeemPanel extends HTMLElement {
     this.attachShadow({mode:'open'});
     this.resetAgenda();this.page='home';this.pending=new Set();this.parts=new Map();
     const root=this.shadowRoot;
-    root.innerHTML=`<style>${CSS}</style><div class="shell"><div class="sky"></div><aside class="glass"></aside><main><div class="wrap"><header></header><div class="content"></div></div></main><nav class="glass"></nav><dialog></dialog><div class="notice" role="status"></div></div>`;
+    root.innerHTML=`<style>${CSS}</style><div class="shell"><div class="sky"></div><aside class="glass"></aside><main><div class="wrap"><header></header><div class="content"></div></div></main><nav class="glass"></nav><button type="button" class="ambient" data-do="wake" hidden></button><dialog></dialog><div class="notice" role="status"></div></div>`;
     this.q=s=>root.querySelector(s);
     this.shell=this.q('.shell');this.dialog=this.q('dialog');
+    this.liveEvents();this.sheetEvents();this.touchWall();
     this.dialog.addEventListener('click',e=>{if(e.target===this.dialog&&!this.q('heem-strategy-editor'))this.dialog.close()});
-    this.dialog.addEventListener('close',()=>{if(!this.dialog.open){this.dialog.innerHTML='';this.fullCard=null}});
+    this.dialog.addEventListener('close',()=>{if(!this.dialog.open){this.dialog.innerHTML='';this.fullCard=null;this.deviceId=null}});
     root.addEventListener('click',e=>{
       const b=e.target.closest('button[data-do]'); if(!b)return;
       if(this.held===b && e.detail!==0){this.held=null;return}
+      if(this.draft&&!b.closest('.editbar,.edithead'))return;
       this.act(b.dataset.do);
     });
     this.stopHold=()=>clearTimeout(this.hold);
@@ -870,23 +1697,26 @@ class HeemPanel extends HTMLElement {
       const top=Math.max(0,this.getBoundingClientRect().top);
       this.style.setProperty('--zh-height',Math.max(300,window.innerHeight-top)+'px');
     };
-    this.visibility=()=>{this.endLight();if(!document.hidden){this.size();this.paint()}};
+    this.visibility=()=>{this.endLight();this.wakeLock();if(!document.hidden){this.size();this.paint()}};
   }
   connectedCallback(){
     this.size();requestAnimationFrame(this.size);
     window.addEventListener('resize',this.size);
     document.addEventListener('visibilitychange',this.visibility);
-    this.clock=setInterval(()=>{if(!document.hidden){this.backdrop();if(list(this.m?.calendars).length)this.paint()}},60000);
+    this.clock=setInterval(()=>{if(!document.hidden&&this.m)this.paint()},60000);
+    this.idleClock=setInterval(()=>this.wallTick(),5000);
     this.resize=new ResizeObserver(this.size);if(this.parentElement)this.resize.observe(this.parentElement);
     this.paint();
   }
   disconnectedCallback(){
+    this.endBuilder();this.stopWeather();this.wakeLock();clearInterval(this.idleClock);this.motionRequest=null;
     this.resetAgenda();this.endLight();clearInterval(this.clock);clearTimeout(this.toastTimer);this.resize?.disconnect();
     window.removeEventListener('resize',this.size);document.removeEventListener('visibilitychange',this.visibility);
     this.dialog.close();
   }
   setConfig(config){
     if(!config?.model)throw Error('Bitte die Strategie custom:heem verwenden.');
+    this.stopWeather();this.motionAt=0;this.motionRows=[];this.motionRequest=null;this.draft=null;
     this.resetAgenda();this.c=config.settings;this.m=config.model;this.key=null;
     this.parts.clear();this.page='home';this.paint();
   }
@@ -895,10 +1725,23 @@ class HeemPanel extends HTMLElement {
     for(const el of this.parts.values())el.hass=h;
     if(this.fullCard)this.fullCard.hass=h;
     const editor=this.q('heem-strategy-editor');if(editor)editor.hass=h;
-    if(prev&&prev.user?.id!==h.user?.id)this.resetAgenda();
+    if(prev&&prev.user?.id!==h.user?.id){
+      this.resetAgenda();this.dialog.close();this.draft=null;this.stopWeather();this.motionAt=0;this.motionRows=[];this.motionRequest=null;this.dismissed={};
+    }
+    const wake=this.personal?.motion==='none'?null:this.personal?.motion||this.m?.links?.movement;
+    if(wake&&prev&&prev.states[wake]?.state!=='on'&&h.states[wake]?.state==='on'){this.touchWall();if(this.sleeping)this.ambient(false)}
+    if(this.m?.motion?.some(id=>prev?.states[id]?.state!==h.states[id]?.state))this.motionAt=0;
+    const registryChanged=prev&&this.m&&(prev.entities!==h.entities||prev.areas!==h.areas||prev.devices!==h.devices||prev.floors!==h.floors||prev.user?.id!==h.user?.id);
+    if(registryChanged&&!this.draft){
+      this.m=generateModel(this.c,h);
+      if(/^r\d+$/.test(this.page)&&!this.m.rooms[Number(this.page.slice(1))])this.page='rooms';
+    }
+    if(this.deviceId&&this.dialog.open&&(prev?.connected!==h.connected||[this.deviceId,...(this.m.related[this.deviceId]||[])].some(id=>prev?.states[id]!==h.states[id]))&&!this.dialog.querySelector(':active')){
+      this.sync(this.dialog.firstElementChild,this.deviceSheet(this.deviceId));translateUI(this.dialog,this.lang);
+    }
     if(!this.m||document.hidden)return;
     if(prev&&(prev.connected!==h.connected||list(this.m.calendars).some(id=>prev.states[id]!==h.states[id])))this.range=null;
-    if(!prev||prev.user?.id!==h.user?.id||prev.connected!==h.connected||this.m.watch.some(id=>prev.states[id]!==h.states[id]))this.paint();
+    if(registryChanged||!prev||prev.user?.id!==h.user?.id||prev.connected!==h.connected||this.m.watch.some(id=>prev.states[id]!==h.states[id]))this.paint();
   }
   get hass(){return this.h}
   getCardSize(){return 10}
@@ -906,6 +1749,10 @@ class HeemPanel extends HTMLElement {
     const key='heem.v1.'+(this.h.user?.id||'local')+'.'+(this.c.storage_key||this.c.title||'HEEM');
     if(this.key===key)return;
     this.key=key;
+    this.localKey=key+'.profile.'+(window.location?.pathname?.split('/')[1]||'default');
+    this.personal=localRead(this.localKey);
+    this.lang=this.personal.language||langOf(this.c,this.h);
+    if(this.isConnected){this.page=this.personal.first||'home';this.wakeLock()}
     this.pins={};try{this.pins=JSON.parse(localStorage.getItem(key+'.pins'))||{}}catch{}
     let data={};try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}
     this.theme=[data.theme,this.c.default_theme].find(t=>list(themes).includes(t))||'hybrid';
@@ -926,16 +1773,555 @@ class HeemPanel extends HTMLElement {
     this.shell.dataset.tone=this.mode==='auto'?auto:this.mode;
     this.shell.classList.toggle('cloud',this.mode==='auto'&&['cloudy','rainy','pouring','fog','lightning','snowy','lightning-rainy','snowy-rainy'].includes(w));
   }
+  applyDesign(){
+    const s=this.shell,c=this.c,p=this.personal||{};
+    this.lang=p.language||langOf(c,this.h);
+    s.dataset.sidebar=p.sidebar||'auto';
+    s.classList.toggle('tuned',['radius','gap','scale','opacity'].some(k=>c[k]!=null));
+    s.classList.toggle('gated',!!this.draft);
+    s.style.setProperty('--gold',safeTint(c.accent||'#ffca87'));
+    s.style.setProperty('--round2',bound(c.radius??22,4,36)+'px');
+    s.style.setProperty('--space',bound(c.gap??12,4,28)+'px');
+    s.style.setProperty('--density',bound(c.scale??100,80,130)/100);
+    s.style.setProperty('--panelglass','linear-gradient(145deg,#9bb4e32b,#ffffff0b),rgba(17,30,55,'+bound(c.opacity??55,10,95)/100+')');
+    const room=/^r\d+$/.test(this.page)?this.m.rooms[Number(this.page.slice(1))]:null;
+    const image=knownImage(room?.image)||knownImage(c.wallpaper),sky=this.q('.sky');
+    if(image!==this.currentImage){
+      sky.style.backgroundImage=image?'url("'+image+'")':'';
+      sky.style.backgroundSize=image?'cover':'';
+      this.currentImage=image;
+    }
+  }
   toast(msg){
-    const n=this.q('.notice');n.textContent=msg;clearTimeout(this.toastTimer);
+    const n=this.q('.notice');n.textContent=translateText(msg,this.lang);clearTimeout(this.toastTimer);
     this.toastTimer=setTimeout(()=>n.textContent='',3500);
   }
-  info(id){
+  native(id){
     if(!this.h.states[id])return this.toast('Entität nicht gefunden · '+id);
-    this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));
+    this.dialog?.close();this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));
+  }
+  info(id){
+    if(this.c.sheets===false||!this.dialog||!['light','climate','fan','cover','media_player','lawn_mower','switch'].includes(domain(id))||!valid(this.h.states[id])||!this.m.watch.includes(id))return this.native(id);
+    this.show(this.deviceSheet(id),'sheet');
+    this.deviceId=id;this.dialog.setAttribute('aria-label',this.m.names[id]||labelOf(this.h,id));
+    this.dialog.scrollTop=0;translateUI(this.dialog,this.lang);
+  }
+  deviceSheet(id){
+    const h=this.h,s=h.states[id],d=domain(id),a=s?.attributes||{},on=active(s);
+    const title=this.m.names[id]||labelOf(h,id);
+    const head=`<div class="row"><i class="disk">${ic(quickGlyph(id,h))}</i><span><b data-raw>${esc(title)}</b><small>${esc(this.describe(id))}</small></span>${button('close',ic('close'),'round','aria-label="Dialog schließen"')}</div>`;
+    const cmd=(action,label,icon,value='')=>supports(h,id,action)?button('device:'+action+':'+value,ic(icon)+esc(label),'command',`aria-label="${esc(label||action)}"`):'';
+    const range=(key,label,val,min,max,step=1)=>`<label class="meter"><span>${esc(label)} <output>${esc(val)}</output></span><input aria-label="${esc(label)}" data-control="${key}" type="range" min="${esc(min)}" max="${esc(max)}" step="${esc(step)}" value="${esc(val)}"></label>`;
+    const choices=(key,label,values,current)=>values?.length&&supports(h,id,key)?`<label class="meter">${esc(label)}<select data-control="${key}">${values.map(v=>`<option value="${esc(v)}" ${current===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`:'';
+    const row=(...values)=>'<div class="buttons">'+values.join('')+'</div>';
+    let body='';
+    if(!valid(s))return head;
+    if(['fan','light','switch','media_player'].includes(d))body+=row(cmd(s.state==='off'?'turn_on':'turn_off',s.state==='off'?'Einschalten':'Ausschalten','power'));
+    if(d==='light'&&on){
+      const modes=a.supported_color_modes||[];
+      if(this.dimmable(id))body+=range('brightness','Helligkeit',this.percent(id),1,100)+row(...[10,40,75,100].map(n=>cmd('turn_on',n+' %','brightness-6',n)));
+      if(modes.includes('color_temp'))body+=range('kelvin','Farbtemperatur',a.color_temp_kelvin||a.min_color_temp_kelvin||2700,a.min_color_temp_kelvin||2000,a.max_color_temp_kelvin||6500,1);
+      if(modes.some(m=>['hs','xy','rgb','rgbw','rgbww'].includes(m))){
+        const hue=bound(a.hs_color?.[0],0,360),sat=bound(a.hs_color?.[1],0,100,100)/100;
+        body+=`<div class="wheel" aria-hidden="true" style="--x:${50+sat*46*Math.sin(hue*Math.PI/180)}%;--y:${50-sat*46*Math.cos(hue*Math.PI/180)}%"><i></i></div>`+
+          range('hue','Farbton',Math.round(hue),0,360);
+      }
+    }
+    if(d==='climate'){
+      const min=Number(a.min_temp??5),max=Number(a.max_temp??35),target=a.temperature,unit=this.h.config?.unit_system?.temperature||'°C';
+      body+=`<div class="thermo${supports(h,id,'set_temperature')&&Number.isFinite(target)?' adjustable':''}" style="--value:${bound(100*(target-min)/(max-min),0,100)}%"><div><small>${esc(a.current_temperature??'—')} ${esc(unit)}</small><b>${esc(target??'—')}°</b></div></div>`;
+      if(supports(h,id,'set_temperature')&&Number.isFinite(target))body+=range('temperature','Solltemperatur',target,min,max,a.target_temp_step||.5);
+      body+=choices('set_hvac_mode','Betriebsart',a.hvac_modes,s.state);
+    }
+    if(d==='cover'){
+      const position=bound(a.current_position??(s.state==='closed'?0:100),0,100);
+      body+=`<div class="blind ${['opening','closing'].includes(s.state)?'moving':''}" style="--pos:${100-position}%"><i></i>${supports(h,id,'set_cover_position')&&Number.isFinite(a.current_position)?range('position','Position',position,0,100):''}</div>`+
+        row(cmd('open_cover','Öffnen','chevron-up'),cmd('stop_cover','Stopp','stop'),cmd('close_cover','Schließen','chevron-down'));
+    }
+    if(d==='media_player'){
+      const cover=knownImage(a.entity_picture);
+      body+=`<div class="album">${cover?`<img src="${esc(cover)}" alt="" referrerpolicy="no-referrer">`:ic('music')}<b>${esc(a.media_title||a.source||'')}</b><small>${esc(a.media_artist||'')}</small></div>`+
+        row(cmd('media_previous_track','','skip-previous'),s.state==='playing'?cmd('media_pause','','pause'):cmd('media_play','','play'),cmd('media_next_track','','skip-next'),cmd('volume_mute','','volume-mute'));
+      if(supports(h,id,'volume_set'))body+=range('volume','Lautstärke',Math.round((a.volume_level||0)*100),0,100);
+      body+=choices('select_source','Quelle',a.source_list,a.source);
+      const remote=this.remoteFor(id);
+      if(remote)body+='<div class="dpad">'+['','UP','','LEFT','CENTER','RIGHT','BACK','DOWN','HOME'].map(k=>k?button('remote:'+k,ic(({CENTER:'circle-outline',BACK:'arrow-left',HOME:'home'})[k]||'chevron-'+k.toLowerCase()),'command',`aria-label="${k}"`):'<span></span>').join('')+'</div>';
+    }
+    if(d==='fan'){
+      if(supports(h,id,'set_percentage'))body+=range('speed','Geschwindigkeit',a.percentage??0,0,100);
+      body+=choices('set_preset_mode','Modus',a.preset_modes,a.preset_mode);
+    }
+    if(d==='lawn_mower')body+=row(cmd('start_mowing','Start','play'),cmd('pause','Pause','pause'),cmd('dock','Station','home'),cmd('stop','Stopp','stop'));
+    const related=(this.m.related[id]||[]).filter(x=>domain(x)==='sensor');
+    if(related.length)body+='<div class="linked">'+related.map(x=>button('native:'+x,`<span>${esc(labelOf(h,x))}</span><b>${esc(this.describe(x))}</b>`)).join('')+'</div>';
+    return head+body+button('native:'+id,ic('open-in-new')+'Home Assistant','setup')+'<div role="alert" class="deviceError"></div>';
+  }
+  remoteFor(id){
+    return this.m.related[id]?.find(v=>domain(v)==='remote'&&supports(this.h,v,'send_command'));
+  }
+  async send(id,service,data={},confirm=false){
+    if(this.pending.has(id)||!supports(this.h,id,service))return false;
+    const name=this.m.names[id]||labelOf(this.h,id);
+    if(confirm&&!window.confirm(translateText('Aktion bestätigen',this.lang)+' · '+name+' · '+service.replaceAll('_',' ')+'?'))return false;
+    this.pending.add(id);
+    try{await this.h.callService(domain(id),service,{...data,entity_id:id});return true}
+    catch{
+      const error=this.q('.deviceError'),msg=translateText('Aktion fehlgeschlagen',this.lang)+' · '+name;
+      if(this.dialog.open&&error)error.textContent=msg;else this.toast(msg);
+      return false;
+    }finally{this.pending.delete(id)}
+  }
+  async deviceAction(key,value){
+    const id=this.deviceId;
+    if(!this.dialog.open||!id||!this.m.watch.includes(id)||!valid(this.h.states[id]))return;
+    const s=this.h.states[id],a=s.attributes,d=domain(id);
+    const run=async(service,data={})=>{
+      const sent=await this.send(id,service,data,(d==='cover'&&service!=='stop_cover')||service==='start_mowing');
+      if(!sent&&this.deviceId===id&&this.dialog.open){
+        const msg=this.q('.deviceError')?.textContent;
+        this.sync(this.dialog.firstElementChild,this.deviceSheet(id));translateUI(this.dialog,this.lang);
+        if(msg&&this.q('.deviceError'))this.q('.deviceError').textContent=msg;
+      }
+      return sent;
+    };
+    if(key==='remote'&&['UP','DOWN','LEFT','RIGHT','CENTER','HOME','BACK'].includes(value)){
+      const remote=this.remoteFor(id);if(remote)return this.send(remote,'send_command',{command:value});return;
+    }
+    if(['color','hue','kelvin','brightness'].includes(key)&&s.state!=='on')return;
+    if(key==='brightness')return this.brightness(id,+value);
+    if(key==='hue')return run('turn_on',{hs_color:[bound(value,0,360),100]});
+    if(key==='color')return run('turn_on',{hs_color:value});
+    if(key==='kelvin')return run('turn_on',{color_temp_kelvin:bound(value,a.min_color_temp_kelvin||2000,a.max_color_temp_kelvin||6500)});
+    if(key==='temperature')return run('set_temperature',{temperature:bound(value,a.min_temp??5,a.max_temp??35)});
+    if(key==='position')return run('set_cover_position',{position:bound(value,0,100)});
+    if(key==='volume')return run('volume_set',{volume_level:bound(value,0,100)/100});
+    if(key==='speed')return run('set_percentage',{percentage:bound(value,0,100)});
+    if(key==='select_source'&&a.source_list?.includes(value))return run(key,{source:value});
+    if(key==='set_hvac_mode'&&a.hvac_modes?.includes(value))return run(key,{hvac_mode:value});
+    if(key==='set_preset_mode'&&a.preset_modes?.includes(value))return run(key,{preset_mode:value});
+    if(key==='volume_mute')return run(key,{is_volume_muted:!a.is_volume_muted});
+    if(key==='turn_on'&&value)return this.brightness(id,+value);
+    if(Object.hasOwn(serviceCapabilities[d]||{},key))return run(key);
+  }
+  sheetEvents(){
+    const dialog=this.dialog;
+    dialog.addEventListener('input',e=>{
+      const t=e.target;
+      if(t.dataset.control&&t.type==='range'){
+        t.closest('label').querySelector('output').textContent=t.value;
+        if(t.dataset.control==='position')this.q('.blind').style.setProperty('--pos',(100-t.value)+'%');
+        if(t.dataset.control==='temperature'){
+          this.q('.thermo b').textContent=t.value+'°';
+          this.q('.thermo').style.setProperty('--value',(100*(t.value-t.min)/(t.max-t.min))+'%');
+        }
+      }
+    });
+    dialog.addEventListener('change',e=>{
+      const t=e.target;if(t.dataset.control)this.deviceAction(t.dataset.control,t.value);
+    });
+    const dial=e=>{
+      const el=e.target.closest('.thermo.adjustable');if(!el)return;
+      const t=dialog.querySelector('[data-control="temperature"]');
+      if(!t)return;
+      if(e.type==='pointerdown')el.setPointerCapture(e.pointerId);
+      else if(!el.hasPointerCapture(e.pointerId))return;
+      const r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+      if(Math.hypot(x,y)<r.width*.15)return;
+      let fraction=(Math.atan2(-x,y)/(2*Math.PI)+1)%1;
+      if(e.type!=='pointerdown'&&Math.abs(fraction-(+t.value-t.min)/(t.max-t.min))>.65)fraction=fraction>.5?0:1;
+      t.value=+t.min+fraction*(t.max-t.min);
+      t.dispatchEvent(new Event('input',{bubbles:true}));
+      if(e.type==='pointerup')this.deviceAction('temperature',t.value);
+    };
+    for(const ev of ['pointerdown','pointermove','pointerup'])dialog.addEventListener(ev,dial);
+    const wheel=e=>{
+      const el=e.target.closest('.wheel');if(!el)return;
+      if(e.type==='pointerdown')el.setPointerCapture(e.pointerId);
+      else if(!el.hasPointerCapture(e.pointerId))return;
+      const r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+      const hue=(Math.atan2(x,-y)*180/Math.PI+360)%360,sat=Math.min(1,Math.hypot(x,y)/(r.width/2));
+      el.style.setProperty('--x',(50+46*sat*Math.sin(hue*Math.PI/180))+'%');el.style.setProperty('--y',(50-46*sat*Math.cos(hue*Math.PI/180))+'%');
+      if(e.type==='pointerup')this.deviceAction('color',[Math.round(hue),Math.round(sat*100)]);
+    };
+    for(const ev of ['pointerdown','pointermove','pointerup'])dialog.addEventListener(ev,wheel);
+  }
+  ordered(key){
+    const ids=list(this.m[key]);
+    return orderItems(ids,(this.draft||layoutFor(this.c,this.personal?.layout)).items[key]);
+  }
+  moveItem(key,i,j){
+    if(!this.draft)return;
+    this.resetLocal=false;
+    this.draft.items[key]=reorder(this.ordered(key),i,j);this.paint();
+  }
+  renderHome(render){
+    const c=this.c,layout=this.draft||layoutFor(c,this.personal?.layout),names=homes(c);
+    const blocks=layout.order.map((k,i)=>{
+      const hide=layout.hidden.includes(k)&&k!=='summary';
+      if(hide&&!this.draft)return '';
+      let html;
+      if(k.startsWith('block_')){
+        const b=c.blocks[+k.slice(6)];if(!b)return '';
+        html=this.heading(b.title||b.config.type)+this.slot('custom-'+k,b.config);
+      }else html=render[k]?.()||'';
+      if(!html&&!this.draft)return '';
+      const width=layout.sizes[k]||'wide';
+      const bar=this.draft?`<div class="editbar"><button class="grab" data-grab="${i}" aria-label="${esc(names[k])}">${ic('drag')}</button><span>${esc(names[k])}</span>
+        ${button('raise:'+i,ic('chevron-up'),'','aria-label="Nach oben"')}${button('lower:'+i,ic('chevron-down'),'','aria-label="Nach unten"')}
+        ${button('width:'+i,ic(width==='half'?'arrow-expand-horizontal':'view-column'),'','aria-label="Breite"')}
+        ${k!=='summary'?button('hide:'+i,ic(hide?'eye-off':'eye'),'','aria-label="Sichtbarkeit"'):''}</div>`:'';
+      const items=this.draft&&['favorites','scenes','cameras','people'].includes(k)?this.ordered(k):[];
+      const chips=items.length>1?`<div class="reorderItems">${items.map((id,j)=>`<button type="button" class="grab itemGrip" data-grab="${j}" data-list="${k}" aria-label="${esc(this.m[k][id]||id)}">${ic('drag')}<span>${esc(this.m[k][id]||id)}</span></button>`).join('')}</div>`:'';
+      return `<section class="zone ${width} ${this.draft?'editable':''}" data-zone="${i}">${bar}${chips}<div class="inside" ${this.draft?'inert':''}>${html||'<p>Leer</p>'}</div></section>`;
+    }).join('');
+    return (this.draft?`<div class="edithead glass">${button('cancelLayout',ic('close'),'round','aria-label="Abbrechen"')}<b>${this.shared?'Alle':'Dieses Gerät'}</b>${button('resetLayout','Standard','pill')}${button('saveLayout','Speichern','pill primary')}</div>`:'')+
+      '<div class="builder">'+blocks+'</div>';
+  }
+  async startLayout(shared=false){
+    if(shared&&!this.h.user?.is_admin)return;
+    try{
+      if(shared){
+        this.layoutPath=pathFor(this.h);this.layoutBase=await readDashboard(this.h,this.layoutPath);
+        if(JSON.stringify(this.layoutBase.strategy)!==JSON.stringify(this.c)&&this.c.type&&JSON.stringify({...this.c,type:'custom:heem'})!==JSON.stringify(this.layoutBase.strategy)){
+          this.c=this.layoutBase.strategy;this.m=generateModel(this.c,this.h);
+        }
+      }
+      this.shared=shared;this.draft=clone(layoutFor(this.c,shared?{}:this.personal?.layout));
+      this.dialog.close();this.go('home');
+    }catch(e){this.toast(e.message)}
+  }
+  async builderAction(op,value){
+    const a=this.draft;if(!a||this.saving)return;
+    const i=+value,k=a.order[i];
+    if(op==='saveLayout'){
+      this.saving=true;
+      try{
+        if(this.shared){
+          const cfg={...this.layoutBase.strategy,sections:a.order,hidden_sections:a.hidden,sizes:a.sizes,item_order:a.items};
+          this.backup(this.layoutBase.strategy);
+          await writeDashboard(this.h,this.layoutPath,this.layoutBase,cfg);
+          this.draft=null;this.setConfig({settings:cfg,model:generateModel(cfg,this.h)});
+        }else{
+          const next={...this.personal,layout:this.resetLocal?null:a};
+          if(!localWrite(this.localKey,next))throw Error('Speichern fehlgeschlagen');
+          this.personal=next;this.draft=null;
+        }
+        this.toast('Einstellungen gespeichert');
+      }catch(e){this.toast(e.message)}
+      finally{this.saving=false}
+    }else if(op==='cancelLayout')this.draft=null;
+    else if(op==='resetLayout'){
+      this.draft=layoutFor(this.shared?{blocks:this.c.blocks}:this.c);this.resetLocal=!this.shared;
+    }else{
+      this.resetLocal=false;
+      if(op==='raise'||op==='lower')a.order=reorder(a.order,i,i+(op==='raise'?-1:1));
+      if(op==='hide'&&k!=='summary')a.hidden=a.hidden.includes(k)?a.hidden.filter(x=>x!==k):[...a.hidden,k];
+      if(op==='width')a.sizes[k]=a.sizes[k]==='half'?'wide':'half';
+    }
+    this.paint();
+  }
+  liveEvents(){
+    const root=this.shadowRoot;
+    let drag,press;
+    const clear=()=>{clearTimeout(press?.timer);press=null};
+    this.endBuilder=()=>{
+      clear();if(!drag)return;
+      cancelAnimationFrame(drag.raf);drag.el.classList.remove('lift');
+      this.q('.drop')?.classList.remove('drop');drag=null;
+    };
+    root.addEventListener('pointerdown',e=>{
+      this.touchWall();clear();
+      if(e.button!==0||this.dialog.open)return;
+      const handle=e.target.closest('[data-grab]');
+      if(handle&&this.draft){
+        e.preventDefault();handle.setPointerCapture(e.pointerId);
+        const el=handle.closest('.itemGrip,.zone'),main=this.q('main');
+        drag={key:handle.dataset.list,id:e.pointerId,el,i:+handle.dataset.grab,y:e.clientY,x:e.clientX};
+        el.classList.add('lift');
+        const tick=()=>{
+          if(!drag)return;
+          const box=main.getBoundingClientRect();
+          main.scrollTop+=drag.y<box.top+85?-8:drag.y>box.bottom-105?8:0;
+          const hit=root.elementFromPoint(drag.x,drag.y)?.closest(drag.key?'.itemGrip':'.zone');
+          this.q('.drop')?.classList.remove('drop');
+          drag.j=undefined;
+          if(hit&&(!drag.key||hit.dataset.list===drag.key)){hit.classList.add('drop');drag.j=+(drag.key?hit.dataset.grab:hit.dataset.zone)}
+          drag.raf=requestAnimationFrame(tick);
+        };tick();return;
+      }
+      if(this.page!=='home'||this.draft||e.target.closest('button,input,select,.native,nav,aside'))return;
+      press={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{clear();this.authorize('personalLayout')},630)};
+    });
+    root.addEventListener('pointermove',e=>{
+      if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>8)clear();
+      if(drag&&drag.id===e.pointerId){drag.x=e.clientX;drag.y=e.clientY}
+    });
+    for(const ev of ['pointerup','pointercancel','lostpointercapture'])root.addEventListener(ev,e=>{
+      clear();if(!drag||drag.id!==e.pointerId)return;
+      const {i,j,key}=drag;this.endBuilder();
+      if(ev==='pointerup'&&this.draft&&Number.isInteger(j)){
+        if(key)return this.moveItem(key,i,j);
+        this.resetLocal=false;this.draft.order=reorder(this.draft.order,i,j);this.paint();
+      }
+    });
+    root.addEventListener('keydown',e=>{
+      this.touchWall();
+      const grip=e.target.closest('.itemGrip');
+      if(grip&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
+        e.preventDefault();const key=grip.dataset.list,i=+grip.dataset.grab;
+        const j=bound(i+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1),0,this.ordered(key).length-1);
+        this.moveItem(key,i,j);
+        this.q(`[data-list="${key}"][data-grab="${j}"]`)?.focus();return;
+      }
+      if(e.key==='Escape'&&this.draft)this.builderAction('cancelLayout')});
+    root.addEventListener('contextmenu',e=>{if(press||this.draft)e.preventDefault()});
+  }
+  backup(c){
+    if(!localWrite(this.localKey+'.backup',c))this.toast('Sicherung fehlgeschlagen');
+  }
+  profile(){
+    const p=this.personal||{};
+    const select=(k,label,options,val)=>`<label class="meter">${esc(label)}<select data-personal="${k}">${list(options).map(v=>`<option value="${esc(v)}" ${val===v?'selected':''}>${esc(options[v])}</option>`).join('')}</select></label>`;
+    const pin=localRead(this.localKey+'.lock',null);
+    const pages={home:'HEEM',rooms:'Räume',waste:'Abfallkalender',security:'Sicherheit',weather2:'Wetter',energy2:'Energie',garage2:'Garage'};
+    const motions={'':'Standard',none:'Aus',...Object.fromEntries(this.m.motion.map(id=>[id,labelOf(this.h,id)]))};
+    const idle={'0':'Aus','30':'30 s','60':'1 min','180':'3 min','300':'5 min','900':'15 min'};
+    this.show(`<div class="row"><h2>Dieses Gerät</h2>${button('close',ic('close'),'round','aria-label="Schließen"')}</div>
+      ${select('language','Sprache',{'':'Standard',...languageNames},p.language||'')}
+      ${select('first','Startseite',pages,p.first||'home')}
+      ${select('sidebar','Seitenleiste',{auto:'Automatisch',hide:'Aus',show:'Ein'},p.sidebar||'auto')}
+      ${select('idle','Bildschirmschoner',idle,p.idle||'0')}
+      ${select('homeDelay','Zurück zur Startseite',idle,p.homeDelay||'0')}
+      ${select('motion','Bewegung zum Aufwecken',motions,p.motion||'')}
+      ${select('dim','Nachtdimmung',{'0':'Aus','1':'Ein'},p.dim||'0')}
+      ${select('keep','Display aktiv halten',{'0':'Aus','1':'Ein'},p.keep||'0')}
+      <p>PIN · Lokaler Bedienungsschutz. Home Assistant verwaltet die Zugriffsrechte.</p>
+      <input type="password" maxlength="12" inputmode="numeric" class="newPin" placeholder="PIN (4–12)" autocomplete="new-password">
+      ${pin?button('removePin','PIN entfernen','setup'):''}
+      ${button('saveProfile','Speichern','setup primary')}${button('full',ic('fullscreen')+'Vollbild','setup')}${button('sleep',ic('weather-night')+'Bildschirmschoner','setup')}
+      <div class="deviceError" role="alert"></div>`);
+  }
+  async pinHash(pin,salt){
+    const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);
+    return Array.from(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:600000,hash:'SHA-256'},key,256))).join('.');
+  }
+  async authorize(op,value,ok=false){
+    const lock=localRead(this.localKey+'.lock',null);
+    if(lock&&!ok){
+      this.pinTask=[op,value];
+      this.show(`<h2>PIN</h2><input class="pinCheck" type="password" autocomplete="off" inputmode="numeric" maxlength="12" aria-label="PIN">${button('unlock','OK','setup')}<div role="alert" class="deviceError"></div>`);
+      this.q('.pinCheck').focus();return;
+    }
+    if(op==='personalLayout'||op==='sharedLayout'){this.resetLocal=false;return this.startLayout(op==='sharedLayout')}
+    if(op==='profile')return this.profile();
+    if(op==='settings'||op==='config')return this.settings(value);
+  }
+  async wallAction(op){
+    const key=this.localKey;
+    try{
+      if(op==='unlock'){
+        const input=this.q('.pinCheck'),lock=localRead(key+'.lock',null),task=this.pinTask;
+        if(!task||!lock||Date.now()<this.pinDelay)return;
+        this.pinDelay=Date.now()+1000;
+        if(await this.pinHash(input.value,lock.salt)!==lock.hash)throw Error('PIN ungültig');
+        if(input.isConnected&&this.localKey===key){this.pinTask=null;this.authorize(...task,true)}
+      }else if(op==='removePin'){
+        if(!localWrite(key+'.lock',null))throw Error('Speichern fehlgeschlagen');
+        this.profile();
+      }else if(op==='saveProfile'){
+        const next={...this.personal};
+        for(const t of this.dialog.querySelectorAll('[data-personal]'))next[t.dataset.personal]=t.value;
+        const pin=this.q('.newPin').value;
+        if(pin){
+          if(!/^\d{4,12}$/.test(pin)||!window.crypto?.subtle)throw Error('PIN · HTTPS / 4–12');
+          const salt=crypto.randomUUID(),hash=await this.pinHash(pin,salt);
+          if(this.localKey!==key||!this.q('.newPin'))return;
+          if(!localWrite(key+'.lock',{salt,hash}))throw Error('Speichern fehlgeschlagen');
+        }
+        if(!localWrite(key,next))throw Error('Speichern fehlgeschlagen');
+        this.personal=next;this.dialog.close();this.wakeLock();this.touchWall();this.go(next.first);
+      }else if(op==='sleep'){this.dialog.close();this.ambient(true)}
+      else if(op==='wake'){this.ambient(false);this.touchWall()}
+      else if(op==='full'){
+        this.dialog.close();
+        if(document.fullscreenElement)await document.exitFullscreen();
+        else if(this.requestFullscreen)await this.requestFullscreen();
+        else this.toast('Vollbild nicht verfügbar');
+      }
+    }catch(err){const box=this.q('.deviceError');if(box)box.textContent=translateText(err.message,this.lang);else this.toast(err.message)}
+  }
+  async wakeLock(){
+    if(!this.isConnected||this.personal?.keep!=='1'||document.hidden){this.wake?.release().catch(()=>{});this.wake=null;return}
+    if(this.wake&&!this.wake.released)return;
+    try{this.wake=await navigator.wakeLock.request('screen')}catch{this.toast('Display-Sperre nicht verfügbar')}
+  }
+  touchWall(){this.activity=Date.now();this.returned=false}
+  ambient(show){
+    const el=this.q('.ambient');el.hidden=!show;this.sleeping=show;
+    for(const s of ['main','nav','aside'])this.q(s).inert=show;
+    if(show){
+      const w=this.h.states[this.m.weather],date=new Date();
+      el.innerHTML=`<b>${date.toLocaleTimeString(this.lang,{hour:'2-digit',minute:'2-digit'})}</b><span>${date.toLocaleDateString(this.lang,{weekday:'long',month:'long',day:'numeric'})}</span><span>${valid(w)?esc(this.describe(this.m.weather))+' · '+esc(w.attributes.temperature??'—')+'°':''}</span>`;
+      el.focus({preventScroll:true});
+    }
+  }
+  wallTick(){
+    if(!this.personal||this.dialog.open||this.draft||!this.m||document.hidden)return;
+    const p=this.personal,idle=(Date.now()-this.activity)/1000;
+    if(+p.homeDelay&&idle>=+p.homeDelay&&!this.returned){this.returned=true;this.go(p.first||'home')}
+    if(+p.idle&&idle>=+p.idle&&!this.sleeping)this.ambient(true);
+    if(this.sleeping&&this.sleepMinute!==new Date().getMinutes()){this.ambient(true);this.sleepMinute=new Date().getMinutes()}
+    const night=this.shell.dataset.tone==='night'||new Date().getHours()>=22||new Date().getHours()<6;
+    this.shell.classList.toggle('dimNight',p.dim==='1'&&night);
+  }
+  scenes(){
+    const ids=this.ordered('scenes');
+    return ids.length?this.heading('Szenen')+'<div class="rail2">'+ids.map(id=>button('scene:'+id,ic(this.h.states[id]?.attributes.icon||'palette')+'<span data-raw>'+esc(this.m.scenes[id])+'</span>','glass scene',supports(this.h,id,'turn_on')?'':'disabled')).join('')+'</div>':'';
+  }
+  suggestions(){
+    const m=this.m,c=this.c,s=this.h.states,out=[],now=Date.now();
+    const add=(rule,icon,text,action,label)=>{
+      if(c['rule_'+rule]===false||this.dismissed?.[rule]>now)return;
+      out.push(`<div class="glass suggest">${ic(icon)}<span>${esc(text)}</span>${button(action,esc(label),'pill')}${button('dismiss:'+rule,ic('close'),'x','aria-label="Ausblenden"')}</div>`);
+    };
+    const garage=m.doors.find(id=>['on','open'].includes(s[id]?.state)&&(now-Date.parse(s[id].last_changed))>=bound(c.door_delay??30,0,1440)*60000);
+    if(garage)add('door','garage-open','Garage offen · '+Math.floor((now-Date.parse(s[garage].last_changed))/60000)+' min','info:'+garage,'Prüfen');
+    for(const r of m.rooms){
+      const ids=list(r.entities);
+      const heat=ids.find(id=>domain(id)==='climate'&&valid(s[id])&&(s[id].attributes.hvac_action==='heating'||(!s[id].attributes.hvac_action&&s[id].state==='heat')));
+      if(heat&&ids.some(id=>active(s[id])&&s[id].attributes.device_class==='window')){
+        add('heat','window-open',r.name+' · '+translateText('Heizung bei offenem Fenster',this.lang),'info:'+heat,'Heizung');break;
+      }
+    }
+    const tomorrow=this.upcoming().filter(e=>e.day===this.today()+1&&this.pinned(e));
+    if(tomorrow.length&&(layoutFor(c,this.personal?.layout).hidden.includes('calendars')||!this.reminders()))add('trash','trash-can','Abholung morgen · '+tomorrow.map(t=>t.name).join(', '),'go:waste','Kalender');
+    const low=list(m.batteries).filter(id=>valid(s[id])&&(domain(id)==='binary_sensor'?s[id].state==='on':Number(s[id].state)<=bound(c.battery_limit??20,1,100)));
+    if(low.length)add('battery','battery-alert',low.length+' · '+translateText('Batterie schwach',this.lang),'go:tech','Prüfen');
+    const people=list(m.people),lit=m.lights.filter(id=>active(s[id]));
+    if(lit.length&&people.length&&people.every(id=>valid(s[id])&&s[id].state!=='home'))add('away','lightbulb-group','Niemand daheim · '+lit.length,'awayOff','Licht aus');
+    const due=m.vehicles.filter(v=>v.due&&civilDay(v.due,this.h.config?.time_zone)-this.today()<=14);
+    if(due.length)add('service','wrench','Wartung · '+due.map(v=>v.name).join(', '),'go:garage2','Garage');
+    const irrigation=m.links.irrigation;
+    if(active(s[irrigation])&&(['rainy','pouring','lightning-rainy'].includes(s[m.weather]?.state)||this.rainSoon()))add('rain','weather-rainy','Regen und Bewässerung','info:'+irrigation,'Prüfen');
+    return out.join('');
+  }
+  rainSoon(){
+    return (this.forecast||[]).some(e=>{
+      const dt=Date.parse(e.datetime)-Date.now();
+      return dt>=0&&dt<6*3600000&&(+e.precipitation>0||+e.precipitation_probability>=60||['rainy','pouring'].includes(e.condition));
+    });
+  }
+  watchWeather(){
+    const id=this.m.weather,h=this.h;
+    const wanted=h.connected!==false&&id&&(this.page==='weather2'||(this.m.links.irrigation&&this.c.rule_rain!==false))?id:null;
+    if(wanted===this.forecastId)return;
+    this.stopWeather();this.forecastId=wanted;
+    if(!wanted||!h.connection?.subscribeMessage)return;
+    const features=h.states[id]?.attributes.supported_features;
+    if(features!=null&&!(features&2))return;
+    const token=this.weatherToken;
+    h.connection.subscribeMessage(msg=>{
+      if(this.weatherToken!==token)return;
+      this.forecast=Array.isArray(msg.forecast)?msg.forecast:[];this.paint();
+    },{type:'weather/subscribe_forecast',entity_id:id,forecast_type:'hourly'}).then(off=>{
+      if(this.weatherToken===token)this.forecastOff=off;else Promise.resolve(off()).catch(()=>{});
+    }).catch(()=>{});
+  }
+  stopWeather(){
+    this.weatherToken={};this.forecast=[];this.forecastId=null;
+    if(this.forecastOff)Promise.resolve(this.forecastOff()).catch(()=>{});
+    this.forecastOff=null;
+  }
+  dataCards(keys){
+    const cards=keys.map(k=>{
+      const id=this.m.links[k],s=this.h.states[id];
+      if(!id)return '';
+      return button('info:'+id,ic(s?.attributes.icon||classes[s?.attributes.device_class]||'chart-line')+`<span><small>${esc(bindings[k][0])}</small><b>${esc(this.describe(id))}</b></span>`,'glass datum');
+    }).join('');
+    return cards?'<div class="metrics">'+cards+'</div>':'';
+  }
+  configure(page){
+    return this.h.user?.is_admin?button('config:'+page,ic('tune-variant')+'Einrichten','setup'):'';
+  }
+  energyPage(){
+    const m=this.m,l=m.links,s=this.h.states,period=this.energyPeriod||'day';
+    const options={day:'Tag',week:'Woche',month:'Monat'};
+    const meter=l.consumption,power=unique([l.power,l.solar].filter(Boolean));
+    const watts=id=>Number(s[id]?.state)*(s[id]?.attributes.unit_of_measurement==='kW'?1000:1);
+    const ids=m.consumers.filter(id=>!power.includes(id)&&valid(s[id])&&['W','kW'].includes(s[id].attributes.unit_of_measurement)&&watts(id)>0).sort((a,b)=>watts(b)-watts(a)).slice(0,10);
+    const graph=meter?this.slot('stats-'+period+'-'+meter,{type:'statistics-graph',entities:[meter],chart_type:'bar',stat_types:['change'],period:period==='day'?'hour':'day',days_to_show:{day:1,week:7,month:30}[period]}):'';
+    const live=power.length?this.slot('watts-'+period,{type:'history-graph',entities:power,hours_to_show:{day:24,week:168,month:720}[period]}):'';
+    const bars=ids.map(id=>button('info:'+id,`<span>${esc(labelOf(this.h,id))}<i style="width:${watts(id)/watts(ids[0])*100}%"></i></span><b>${esc(this.describe(id))}</b>`)).join('');
+    return this.dataCards(['power','solar','storage','consumption','cost'])+(graph||live?'<div class="choices first">'+list(options).map(k=>button('period:'+k,options[k],'',`aria-pressed="${k===period}"`)).join('')+'</div><div class="plots">'+graph+live+'</div>':'<p class="first">Energiezähler oder Leistungssensor auswählen.</p>')+
+      (bars?this.heading('Größte Verbraucher')+'<div class="linked glass">'+bars+'</div>':'')+this.configure('energy2');
+  }
+  weatherPage(){
+    const {weather:id,links:l}=this.m,s=this.h.states,w=s[id],a=w?.attributes||{};
+    const read=(k,fallback)=>l[k]&&valid(s[l[k]])?s[l[k]].state:fallback;
+    const bearing=read('direction',a.wind_bearing),direction=bearing==null||bearing===''?NaN:Number(bearing),wind=l.wind?this.describe(l.wind):[a.wind_speed,a.wind_speed_unit].filter(x=>x!=null).join(' ');
+    const cond=w?.state||'cloudy',sun=['sunny','clear-night'].includes(cond),wet=['rainy','pouring','lightning-rainy'].includes(cond);
+    const warning=s[l.warning];
+    const hourly=(this.forecast||[]).slice(0,24).map(v=>`<div><small>${esc(new Date(v.datetime).toLocaleTimeString(this.lang||'de',{hour:'2-digit',minute:'2-digit',timeZone:this.h.config?.time_zone}))}</small>${ic('weather-'+(v.condition==='partlycloudy'?'partly-cloudy':v.condition==='clear-night'?'night':v.condition||'cloudy'))}<b>${esc(v.temperature??'—')}°</b><small>${v.precipitation_probability!=null?esc(v.precipitation_probability)+' %':''}</small></div>`).join('');
+    const hero=valid(w)?button('native:'+id,`<div><b>${esc(a.temperature??'—')}°</b><span>${esc(this.describe(id))}</span></div>${ic('weather-'+(sun?(cond==='sunny'?'sunny':'night'):wet?'rainy':cond==='snowy'?'snowy':'partly-cloudy'))}`,'glass skyhero '+(sun?'sunny':wet?'rainfall':'')):'';
+    const alert=valid(warning)&&!['off','0','none','clear'].includes(warning.state)?button('native:'+l.warning,ic('alert')+esc(labelOf(this.h,l.warning)+' · '+this.describe(l.warning)),'banner'):'';
+    const radar=l.radar?this.heading('Regenradar')+this.slot('radar-'+l.radar,{type:'picture-entity',entity:l.radar,show_name:false,show_state:false}):'';
+    const history=unique([l.rain,l.indoor,l.outside].filter(Boolean));
+    const forecast=hourly?'<div class="rail2 glass hourly">'+hourly+'</div>':valid(w)&&(a.supported_features==null||a.supported_features&3)?this.slot('forecast-'+id,{type:'weather-forecast',entity:id,forecast_type:((a.supported_features||0)&2)?'hourly':'daily',show_current:false,show_forecast:true}):'';
+    return alert+hero+forecast+this.dataCards(['indoor','outside','rain','wind','direction'])+
+      (wind||Number.isFinite(direction)?`<div class="glass compass"><i style="--bearing:${Number.isFinite(direction)?direction:0}deg">${Number.isFinite(direction)?ic('navigation'):''}</i><span>${esc(wind)}<small>${Number.isFinite(direction)?fmt(direction,this.lang)+'°':esc(a.wind_bearing||'')}</small></span></div>`:'')+
+      radar+(history.length?this.heading('Verlauf · 24 Stunden')+this.slot('weatherHistory',{type:'history-graph',entities:history,hours_to_show:24}):'')+
+      (!hero&&!history.length&&!radar?'<p class="first">Wetterstation auswählen.</p>':'')+this.configure('weather2');
+  }
+  async motionHistory(){
+    if(!this.isConnected||this.page!=='security'||!this.m.motion.length||!this.h.connected||this.motionAt>Date.now()-60000)return;
+    this.motionAt=Date.now();const request=this.motionRequest={};
+    const start=Date.now()-DAY;
+    try{
+      const data=await this.h.callWS({type:'history/history_during_period',entity_ids:this.m.motion,start_time:new Date(start).toISOString(),end_time:new Date().toISOString(),no_attributes:true,minimal_response:true});
+      if(request!==this.motionRequest)return;
+      this.motionRows=Object.entries(data).flatMap(([id,rows])=>rows.filter(r=>r.s==='on'&&(r.lc??r.lu)*1000>start).map(r=>[id,(r.lc??r.lu)*1000]));
+      this.paint();
+    }catch{if(request===this.motionRequest){this.motionRows=null;this.paint()}}
+  }
+  securityPage(group){
+    const m=this.m,s=this.h.states;
+    const now=m.motion.filter(id=>active(s[id])).map(id=>[id,Date.parse(s[id].last_changed)]);
+    const seen=new Map();
+    const rows=[...now,...(this.motionRows||[])].filter(([,ts])=>Number.isFinite(ts)&&ts>Date.now()-DAY).sort((a,b)=>b[1]-a[1]).filter(([id,t])=>{if(seen.get(id)-t<1000)return false;seen.set(id,t);return true}).slice(0,15);
+    const timeline=m.motion.length?this.heading('Bewegung · 24 Stunden')+'<div class="linked glass">'+(rows.map(([id,ts])=>button('native:'+id,ic('motion-sensor')+`<span>${esc(labelOf(this.h,id))}</span><small>${esc(new Date(ts).toLocaleString(this.lang||'de',{timeZone:this.h.config?.time_zone,weekday:'short',hour:'2-digit',minute:'2-digit'}))}</small>`)).join('')||'<p>Keine aufgezeichnete Bewegung</p>')+(this.motionRows===null?'<small>Verlauf nicht verfügbar</small>':'')+'</div>':'';
+    return (m.panels.length?this.heading('Alarmanlage')+m.panels.map(id=>this.slot('panel-'+id,{type:'alarm-panel',entity:id})).join(''):'')+
+      group('Türen & Fenster',m.openings)+group('Warnmelder',m.alarms)+group('Garage',m.doors)+
+      (list(m.cameras).length?this.heading('Kameras','cams')+this.cameras():'')+timeline||'<p>Keine Sensoren eingerichtet.</p>';
+  }
+  garagePage(){
+    const cards=this.m.vehicles.map(v=>{
+      const image=knownImage(v.image);
+      const day=v.due?civilDay(v.due,this.h.config?.time_zone)-this.today():null;
+      return `<article class="glass vehicle">${image?`<img alt="" src="${esc(image)}">`:ic('car-sports')}<h3 data-raw>${esc(v.name)}</h3>
+        ${[v.status,v.charger,v.door].filter(Boolean).map(id=>button('info:'+id,`<span>${esc(labelOf(this.h,id))}</span><b>${esc(this.describe(id))}</b>`)).join('')}
+        ${Number.isFinite(day)?`<p class="${day<=14?'due':''}">${ic('wrench')} ${esc(v.task||'Wartung')} · ${esc(v.due)}</p>`:''}</article>`;
+    }).join('');
+    return this.dataCards(['garageTemp','garageHumidity'])+(this.m.doors.length?this.heading('Garagentore')+this.tiles(this.m.doors):'')+
+      (cards?'<div class="vehicles">'+cards+'</div>':'<p class="first">Fahrzeug hinzufügen</p>')+this.configure('garage2');
   }
   async act(action){
-    const [op,v]=action.split(':');
+    const [op,v,arg]=action.split(':');
+    if(['saveLayout','cancelLayout','resetLayout','raise','lower','width','hide'].includes(op))return this.builderAction(op,v);
+    if(['personalLayout','sharedLayout','settings','profile','config'].includes(op))return this.authorize(op,v);
+    if(['unlock','removePin','saveProfile','sleep','wake','full'].includes(op))return this.wallAction(op);
+    if(op==='device')return this.deviceAction(v,arg);
+    if(op==='remote')return this.deviceAction(op,v);
+    if(op==='native')return this.native(v);
+    if(op==='scene'&&Object.hasOwn(this.m.scenes,v))return this.send(v,'turn_on',{},true);
+    if(op==='dismiss'){(this.dismissed??={})[v]=Date.now()+3600000;return this.paint()}
+    if(op==='period'){this.energyPeriod=v;return this.paint()}
+    if(op==='awayOff'){
+      const people=list(this.m.people);
+      if(!people.length||!people.every(id=>valid(this.h.states[id])&&!active(this.h.states[id])))return;
+      const lights=this.m.lights.filter(id=>active(this.h.states[id]));
+      if(lights.length&&window.confirm(translateText('Licht aus',this.lang)+' · '+lights.length+'?'))for(const id of lights)await this.send(id,'turn_off');
+      return;
+    }
     if(op==='go'){this.dialog.close();return v==='more'?this.menu():this.go(v)}
     if(op==='pin')return this.togglePin(+v);
     if(op==='date')return this.changeDate(v);
@@ -954,12 +2340,12 @@ class HeemPanel extends HTMLElement {
     if(op==='info'){this.dialog.close();return this.info(v)}
     if(op==='close')return this.dialog.close();
     if(op==='menu')return this.menu();
-    if(op==='settings')return this.settings();
+
     if(op==='camera')return this.camera(v);
     if(op==='expand'){
       const expanded=this.dialog.classList.toggle('edge');
       const b=this.dialog.querySelector('[data-do="expand"]');
-      b.textContent=expanded?'Verkleinern':'Vollbild';
+      b.textContent=translateText(expanded?'Verkleinern':'Vollbild',this.lang);
       b.setAttribute('aria-pressed',String(expanded));
       return;
     }
@@ -982,34 +2368,38 @@ class HeemPanel extends HTMLElement {
     this.q('main').scrollTop=0;this.q('h1')?.focus({preventScroll:true});
   }
   show(body,cls=''){
-    this.dialog.className=cls;this.dialog.setAttribute('aria-label',cls==='full'?'Kamera':'Darstellung');
+    this.deviceId=null;this.dialog.className=cls;this.dialog.setAttribute('aria-label',cls==='full'?'Kamera':'Darstellung');
     this.dialog.innerHTML=`<article>${body}</article>`;
-    if(!this.dialog.open)this.dialog.showModal();
+    translateUI(this.dialog,this.lang);if(!this.dialog.open)this.dialog.showModal();
   }
   menu(){
     const choices=(map,k)=>`<div class="choices">${list(map).map(t=>button(k+':'+t,esc(map[t]),'',`aria-pressed="${t===this[k]}"`)).join('')}</div>`;
     this.show(`<div class="row"><h2>Darstellung</h2>${button('close',ic('close'),'round','aria-label="Schließen"')}</div>
     <h3>Design</h3>${choices(themes,'theme')}<h3>Hintergrund</h3>${choices(modes,'mode')}
     <p>Automatisch folgt dem Sonnenstand und Wetter. Die Auswahl gilt für diesen Browser.</p>
-    <div class="quick">${['cams','tech','people','calendar','security','waste'].map(k=>button('go:'+k,ic(extra[k]?.[1]||mainNav[k][1])+esc(k==='waste'?'Abfallkalender':k==='calendar'?'Alle Termine':(extra[k]||mainNav[k])[0]))).join('')}</div>
+    <div class="quick">${['energy2','weather2','security','garage2','cams','tech','people','calendar','waste'].map(k=>button('go:'+k,ic(extra[k]?.[1]||mainNav[k][1])+esc(k==='waste'?'Abfallkalender':k==='calendar'?'Alle Termine':(extra[k]||mainNav[k])[0]))).join('')}</div>
+    <div class="buttons">${button('personalLayout',ic('view-dashboard-edit')+'Layout bearbeiten','entrytool')}${button('profile',ic('tablet')+'Dieses Gerät','entrytool')}</div>
+    ${this.h.user?.is_admin?button('sharedLayout',ic('view-grid-plus')+'Gemeinsames Layout','setup'):''}
     ${this.h.user?.is_admin?button('settings',ic('tune-variant')+'Einstellungen','setup'):''}`);
   }
-  async settings(){
+  async settings(start){
     if(!this.h.user?.is_admin)return;
     const dialog=this.dialog;
     this.show('<p>Einstellungen werden geladen …</p>','settings');
-    dialog.setAttribute('aria-label','HEEM Einstellungen');
+    dialog.setAttribute('aria-label',translateText('HEEM Einstellungen',this.lang));
     const loading=dialog.firstElementChild;
     try{
       const path=pathFor(this.h),base=await readDashboard(this.h,path);
       if(!dialog.open||!loading.isConnected)return;
       const editor=document.createElement('heem-strategy-editor');
       editor.setAttribute('standalone','');
+      editor.overrideLang=this.personal?.language;editor.backupKey=this.localKey+'.backup';
+      if(start&&Object.hasOwn(pages,start))editor.page=start;
       editor.onCancel=()=>{
-        if(!editor.busy&&(!editor.dirty||window.confirm('Ungespeicherte Änderungen verwerfen?')))dialog.close();
+        if(!editor.busy&&(!editor.dirty||window.confirm(translateText('Ungespeicherte Änderungen verwerfen?',this.lang))))dialog.close();
       };
       editor.onSave=async config=>{
-        await writeDashboard(this.h,path,base,config);
+        this.backup(base.strategy);await writeDashboard(this.h,path,base,config);
         dialog.close();
         this.setConfig({settings:config,model:generateModel(config,this.h)});
         this.q('main').scrollTop=0;this.toast('Einstellungen gespeichert');
@@ -1076,7 +2466,7 @@ class HeemPanel extends HTMLElement {
       if(!host.isConnected)return;
       this.fullCard=helpers.createCardElement({...this.picture(id,'live'),fit_mode:'contain'});
       this.fullCard.hass=this.h;host.append(this.fullCard);
-    }catch{host.textContent='Stream nicht verfügbar. Bitte Kameradetails öffnen.'}
+    }catch{host.textContent=translateText('Stream nicht verfügbar. Bitte Kameradetails öffnen.',this.lang)}
   }
   picture(id,view){
     return {type:'picture-entity',entity:id,camera_image:id,camera_view:view,show_name:false,show_state:false,aspect_ratio:'16:9',fit_mode:'cover',tap_action:{action:'none'},hold_action:{action:'none'}};
@@ -1091,11 +2481,13 @@ class HeemPanel extends HTMLElement {
       if(this.m.openings.includes(id))return v==='on'?'Offen':'Geschlossen';
       if(this.m.alarms.includes(id))return v==='on'?'Alarm':'Normal';
     }
-    if(d==='climate'&&Number.isFinite(a.current_temperature))return fmt(a.current_temperature)+'°'+(v==='off'?' · Aus':Number.isFinite(a.temperature)?' → '+fmt(a.temperature)+'°':'');
+    if(d==='climate'&&Number.isFinite(a.current_temperature))return fmt(a.current_temperature,this.lang)+'°'+(v==='off'?' · Aus':Number.isFinite(a.temperature)?' → '+fmt(a.temperature,this.lang)+'°':'');
     if(d==='person')return ({home:'Daheim',not_home:'Unterwegs'})[v]||v;
+    if(d==='weather'&&this.lang==='en')return translateText(v,'en');
+    if(d==='lawn_mower'&&this.lang==='en')return translateText(v,'en');
     if(d==='calendar')return a.message||'Keine Termine';
     if(d==='cover')return ({open:'Offen',closed:'Geschlossen',opening:'Öffnet',closing:'Schließt'})[v]||v;
-    if(d==='sensor'&&a.unit_of_measurement&&Number.isFinite(Number(v)))return fmt(v)+' '+a.unit_of_measurement;
+    if(d==='sensor'&&a.unit_of_measurement&&Number.isFinite(Number(v)))return fmt(v,this.lang)+' '+a.unit_of_measurement;
     if(['switch','light'].includes(d))return v==='on'?'An':'Aus';
     try{return this.h.formatEntityState(s)}catch{return ({on:'An',off:'Aus',idle:'Bereit',playing:'Wiedergabe',paused:'Pausiert'})[v]||v}
   }
@@ -1106,10 +2498,10 @@ class HeemPanel extends HTMLElement {
     const label=name||this.m.names[id]||a.friendly_name||id;
     const dim=this.dimmable(id),desc=dim?this.percent(id)+' %':this.describe(id);
     const date=d==='calendar' && a.start_time?new Date(String(a.start_time).replace(' ','T').replace(/^(\d{4}-\d{2}-\d{2})$/,'$1T00:00:00')):null;
-    const when=date&&!isNaN(date)?date.toLocaleDateString('de-DE',{day:'numeric',month:'short',weekday:'short'})+' · ':'';
+    const when=date&&!isNaN(date)?date.toLocaleDateString(this.lang||'de',{day:'numeric',month:'short',weekday:'short'})+' · ':'';
     const toggle=d==='light'&&['on','off'].includes(s?.state);
-    return button((toggle?'toggle:':'info:')+id,`<i>${ic(sym)}</i><span><b>${esc(label)}</b><small>${esc(when+desc)}</small></span>${dim?'<span class="track" aria-hidden="true"></span>':''}`,
-      'tile'+(active?' on':'')+(alert?' warn':'')+(!valid(s)?' dim':''),`${dim?`data-dim style="--level:${this.percent(id)}%" aria-description="Zum Dimmen wischen oder Pfeiltasten links und rechts verwenden" aria-keyshortcuts="ArrowLeft ArrowRight"`:''} title="${esc(label+' · '+desc+' ('+id+')')}"`);
+    return button((toggle?'toggle:':'info:')+id,`<i>${ic(sym)}</i><span><b data-raw>${esc(label)}</b><small>${esc(when+desc)}</small></span>${dim?'<span class="track" aria-hidden="true"></span>':''}`,
+      'tile'+(active?' on':'')+(alert?' warn':'')+(!valid(s)?' dim':''),`${dim?`data-dim style="--level:${this.percent(id)}%" aria-description="Zum Dimmen wischen oder Pfeiltasten links und rechts verwenden" aria-keyshortcuts="ArrowLeft ArrowRight"`:''} title="${esc(label+' · '+translateText(desc,this.lang)+' ('+id+')')}"`);
   }
   tiles(ids,labels,cls=''){
     if(!ids.length)return '<p class="empty">Keine Einträge vorhanden.</p>';
@@ -1122,33 +2514,35 @@ class HeemPanel extends HTMLElement {
     const states=ids.map(id=>this.h.states[id]).filter(valid);
     let values=states.filter(s=>domain(s.entity_id)==='climate').map(s=>s.attributes.current_temperature).filter(Number.isFinite);
     if(!values.length)values=states.filter(s=>s.attributes.device_class==='temperature'&&s.attributes.unit_of_measurement===this.h.config?.unit_system?.temperature).map(s=>Number(s.state)).filter(Number.isFinite);
-    return values.length?fmt(values.reduce((a,b)=>a+b)/values.length)+'°':'—';
+    return values.length?fmt(values.reduce((a,b)=>a+b)/values.length,this.lang)+'°':'—';
   }
   summary(){
     const m=this.m,s=this.h.states;
     const on=m.lights.filter(id=>s[id]?.state==='on');
     const members=new Set(on.flatMap(id=>Array.isArray(s[id].attributes.entity_id)?s[id].attributes.entity_id:[]));
     const count=on.filter(id=>!members.has(id)).length;
-    const open=m.openings.filter(id=>s[id]?.state==='on').length;
+    const contacts=unique([...m.openings,...m.doors]);
+    const open=contacts.filter(id=>active(s[id])||s[id]?.state==='closing').length;
+    const heating=m.climate.some(id=>valid(s[id])&&s[id].attributes.hvac_action==='heating');
     const alert=m.alarms.filter(id=>s[id]?.state==='on').length;
-    const sensors=[...m.openings,...m.alarms],missing=sensors.filter(id=>!valid(s[id])).length;
-    const status=this.h.connected===false?'Offline':alert?'Alarm':open?open+' offen':missing?missing+' unklar':m.openings.length?'Alles zu':m.alarms.length?'Normal':'—';
+    const sensors=[...contacts,...m.alarms],missing=sensors.filter(id=>!valid(s[id])).length;
+    const status=this.h.connected===false?'Offline':alert?'Alarm':open?open+' offen':missing?missing+' unklar':contacts.length?'Alles zu':m.alarms.length?'Normal':'—';
     const lightStatus=m.lights.some(id=>valid(s[id]))?count+' an'+(m.lights.some(id=>!valid(s[id]))?' *':''):'—';
-    return `<section class="summary">${[['lights',lightStatus],['climate',this.temp(m.climate)],['security',status]].map(([k,t])=>button('go:'+k,ic(extra[k][1])+`<span><b>${extra[k][0]}</b><small>${esc(t)}</small></span>`,k)).join('')}</section>`+
+    return `<section class="summary">${[['lights',lightStatus],['climate',this.temp(m.climate)],['security',status]].map(([k,t])=>button('go:'+k,ic(k==='climate'&&heating?'radiator':extra[k][1])+`<span><b>${k==='climate'&&heating?'Heizung':extra[k][0]}</b><small>${esc(t)}</small></span>`,k)).join('')}</section>`+
     (alert||missing?button('go:security',ic('alert-circle-outline')+(alert?'Alarm · Sensoren prüfen':missing+' Sicherheitsstatus unbekannt'),'banner'):'');
   }
   weather(){
     const m=this.m,w=this.h.states[m.weather];if(!valid(w))return '';
     const pattern=['sunny','partlycloudy','cloudy','rainy','pouring','fog','windy','snowy','lightning','snowy-rainy','lightning-rainy','windy-variant','hail'];
     const icon=w.state==='clear-night'?'night':pattern.includes(w.state)?w.state:'partly-cloudy';
-    return button('info:'+m.weather,ic('weather-'+(icon==='partlycloudy'?'partly-cloudy':icon==='snowy-rainy'?'snowy-rainy':icon))+(Number.isFinite(w.attributes.temperature)?fmt(w.attributes.temperature)+'°':''),'glass weather','aria-label="Wetter"');
+    return button('go:weather2',ic('weather-'+(icon==='partlycloudy'?'partly-cloudy':icon==='snowy-rainy'?'snowy-rainy':icon))+(Number.isFinite(w.attributes.temperature)?fmt(w.attributes.temperature,this.lang)+'°':''),'glass weather','aria-label="Wetter"');
   }
   slot(key,config){
     this.desired.set(key,config);
     return `<div class="native" data-slot="${esc(key)}"></div>`;
   }
   cameras(home=false){
-    const ids=list(this.m.cameras).slice(0,home?2:undefined);
+    const ids=this.ordered('cameras').slice(0,home?2:undefined);
     if(!ids.length)return '<p>Keine Kameras eingerichtet.</p>';
     return `<div class="feeds ${home?'rail':''}">${ids.map(id=>{
       const ok=valid(this.h.states[id]);
@@ -1162,7 +2556,7 @@ class HeemPanel extends HTMLElement {
     if(contact)return this.describe(contact);
     const t=this.temp(ids);
     const humidity=states.find(x=>x.attributes.device_class==='humidity')?.state??states.find(x=>x.attributes.current_humidity!=null)?.attributes.current_humidity;
-    const label=[t==='—'?'':t.replace(/^(-?\d+)°$/,'$1,0°')+(this.h.config?.unit_system?.temperature||'°C').replace('°',''),Number.isFinite(Number(humidity))?fmt(Math.round(+humidity))+' %':''].filter(Boolean).join(' · ');
+    const label=[t==='—'?'':t.replace(/^(-?\d+)°$/,this.lang==='en'?'$1.0°':'$1,0°')+(this.h.config?.unit_system?.temperature||'°C').replace('°',''),Number.isFinite(Number(humidity))?fmt(Math.round(+humidity),this.lang)+' %':''].filter(Boolean).join(' · ');
     return label||ids.length+' '+(ids.length===1?'Gerät':'Geräte');
   }
   quickControl(r,id){
@@ -1185,8 +2579,10 @@ class HeemPanel extends HTMLElement {
       const glyph=floor?.icon||(/außen|aussen|outdoor/i.test(name)?'home-floor-a':Number.isInteger(level)&&level>=-2&&level<=3?'home-floor-'+(level<0?'negative-':'')+Math.abs(level):'home-outline');
       if(!floors.has(name))floors.set(name,{glyph,cards:[],level:Number.isFinite(level)?level:-100});
       const ids=roomControls(r,this.h);
-      const head=button('go:r'+i,`<i>${ic(r.icon||'home-outline')}</i><span><b>${esc(r.name)}</b><small>${esc(this.roomReading(r))}</small></span>`,'roomhead');
-      floors.get(name).cards.push(`<section class="glass roomcard">${head}${ids.length?`<div class="controls">${ids.map(id=>this.quickControl(r,id)).join('')}</div>`:''}</section>`);
+      const head=button('go:r'+i,`<i>${ic(r.icon||'home-outline')}</i><span><b data-raw>${esc(r.name)}</b><small>${esc(this.roomReading(r))}</small></span>`,'roomhead');
+      const photo=knownImage(r.image);
+      const style=photo?` style="background-image:linear-gradient(#08102566,#0b1425b3),url(&quot;${esc(photo)}&quot;)!important"`:'';
+      floors.get(name).cards.push(`<section class="glass roomcard${photo?' photo':''}"${style}>${head}${ids.length?`<div class="controls">${ids.map(id=>this.quickControl(r,id)).join('')}</div>`:''}</section>`);
     });
     if(!floors.size)return '<p class="first">Noch keine Räume eingerichtet.</p>';
     return [...floors].sort((a,b)=>b[1].level-a[1].level).map(([name,f])=>
@@ -1244,9 +2640,9 @@ class HeemPanel extends HTMLElement {
   }
   dateLabel(e,relative=true){
     const delta=e.day-this.today();
-    const date=dayFormat(e.day,{day:'numeric',month:'short'});
+    const date=dayFormat(e.day,{day:'numeric',month:'short'},this.lang);
     const prefix=delta===0?'Heute':delta===1?'Morgen':delta>1&&delta<8?'In '+delta+' Tagen':'';
-    return relative&&prefix?prefix+' · '+date:dayFormat(e.day,{weekday:'short',day:'numeric',month:'short'});
+    return relative&&prefix?prefix+' · '+date:dayFormat(e.day,{weekday:'short',day:'numeric',month:'short'},this.lang);
   }
   pickup(e,mode){
     const pinned=this.pinned(e),hero=mode==='hero',mini=mode==='mini';
@@ -1270,15 +2666,15 @@ class HeemPanel extends HTMLElement {
     const today=this.today(),focus=this.cursor??today,month=this.monthly;
     const first=month?monthStart(focus):focus-weekday(focus),last=month?monthStart(focus,1)-1:first+6;
     const start=first-weekday(first),end=last+6-weekday(last);
-    const label=d=>dayFormat(d,{month:'long'});
+    const label=d=>dayFormat(d,{month:'long'},this.lang);
     const title=month?label(first)+' '+dayDate(first).getUTCFullYear():label(first)+(label(last)!==label(first)?' / '+label(last):'');
     const arrows=(action,icon,text)=>button('date:'+action,ic(icon),'',`aria-label="${text}"`);
     const head=arrows('prev','chevron-left','Zurückblättern')+button('date:mode',esc(title)+ic(month?'chevron-up':'chevron-down'),'period',`title="${month?'Woche':'Monat'} anzeigen"`)+arrows('next','chevron-right','Weiterblättern');
-    let cells=['Mo','Di','Mi','Do','Fr','Sa','So'].map(s=>'<span>'+s+'</span>').join('');
+    let cells=Array.from({length:7},(_,i)=>'<span>'+esc(dayFormat(start+i,{weekday:'short'},this.lang).replace('.',''))+'</span>').join('');
     for(let d=start;d<=end;d++){
       const rows=(this.events||[]).filter(e=>e.day===d);
       const dots=rows.map(e=>`<i style="background:${safeTint(e.color)}"></i>`).join('');
-      const aria=[dayFormat(d,{dateStyle:'long'}),...rows.map(e=>e.name)].join(' · ');
+      const aria=[dayFormat(d,{dateStyle:'long'},this.lang),...rows.map(e=>e.name)].join(' · ');
       cells+=button('day:'+d,`<b>${dayDate(d).getUTCDate()}</b><span>${dots}</span>`,
         (d===today?'today ':'')+(d<first||d>last?'outside ':'')+(this.selected===d?'selected':''),
         `aria-label="${esc(aria)}" aria-pressed="${this.selected===d}" style="--tint:${safeTint(rows[0]?.color)}"`);
@@ -1305,7 +2701,7 @@ class HeemPanel extends HTMLElement {
     let rows=next.slice(1,13),heading='Weitere Abholungen';
     if(this.selected!=null){
       rows=this.events.filter(e=>e.day===this.selected);
-      heading=dayFormat(this.selected,{weekday:'long',day:'numeric',month:'long'});
+      heading=dayFormat(this.selected,{weekday:'long',day:'numeric',month:'long'},this.lang);
     }else if(this.cursor!=null||this.monthly){
       const first=this.monthly?monthStart(focus):focus-weekday(focus);
       const end=this.monthly?monthStart(focus,1):first+7;
@@ -1319,18 +2715,24 @@ class HeemPanel extends HTMLElement {
   body(){
     const m=this.m,p=this.page,rooms=m.rooms,s=this.h.states;
     const group=(title,ids,map,page)=>ids.length?this.heading(title,page)+this.tiles(ids,map):'';
-    const people=()=>this.tiles(list(m.people),m.people,'people');
+    const people=()=>this.tiles(this.ordered('people'),m.people,'people');
+    if(p==='energy2')return this.energyPage();
+    if(p==='weather2')return this.weatherPage();
+    if(p==='garage2')return this.garagePage();
     if(p==='waste')return this.wastePage();
     if(p==='home'){
       const render={
         summary:()=>this.summary(),
-        favorites:()=>list(m.favorites).length?this.heading('Favoriten')+this.tiles(list(m.favorites),m.favorites,'favs'):'',
+        suggestions:()=>this.c.suggestions===false?'':this.suggestions(),
+        scenes:()=>this.scenes(),
+        favorites:()=>list(m.favorites).length?this.heading('Favoriten')+this.tiles(this.ordered('favorites'),m.favorites,'favs'):'',
         cameras:()=>list(m.cameras).length?this.heading('Kameras','cams')+this.cameras(true):'',
         people:()=>list(m.people).length?this.heading('Personen','people')+people():'',
         calendars:()=>this.reminders(),
         rooms:()=>rooms.length?this.heading('Räume','rooms')+this.floorCards():''
       };
-      return sortedSections(this.c).filter(k=>k==='summary'||!this.c.hidden_sections?.includes(k)).map(k=>render[k]()).join('');
+      const welcome=this.h.user?.is_admin&&!this.c.onboarded&&!this.c.rooms?.length&&!list(this.c.favorites).length?button('config:wizard',ic('creation')+'Einrichtung','setup'):'';
+      return welcome+this.renderHome(render);
     }
     if(p==='rooms')return this.reminders()+this.floorCards();
     if(/^r\d+$/.test(p)){
@@ -1349,7 +2751,7 @@ class HeemPanel extends HTMLElement {
       }).join('');
       return (p==='lights'&&ids.some(id=>!valid(s[id]))?'<p>* Nicht alle Lichter sind erreichbar.</p>':'')+(sets+group('Weitere',ids.filter(id=>!seen.has(id)))||'<p>Keine Geräte verfügbar.</p>');
     }
-    if(p==='security')return group('Türen & Fenster',m.openings)+group('Warnmelder',m.alarms)||'<p>Keine Sensoren eingerichtet.</p>';
+    if(p==='security')return this.securityPage(group);
     if(p==='cams')return '<div class="first">'+this.cameras()+'</div>';
     if(p==='people')return '<div class="first">'+people()+'</div>';
     if(p==='calendar'){
@@ -1357,7 +2759,7 @@ class HeemPanel extends HTMLElement {
       return group('Kalender',list(m.calendars),m.calendars)+(ids.length?this.heading('Wochenansicht')+this.slot('schedule',{type:'calendar',entities:ids,initial_view:'listWeek'}):'<p>Kein Kalender verfügbar.</p>');
     }
     if(p==='tech'){
-      const missing=m.watch.filter(id=>id!=='sun.sun'&&!valid(s[id]));
+      const missing=m.watch.filter(id=>id!=='sun.sun'&&!valid(s[id])&&!(domain(id)==='scene'&&s[id]?.state==='unknown'));
       const batteries=list(m.batteries).sort((a,b)=>parseFloat(s[a]?.state)-parseFloat(s[b]?.state));
       return this.heading('Systemstatus')+`<p class="health">${this.h.connected===false?'Verbindung unterbrochen':'Home Assistant verbunden'} · ${missing.length} unbekannt oder nicht verfügbar</p>`+
         group('Bitte prüfen',missing)+group('Geräte',list(m.technical),m.technical)+
@@ -1377,6 +2779,7 @@ class HeemPanel extends HTMLElement {
       for(const attr of [...a.attributes])if(!b.hasAttribute(attr.name))a.removeAttribute(attr.name);
       for(const attr of b.attributes)if(a.getAttribute(attr.name)!==attr.value)a.setAttribute(attr.name,attr.value);
       if(a.localName!=='ha-icon')children(a,b);
+      if(a.dataset.control&&a.value!==b.value)a.value=b.value;
     };
     const children=(a,b)=>{
       [...b.childNodes].forEach((n,i)=>{if(!a.childNodes[i])a.append(n.cloneNode(true));else patch(a.childNodes[i],n)});
@@ -1396,23 +2799,24 @@ class HeemPanel extends HTMLElement {
       try{
         const el=helpers.createCardElement(wanted.get(key));el.hass=this.h;
         this.parts.set(key,el);host.replaceChildren(el);
-      }catch{host.textContent='Karte nicht verfügbar'}
+      }catch{host.textContent=translateText('Karte nicht verfügbar',this.lang)}
     }
   }
   paint(){
     if(!this.h||!this.m||!this.isConnected)return;
-    this.prefs();this.backdrop();this.desired=new Map();
-    this.shell.dataset.page=this.page;
+    this.prefs();this.applyDesign();this.backdrop();this.desired=new Map();this.watchWeather();this.motionHistory();
+    this.shell.lang=this.lang;this.shell.dataset.page=this.page;
     this.loadAgenda();
     const p=this.page,room=/^r\d+$/.test(p)?this.m.rooms[Number(p.slice(1))]:null;
     const nav=entries=>list(entries).map(k=>button('go:'+k,ic(entries[k][1])+`<span>${esc(entries[k][0])}</span>`,'',p===k?'aria-current="page"':'')).join('');
     const rooms=Object.fromEntries(this.m.rooms.map((r,i)=>['r'+i,[r.name,r.icon||'home-outline']]));
-    this.sync(this.q('aside'),nav({home:mainNav.home,rooms:mainNav.rooms,waste:['Abfallkalender','calendar-month-outline'],...secondaryNav})+'<h3>Räume</h3>'+nav(rooms)+'<h3>Mehr</h3>'+nav({people:extra.people,calendar:['Alle Termine','calendar']}));
+    this.sync(this.q('aside'),nav({home:mainNav.home,rooms:mainNav.rooms,waste:['Abfallkalender','calendar-month-outline'],...secondaryNav,energy2:extra.energy2,weather2:extra.weather2,security:extra.security,garage2:extra.garage2})+'<h3>Räume</h3>'+nav(rooms)+'<h3>Mehr</h3>'+nav({people:extra.people,calendar:['Alle Termine','calendar']}));
     this.sync(this.q('nav'),nav(mainNav));
     const title=p==='waste'?'Abfallkalender':p==='home'?(this.c.title||'HEEM'):room?.name||mainNav[p]?.[0]||extra[p]?.[0];
     const back=mainNav[p]?'':button('go:'+(room?'rooms':'home'),ic('chevron-left'),'round glass','aria-label="Zurück"');
     this.sync(this.q('header'),back+`<h1 tabindex="-1">${esc(title)}</h1>`+(p==='home'?this.weather():'')+button('menu',ic('dots-horizontal'),'glass round','aria-label="Darstellung und mehr"'));
     this.sync(this.q('.content'),(this.h.connected===false?'<p class="banner">Offline · Letzte bekannte Werte</p>':'')+this.body());
+    for(const node of ['main','nav','aside'])translateUI(this.q(node),this.lang);
     this.mount();
   }
 }
@@ -1426,7 +2830,7 @@ if (!window.customStrategies.some(entry => entry.type === 'heem' && entry.strate
     type: 'heem',
     strategyType: 'dashboard',
     name: 'HEEM',
-    description: 'Ein responsives Dashboard für Licht, Klima, Kameras und Räume.',
+    description: 'A responsive home dashboard for lights, climate, cameras and rooms.',
     documentationURL: 'https://github.com/SmashZip/ha-heem'
   });
 }

@@ -160,5 +160,83 @@ const hass = {
   await assert.rejects(write(hass,'dashboard-test',base,draft),/Administrator/);
   await assert.rejects(write(admin,'other',base,draft),/gewechselt/);
   assert.equal(writes.length,1);
+  // Real room cards, explicit control order, floor metadata and safe device handling.
+  const helpers=vm.runInNewContext('({civilDay,dayISO,monthStart,weekday,roomControls,getPickups,matchTypes})',context);
+  const {civilDay,dayISO,roomControls,getPickups,matchTypes}=helpers;
+  const zone='Europe/Luxembourg';
+  const env={...hass,areas:{den:{area_id:'den',name:'Den',floor_id:'ground'}},
+    floors:{ground:{floor_id:'ground',name:'Erdgeschoss',level:0}},
+    config:{time_zone:zone,unit_system:{temperature:'°C'}},
+    states:{...hass.states,
+      'switch.outlet':state('switch.outlet','off'),
+      'cover.test':state('cover.test','closed',{device_class:'garage'}),
+      'sensor.hum':state('sensor.hum','51',{device_class:'humidity'}),
+      'calendar.test':state('calendar.test','off',{start_time:'2026-12-31 00:00:00',message:'Glas'})}};
+  const setup={...config,calendars:{'calendar.test':'Collection'},
+    rooms:[{name:'Den',entities:{'switch.outlet':'Plug','sensor.hum':'Humidity','light.test':'Lamp'},controls:['light.test','switch.outlet']},
+      {name:'Carport',floor:'Untergeschoss',entities:{'cover.test':'Gate'}}]};
+  const model=await genWith(setup,env);
+  async function genWith(c,h){return (await strategy.generate(c,h)).views[0].cards[0].model}
+  Object.assign(p,{m:model,c:setup,h:env,page:'rooms',toast(){},paint(){},events:[],today:()=>civilDay('2026-12-30',zone)});
+  const html=p.body();
+  assert.match(html,/20,5°C · 51 %/);
+  assert.ok(html.indexOf('Erdgeschoss')>=0&&html.indexOf('Erdgeschoss')<html.indexOf('Untergeschoss'));
+  assert.ok(html.indexOf('toggle:light.test')<html.indexOf('toggle:switch.outlet'));
+  assert.match(html,/info:cover.test/);
+  assert.doesNotMatch(html,/toggle:cover/);
+  assert.equal(roomControls({...model.rooms[0],controls:[]},env).length,0);
+  assert.equal(roomControls({...model.rooms[0],controls:['light.missing']},env).length,0);
+  await p.act('toggle:switch.outlet');
+  assert.equal(calls.at(-1)[0],'switch');
+  assert.equal(calls.at(-1)[1],'turn_on');
+  const before=calls.length;
+  await p.act('toggle:cover.test');await p.act('toggle:switch.other');
+  assert.equal(calls.length,before);
+  const editor=Object.create(Editor.prototype);
+  Object.assign(editor,{h:env,c:JSON.parse(JSON.stringify(setup)),page:'controls',room:0,render(){this.content()},q:()=>null,changed(){}});
+  editor.content();editor.move(1,0);
+  assert.deepEqual([...editor.c.rooms[0].controls],['switch.outlet','light.test']);
+  await editor.action('remove:1');
+  assert.equal(editor.c.rooms[0].entities['light.test'],'Lamp');
+  editor.page='types';assert.match(editor.content(),/Suchbegriffe/);
+  editor.page='calendars';assert.match(editor.content(),/Abfallarten/);
+  // All-day dates stay fixed across time zones, including both DST changes.
+  assert.equal(dayISO(civilDay({date:'2027-03-28'},'America/New_York')),'2027-03-28');
+  assert.equal(dayISO(civilDay({dateTime:'2027-03-28T22:30:00Z'},zone)),'2027-03-29');
+  assert.equal(dayISO(civilDay('2027-10-30T22:30:00Z',zone)),'2027-10-31');
+  assert.equal(helpers.weekday(p.today()),2);
+  assert.equal(dayISO(helpers.monthStart(p.today(),1)),'2027-01-01');
+  const events=[{summary:'Glas und Papier',start:{date:'2026-12-31'}},
+    {summary:'Verre',start:'2026-12-31'},{summary:'Bioabfall',start:'2027-01-03'},
+    {summary:'Cancelled',start:'2026-12-31',status:'cancelled'},
+    {summary:'Sperrmüll',start:'bad'},{summary:'Rehearsal',start:'2026-12-31'}];
+  p.events=getPickups(setup,model.calendars,{'calendar.test':events},zone);
+  assert.deepEqual(Array.from(p.events,t=>t.name),['Glas','Papier','Bioabfall']);
+  assert.equal(matchTypes(setup,'calendar.test','Other','Valorlux')[0].name,'Valorlux');
+  const custom={waste_types:[{source:'calendar.test',name:'Yellow bag',match:'',visible:true}]};
+  assert.equal(matchTypes(custom,'calendar.test','Other','Collection')[0].name,'Yellow bag');
+  custom.waste_types[0].visible=false;
+  assert.equal(matchTypes(custom,'calendar.test','Other','Collection').length,0);
+  assert.match(p.reminders(),/Glas/);assert.doesNotMatch(p.reminders(),/Bioabfall/);
+  p.togglePin(0);assert.doesNotMatch(p.reminders(),/Glas/);assert.match(p.reminders(),/Papier/);
+  p.page='waste';assert.match(p.body(),/31. Dezember 2026 · Glas · Papier/);
+  p.changeDate('mode');p.changeDate('next');
+  assert.match(p.body(),/Januar 2027/);assert.match(p.body(),/3. Januar 2027 · Bioabfall/);
+  p.resetAgenda();p.isConnected=true;
+  const api=[];
+  env.callApi=async(method,path)=>{api.push([method,path]);return events};
+  await p.loadAgenda();await p.loadAgenda();
+  assert.equal(api.length,1);assert.equal(api[0][0],'GET');
+  assert.match(api[0][1],/^calendars\/calendar\.test\?start=.+&end=/);
+  assert.equal(p.events.length,3);
+  env.callApi=async()=>{throw Error('offline')};
+  await p.loadAgenda(true);
+  assert.equal(p.failed.length,1);assert.equal(p.events[0].name,'Glas');
+  let done;
+  env.callApi=()=>new Promise(resolve=>{done=resolve});
+  const pending=p.loadAgenda(true);
+  p.resetAgenda();done(events);await pending;
+  assert.equal(p.events.length,0,'Ignore responses for a previous dashboard');
+
   console.log('HEEM checks passed');
 })().catch(err=>{console.error(err);process.exitCode=1});

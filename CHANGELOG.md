@@ -1,5 +1,15 @@
 # HEEM changelog
 
+## v1.2.0 · Rooms and waste collection
+
+- Group rooms by floor. Show temperature, humidity or garage status and up to four configurable shortcuts per room.
+- Reorder shortcuts, select icons, toggle lights, fans and switches, and dim active lights by swiping. Other devices open the Home Assistant control dialog.
+- Browse waste collection dates by week or month with colored markers, same-day pickups and a highlighted next collection.
+- Customize waste types, source calendars, matching terms, pins and reminder times in the visual editor. The optional evening reminder appears in HEEM.
+- Find cameras, technical information and the general calendar in **Mehr** on mobile. Existing dashboard settings and all three themes remain supported.
+- Added regression coverage for floor mapping, shortcut actions, calendar failures, stale responses, daylight saving time and year boundaries.
+
+
 ## v1.1.0 · Visual setup, ordering and light dimming
 
 - Added **⋯ → Einstellungen** for administrators and a native Home Assistant strategy editor. Existing configurations continue to work.

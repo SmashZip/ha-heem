@@ -52,7 +52,7 @@ not liable for losses or damages arising from its use.
 
 Project: https://github.com/SmashZip/ha-heem
 */
-/* HEEM 1.1.0 | Home Assistant dashboard strategy + responsive panel
+/* HEEM 1.2.0 | Home Assistant dashboard strategy + responsive panel
  * Standalone ES module. All household configuration comes from Lovelace.
  */
 const CSS = `:host{display:block;width:100%;height:var(--zh-height,100dvh);container-type:inline-size;isolation:isolate;text-align:left}
@@ -191,6 +191,91 @@ dialog.settings{width:min(94vw,740px);border-radius:22px;overflow:hidden}
 .track:before,.track:after{content:'';position:absolute;left:0;top:0;width:var(--level);height:100%;border-radius:8px;background:#f39d17}
 .track:after{left:var(--level);width:9px;height:9px;top:50%;transform:translate(-50%,-50%);box-shadow:0 1px 3px #71410a44}
 .sliding .track{height:6px}.sliding .track:after{width:14px;height:14px}
+
+.shell{--gold:#ffca87}
+[data-style=hybrid] :is(.roomcard,.pickup,.dates,nav.glass){
+  background:linear-gradient(147deg,#7089ad42,#27365138 65%,#8297c520),#101e38a8;
+  box-shadow:inset 0 0 0 1px #b4ccef52,inset 0 1px 0 #ddeaff52,0 6px 15px #0001;
+  backdrop-filter:blur(19px) saturate(135%);-webkit-backdrop-filter:blur(19px) saturate(135%)
+}
+[data-style=hybrid][data-page=rooms] .sky:after,[data-style=hybrid][data-page=waste] .sky:after{background:linear-gradient(#06163095,transparent 34%,#06142c77 55%,#07142be6)}
+[data-style=hybrid] nav [aria-current]{background:#e2ebff21;box-shadow:inset 0 1px 1px #fff3}
+[data-style=hybrid] nav [aria-current] span{color:white}
+nav.glass{border-radius:34px}nav button{border-radius:26px}
+.floor{font-size:clamp(17px,2.1cqw,26px);display:flex;align-items:center;gap:12px;margin:17px 5px 10px;font-weight:650;letter-spacing:-.02em}
+.floor:after{content:'';flex:1;background:linear-gradient(90deg,#ffffff67,#d3e2ff47);height:1.5px;border-radius:4px}
+.floor ha-icon{--mdc-icon-size:1.22em}
+.roomgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.roomcard{padding:10px;display:flex;flex-direction:column;justify-content:space-between;align-self:start;min-width:0;border-radius:21px;gap:13px}
+.roomhead,.event{min-width:0;gap:9px;text-align:left;border-radius:14px}
+.roomhead{width:100%;min-height:40px;font-size:clamp(14px,3.8cqw,19px);letter-spacing:-.03em}
+.roomhead i,.event i{flex:none;display:grid;place-items:center;width:2.55em;height:2.55em;background:#081121a8;border-radius:50%;font-style:normal;box-shadow:0 1px 2px #ffffff18,inset 0 1px 1px #070d1844}
+.roomhead small{font-size:.84em;letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:#e3eaf4}
+.roomhead ha-icon{--mdc-icon-size:1.44em}
+.controls{display:flex;gap:5px;position:relative}
+.rc{display:flex;justify-content:center;flex:1 1 0;min-width:0;min-height:36px;border-radius:60px;background:#081222ab;box-shadow:inset 0 1px #ffffff24,0 1px 1px #d7efff19;position:relative}
+.rc ha-icon{--mdc-icon-size:21px}
+.rc.lit{background:linear-gradient(135deg,#81581f,#342405);color:#ffdc54;box-shadow:inset 0 0 0 1px #fbc94547}
+.rc.running{background:linear-gradient(145deg,#06b5ff,#0076e4);box-shadow:inset 0 1px 1px #d9faffaa}
+.rc.alert{background:#a53a27}.rc[data-dim]{touch-action:pan-y pinch-zoom;cursor:ew-resize}
+.rc .track,.rc small{display:none}.rc.sliding{z-index:2;transform:none}
+.rc.sliding small{display:block;position:absolute;bottom:110%;left:0;padding:6px 10px;border-radius:13px;color:white;background:#0a132e;font-size:14px;box-shadow:0 3px 14px #0004}
+.wastepage{margin-top:13px;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.wastepage h2{margin:20px 4px 12px;font-size:clamp(19px,2.2cqw,27px);letter-spacing:-.018em}
+.pickup{display:flex;align-items:center;min-height:56px;padding:4px 7px 4px 11px;margin:6px 0;border-radius:19px;gap:0}
+.pickup .event{flex:1;font-size:clamp(16px,2cqw,20px);gap:14px;min-height:48px}
+.pickup b{font-weight:640;letter-spacing:-.02em}
+.pickup small{font-size:.84em;color:#e4ebf6}
+.pickup i{background:var(--tint);background:linear-gradient(140deg,color-mix(in srgb,var(--tint),white 16%),color-mix(in srgb,var(--tint),black 48%));box-shadow:inset 0 0 0 1px #fff4,inset 0 1px #fff7,0 4px 10px #0003}
+.pickup .pin,.toWaste{color:var(--tint);width:44px;min-height:44px;justify-content:center;border-radius:50%}
+.pin ha-icon{--mdc-icon-size:1.27em;transform:rotate(24deg)}.pin[aria-pressed=false]{opacity:.75}
+.toWaste{width:30px;color:white}
+.shell .pickup:is(.hero,.mini){background:linear-gradient(135deg,color-mix(in srgb,var(--tint) 32%,#0d2038e0),color-mix(in srgb,var(--tint) 12%,#17213999));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tint),white 22%),inset 0 2px 6px #ffffff14}
+.pickup:is(.hero,.mini) i{color:color-mix(in srgb,var(--tint),white 42%);background:linear-gradient(145deg,color-mix(in srgb,var(--tint) 60%,#0c221a),#041621);box-shadow:inset 0 0 0 1px var(--tint),0 0 13px #001c272b}
+.pickup.hero{margin:0 0 14px;padding:12px 9px 12px 16px;min-height:107px;border-radius:22px}
+.hero .event{gap:17px}.hero .event i{width:4.2em;height:4.2em}.hero i ha-icon{--mdc-icon-size:2.6em}
+.hero b{font-size:1.94em;font-weight:710;letter-spacing:-.04em}.hero small:last-child{font-size:1em}.hero .pin{align-self:flex-start}
+.pickup.mini{min-height:58px;margin:0;padding-left:14px}
+.reminders{display:grid;gap:8px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.dates{padding:6px 10px 12px;border-radius:21px}
+.calhead{display:flex;align-items:center;justify-content:space-between}
+.calhead button,.week button{min-width:40px;min-height:42px;justify-content:center;border-radius:20px}
+.period{font-size:1.06em;font-weight:650;gap:4px}.period ha-icon{--mdc-icon-size:16px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;gap:4px 1px;text-align:center}
+.week>span{font-size:.9em;padding-top:7px}.week button{flex-direction:column;gap:3px;min-width:0}
+.week button b{text-align:center;font-weight:560;width:90%;max-width:38px;line-height:1.85;border-radius:12px}
+.week .outside{opacity:.64}.week .today b{box-shadow:inset 0 0 0 2px white}
+.week button:has(i) b{background:color-mix(in srgb,var(--tint) 34%,transparent)}
+.week .selected b{background:#f8cb88!important;color:#17233b}
+.week button span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:6px}
+.week i{width:6px;height:6px;border-radius:50%}.todayLink{margin:8px auto;color:var(--gold);padding:6px}
+@container(max-width:480px){
+  .roomgrid{gap:8px}.roomcard{padding:9px;gap:12px;border-radius:19px}.roomhead{gap:8px;font-size:clamp(14px,4cqw,17px)}
+  [data-style=hybrid]:is([data-page=rooms],[data-page=waste]) .sky{background-position:49% 0;background-size:auto 82%}
+  [data-style=hybrid]:is([data-page=rooms],[data-page=waste]) .sky:after{background:linear-gradient(#05142b9c,#0d193531 25%,#101b3450 42%,#0d1a31 82%,#081428)}
+  .floor{margin:15px 5px 10px;font-size:18px}.shell[data-page=rooms] header,.shell[data-page=waste] header{min-height:39px}
+  .controls{gap:4px}.rc{min-height:clamp(32px,8.85cqw,40px)}.rc ha-icon{--mdc-icon-size:20px}
+  .shell[data-page=waste] h1{font-size:clamp(24px,7.53cqw,32px)}
+  .roomhead small{font-size:clamp(11px,3.14cqw,13px)}
+}
+@container(max-width:367px){
+  .roomcard{padding:7px}.roomhead i{width:30px;height:30px}.roomhead{gap:5px}.controls{gap:3px}.rc ha-icon{--mdc-icon-size:18px}
+}
+@container(min-width:500px){
+  .roomgrid{gap:13px}.roomcard{padding:15px;gap:18px}.rc{min-height:44px}.controls{gap:8px}
+}
+@container(min-width:680px){
+  .roomgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.floor{margin-top:25px}
+}
+@container(min-width:811px) and (max-width:980px){
+  .roomhead{font-size:15px}.roomcard{padding:10px}.controls{gap:4px}.rc{min-height:37px}
+}
+@container(min-width:1020px){
+  .wastepage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.wastepage h2{margin-top:0}
+}
+@container(min-width:1230px){.roomgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-transparency:reduce){.shell .roomcard,.shell .dates,.shell .pickup{background:#1b2b45}}
+
 `;
 const list = o => Object.keys(o || {});
 const unique = a => [...new Set(a)];
@@ -201,8 +286,9 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''
 const fmt = x => Number(x).toLocaleString('de-DE',{maximumFractionDigits:1});
 const ic = name => `<ha-icon icon="${esc(name?.includes(':')?name:'mdi:'+name)}" aria-hidden="true"></ha-icon>`;
 const button = (action,body,cls='',attrs='') => `<button type="button" class="${cls}" data-do="${esc(action)}" ${attrs}>${body}</button>`;
-const mainNav = {home:['HEEM','home'],rooms:['Räume','view-grid-outline'],cams:['Kameras','video-outline'],tech:['Technik','cog-outline']};
-const extra = {people:['Personen','account-multiple-outline'],calendar:['Kalender','calendar-month-outline'],lights:['Licht','lightbulb-outline'],climate:['Klima','thermometer'],security:['Sicherheit','shield-outline']};
+const mainNav = {home:['HEEM','home'],rooms:['Räume','sofa'],waste:['Kalender','calendar-month-outline'],more:['Mehr','dots-horizontal']};
+const secondaryNav={cams:['Kameras','video-outline'],tech:['Technik','cog-outline']};
+const extra = {...secondaryNav,people:['Personen','account-multiple-outline'],calendar:['Kalender','calendar-month-outline'],lights:['Licht','lightbulb-outline'],climate:['Klima','thermometer'],security:['Sicherheit','shield-outline']};
 const themes = {classic:'Classic',hybrid:'Hybrid',liquid:'Liquid Glass'};
 const modes = {auto:'Automatisch',day:'Hell',dusk:'Abend',night:'Dunkel'};
 const classes = {temperature:'thermometer',humidity:'water-percent',battery:'battery-medium',door:'door',window:'window-closed-variant',garage_door:'garage-variant',smoke:'smoke-detector-outline',motion:'motion-sensor',presence:'account-outline',power:'flash-outline',energy:'lightning-bolt-outline',occupancy:'account-outline',moisture:'water-alert-outline'};
@@ -211,6 +297,88 @@ const deviceTypes = new Set([...list(glyph),'humidifier','water_heater','lawn_mo
 const contacts = ['door','garage_door','window','opening'];
 const hazards = ['smoke','gas','carbon_monoxide','moisture','safety'];
 const hidden = e => e && (e.hidden_by || e.disabled_by || e.hidden || e.disabled);
+// Use civil days for all-day events. Adding 24 hours to local midnight fails at DST changes.
+const DAY=86400000;
+const dayDate=n=>new Date(n*DAY);
+const dayISO=n=>dayDate(n).toISOString().slice(0,10);
+const dayFormat=(n,opts)=>dayDate(n).toLocaleDateString('de-DE',{...opts,timeZone:'UTC'});
+function civilDay(value,zone){
+  const raw=value?.dateTime??value?.date??value;
+  if(!raw)return NaN;
+  let str;
+  if(typeof raw==='string'&&/^\d{4}-\d\d-\d\d(?:$|[ T]\d\d:\d\d(?::\d\d(?:\.\d+)?)?$)/.test(raw))str=raw.slice(0,10);
+  else{
+    const date=new Date(raw);
+    if(isNaN(date))return NaN;
+    str=date.toLocaleDateString('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
+  }
+  return Date.parse(str+'T00:00:00Z')/DAY;
+}
+const weekday=n=>((n+3)%7+7)%7;
+const monthStart=(n,offset=0)=>{
+  const d=dayDate(n);
+  return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+offset,1)/DAY;
+};
+const wasteDefaults=[
+  ['Glas','bottle-wine','#54dc84','glas, verre, glass, glieser'],
+  ['Papier','layers-triple','#3296ff','papier, carton, karton, paper, pabeier'],
+  ['Valorlux','recycle','#1acaca','valorlux, pmc, sac bleu, blauen sack, blaue säcke, bloen sak'],
+  ['Bioabfall','leaf','#cf894d','bio, organique, organisch, biodéchets, grünschnitt'],
+  ['Sperrmüll','sofa-outline','#ff9447','sperrm, encombrant, bulky'],
+  ['Restmüll','trash-can','#98a5b5','restm, restoffall, reschtoffall, résiduel, ménager, ordures, residual, déchets ultimes']
+].map(([name,icon,color,match])=>({name,icon,color,match,pin:true,visible:true}));
+const safeTint=color=>/^#[\da-f]{6}$/i.test(color)?color:'#98a5b5';
+const wasteTypes=c=>c.waste_types||wasteDefaults;
+function matchTypes(c,id,source,title){
+  const rules=wasteTypes(c).map((rule,index)=>({...rule,index})).filter(t=>!t.source||t.source===id);
+  const hits=text=>rules.filter(t=>String(t.match||'').split(',').some(term=>norm(term)&&norm(text).includes(norm(term))));
+  const dedicated=rules.filter(t=>t.source===id&&!t.match?.trim());
+  const byTitle=hits(title);
+  const types=dedicated.length?dedicated:byTitle.length?byTitle:hits(source+' '+id.slice(9));
+  return types.filter(t=>t.visible!==false);
+}
+function getPickups(c,calendars,events,zone){
+  const found=new Map();
+  for(const [id,rows] of Object.entries(events||{})){
+    if(!Object.hasOwn(calendars,id))continue;
+    for(const ev of rows){
+      const day=civilDay(ev.start,zone);
+      if(!Number.isInteger(day)||ev.status==='cancelled')continue;
+      for(const rule of matchTypes(c,id,calendars[id],ev.summary||'')){
+        const key=day+'-'+rule.index;
+        const end=ev.end?.dateTime??ev.end;
+        const until=typeof end==='string'&&end.includes('T')&&/([+-]\d\d:?\d\d|Z)$/.test(end)?Date.parse(end):Infinity;
+        if(!found.has(key)||found.get(key).until<until)found.set(key,{...rule,day,id,until,color:safeTint(rule.color)});
+      }
+    }
+  }
+  return [...found.values()].sort((a,b)=>a.day-b.day||a.index-b.index);
+}
+function areaFloor(h,r){
+  const byName=Object.values(h.areas||{}).find(a=>[r.name,...(r.aliases||[])].some(n=>[a.name,a.area_id].some(x=>x&&norm(x)===norm(n))));
+  const areas=list(r.entities).map(id=>h.entities?.[id]).map(e=>e?.area_id||h.devices?.[e?.device_id]?.area_id).filter(Boolean);
+  const a=byName||h.areas?.[areas[0]];
+  return h.floors?.[a?.floor_id];
+}
+function roomControls(r,h){
+  const ids=list(r.entities);
+  if(Array.isArray(r.controls))return unique(r.controls).filter(id=>Object.hasOwn(r.entities,id)).slice(0,4);
+  const candidates=ids.filter(id=>['light','media_player','cover','switch','fan','climate','lock','vacuum','binary_sensor','person'].includes(domain(id)));
+  const rank=id=>({light:0,media_player:1,cover:2,switch:3,fan:4,binary_sensor:5,climate:6}[domain(id)]??7);
+  candidates.sort((a,b)=>rank(a)-rank(b));
+  const distinct=new Map();
+  for(const id of candidates){
+    const type=domain(id),dc=h.states[id]?.attributes.device_class;
+    const k=type==='media_player'||type==='binary_sensor'?type+'.'+dc:type;
+    if(!distinct.has(k))distinct.set(k,id);
+  }
+  return unique([...distinct.values(),...candidates]).slice(0,4);
+}
+const quickGlyph=(id,h)=>{
+  const a=h.states[id]?.attributes||{},d=domain(id);
+  return a.icon||(d==='media_player'&&a.device_class==='tv'?'television':d==='cover'&&['garage','door','gate'].includes(a.device_class)?'garage-variant':classes[a.device_class]||glyph[d]||'circle-outline');
+};
+
 function generateModel(c,h) {
   const skip = new Set(c.exclude || []);
   const copy=(o,order=[])=>Object.fromEntries(unique([...order,...list(o)])
@@ -258,7 +426,7 @@ const pages={
   general:['Allgemein','tune-variant'],sections:['Startseite','view-dashboard-outline'],
   favorites:['Favoriten','star-outline'],rooms:['Räume','view-grid-outline'],
   cameras:['Kameras','video-outline','camera'],people:['Personen','account-multiple-outline','person'],
-  calendars:['Kalender','calendar-month-outline','calendar'],technical:['Technik','cog-outline'],
+  calendars:['Abfallkalender','calendar-month-outline','calendar'],types:['Abfallarten','recycle'],technical:['Technik','cog-outline'],
   openings:['Türen & Fenster','door','binary_sensor'],alarms:['Warnmelder','shield-outline','binary_sensor'],
   exclude:['Ausgeblendet','eye-off-outline']
 };
@@ -283,6 +451,11 @@ async function writeDashboard(h,path,base,config){
   await h.callWS({type:'lovelace/config/save',url_path:path,config:{...current,strategy:{...config,type:'custom:heem'}}});
 }
 const editorCSS=`
+details.waste-rule{background:#ffffff0b;border-radius:17px;margin:6px 0;padding:10px 12px}
+.waste-rule summary{display:flex;align-items:center;gap:12px;min-height:36px;font-size:16px;cursor:pointer}
+.waste-rule summary:after{content:'⌄';margin-left:auto}.waste-rule[open] summary:after{content:'⌃'}
+.waste-rule input[type=color]{height:42px;padding:4px}
+
 :host{display:block;color:white;color-scheme:dark;font:500 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em;container-type:inline-size}
 ha-icon{display:inline-flex;flex:none;width:var(--mdc-icon-size,23px);height:var(--mdc-icon-size,23px)}
 *{box-sizing:border-box}button,input,select{font:inherit;color:inherit;min-width:0;border:0;border-radius:12px;padding:10px;background:#ffffff12}
@@ -369,17 +542,79 @@ class HeemEditor extends HTMLElement {
     this.endDrag(false);
     const top=reset?0:this.q('main')?.scrollTop||0;
     const p=this.page,c=this.c;
-    const title=p==='index'?'Einstellungen':p==='room'?'Raum bearbeiten':pages[p][0];
+    const title=p==='index'?'Einstellungen':p==='room'?'Raum bearbeiten':p==='controls'?'Schnellzugriffe':pages[p][0];
     const back=p==='index'?'':button('back',ic('chevron-left'),'','aria-label="Zurück"');
     this.shadowRoot.innerHTML=`<style>${editorCSS}</style><div class="frame"><header>${back}<h2 class="grow">${title}</h2><small class="accent">HEEM</small></header><main>${this.content()}</main><div role="alert" class="error"></div>${this.onSave?`<footer>${button('cancel','Abbrechen')}${button('save','Speichern','save',this.dirty?'':'disabled')}</footer>`:''}</div>`;
     this.q('main').scrollTop=top;
     if(this.picking){this.search('');this.q('[data-search]').focus()}
   }
+  floorFields(r){
+    const floor=areaFloor(this.h,r);
+    const names=unique([...Object.values(this.h.floors||{}).map(f=>f.name),...this.rooms.map(x=>x.floor)].filter(Boolean));
+    return `<label class="field"><span>Etage</span><input type="text" list="floors" data-field="floor" value="${esc(r.floor)}" placeholder="${esc(floor?.name||'Automatisch')}"></label><datalist id="floors">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`+
+      button('controls',ic('gesture-tap-button')+'Schnellzugriffe bearbeiten','add');
+  }
+  quickSetup(room){
+    const r=this.rooms[this.room],ids=roomControls(room,this.h);
+    const choices=list(room.entities).filter(id=>!ids.includes(id)&&!this.c.exclude?.includes(id));
+    const pick=ids.length>=4?'<p>Vier Plätze belegt. Zum Austauschen zuerst einen Eintrag entfernen.</p>':
+      choices.length?`<select aria-label="Schnellzugriff hinzufügen" data-add-control><option value="">＋ Gerät aus diesem Raum wählen</option>${choices.map(id=>`<option value="${esc(id)}">${esc(room.entities[id])} · ${esc(id)}</option>`).join('')}</select>`:'<p>Weitere Geräte zuerst dem Raum hinzufügen.</p>';
+    const details=ids.map((id,i)=>{
+      const opt=r.control_options?.[id]||{};
+      const taps=['light','switch','fan'].includes(domain(id))?{auto:'Schalten',info:'Details'}:{info:'Details'};
+      return `<h3>${esc(room.entities[id])}</h3>`+
+        this.field('icon'+i,'Symbol (MDI)',opt.icon||quickGlyph(id,this.h))+
+        this.field('tap'+i,'Beim Tippen',opt.tap||'auto',taps);
+    }).join('');
+    return {intro:`<p>${esc(r.name)} · Bis zu vier Tasten. Ziehen zum Sortieren. Tore, Schlösser und Rollläden öffnen zur Bedienung den Gerätedialog.</p>`+
+      button('controlAuto','Automatisch auswählen','add')+pick,items:ids.map(id=>[id,room.entities[id]]),details};
+  }
+  wasteSetup(){
+    const c=this.c,types=wasteTypes(c);
+    const sources={'':'Alle ausgewählten Kalender',...c.calendars};
+    const cards=types.map((t,i)=>{
+      const f=(k,label,value,options)=>this.field('waste_'+i+'_'+k,label,value,options);
+      return `<details class="waste-rule"><summary><span style="color:${safeTint(t.color)}">${ic(t.icon||'trash-can')}</span> ${esc(t.name||'Neue Abfallart')}</summary>
+        ${f('name','Bezeichnung',t.name)}${f('source','Kalender',t.source||'',t.source&&!sources[t.source]?{...sources,[t.source]:'Fehlt · '+t.source}:sources)}
+        ${f('match','Suchbegriffe',t.match||'')}${f('icon','Symbol (MDI)',t.icon||'trash-can')}
+        <label class="field"><span>Farbe</span><input type="color" data-field="waste_${i}_color" value="${safeTint(t.color)}"></label>
+        ${f('visible','Im Kalender anzeigen',t.visible!==false)}${f('pin','Standardmäßig anheften',t.pin!==false)}
+        ${button('deleteType:'+i,'Abfallart entfernen','remove')}</details>`;
+    }).join('');
+    return `<p>Kalender unter „Abfallkalender“ auswählen. Suchbegriffe mit Kommas trennen. Bei einem eigenen Kalender für eine Abfallart das Suchfeld leeren, um alle Termine zu übernehmen.</p>`+
+      this.field('waste_hours','Vorschau auf Startseite und in Räumen',String(c.waste_hours??48),{'0':'Aus','24':'24 Stunden','48':'48 Stunden','72':'72 Stunden','168':'7 Tage'})+
+      `<label class="field"><span>Hinweis am Vorabend</span><input type="time" data-field="waste_time" value="${esc(c.waste_time||'')}"></label>
+      <p>Der Hinweis erscheint auf dem geöffneten Dashboard. Uhrzeit leer lassen zum Deaktivieren. Persönliche Pins haben Vorrang.</p>`+
+      cards+button('newType',ic('plus')+'Abfallart hinzufügen','add');
+  }
+  setupInput(t,k){
+    const c=this.c;
+    if(t.hasAttribute('data-add-control')){
+      if(t.value&&this.items.length<4){
+        this.items.push([t.value,this.name(t.value)]);this.storeItems();this.changed();this.render();
+      }
+      return true;
+    }
+    if(this.page==='controls'&&k){
+      const r=this.rooms[this.room],id=this.items[Number(k.slice(-1))][0];
+      r.control_options={...r.control_options,[id]:{...r.control_options?.[id],[k.slice(0,-1)]:t.value}};
+      c.rooms=this.rooms;this.changed();return true;
+    }
+    if(/^waste_\d+_/.test(k)){
+      const [,i,key]=k.split('_');
+      c.waste_types??=clone(wasteDefaults);
+      c.waste_types[i][key]=t.type==='checkbox'?t.checked:t.value;
+      const title=t.closest('details').querySelector('summary'),rule=c.waste_types[i];
+      title.innerHTML=`<span style="color:${safeTint(rule.color)}">${ic(rule.icon||'trash-can')}</span> ${esc(rule.name)}`;
+      this.changed();return true;
+    }
+    return false;
+  }
   content(){
     const c=this.c,p=this.page,f=this.field.bind(this);
     if(p==='index'){
       const m=generateModel(c,this.h);
-      const note={general:'Design, Wetter & Erkennung',sections:'Anzeigen & sortieren',exclude:(c.exclude||[]).length,rooms:m.rooms.length,openings:m.openings.length,alarms:m.alarms.length};
+      const note={types:'Farben, Pins & Hinweise',general:'Design, Wetter & Erkennung',sections:'Anzeigen & sortieren',exclude:(c.exclude||[]).length,rooms:m.rooms.length,openings:m.openings.length,alarms:m.alarms.length};
       return '<p>Änderungen gelten für alle Nutzer dieses Dashboards.</p><div class="menu">'+list(pages).map(k=>
         button('page:'+k,ic(pages[k][1])+`<span class="grow">${pages[k][0]}<small>${note[k]??list(m[k]).length}</small></span>`+ic('chevron-right'))).join('')+'</div>';
     }
@@ -387,12 +622,15 @@ class HeemEditor extends HTMLElement {
       '<p>Die persönliche Auswahl im Menü ⋯ hat auf diesem Gerät Vorrang.</p>'+
       f('discover','Geräte in Bereichen automatisch ergänzen',c.discover!==false)+
       this.single('weather','Wetter',['weather'],'Automatisch')+f('storage_key','Kennung für lokale Einstellungen',c.storage_key||'');
+    if(p==='types')return this.wasteSetup();
     const m=generateModel({...c,exclude:[]},this.h);
     if(p==='favorites'&&!list(c.favorites).length&&!c.manual_favorites)m.favorites=generateModel(c,this.h).favorites;
     // Keep automatically discovered entities dynamic until their own list is edited.
     this.rooms=m.rooms.map((r,i)=>({...r,entities:c.rooms?.[i]?.entities||{}}));
-    let intro='',add='',items=[];
-    if(p==='sections'){
+    let intro='',add='',items=[],details='';
+    if(p==='controls'){
+      ({intro,items,details}=this.quickSetup(m.rooms[this.room]));
+    }else if(p==='sections'){
       items=sortedSections(c).map(k=>[k,sections[k]]);
       intro='<p>Die Übersicht mit Sicherheitswarnungen bleibt sichtbar. Leere Bereiche werden übersprungen.</p>';
     }else if(p==='rooms'){
@@ -402,6 +640,7 @@ class HeemEditor extends HTMLElement {
       if(p==='room'){
         const r=this.rooms[this.room];
         intro=f('name','Raumname',r.name)+f('icon','Symbol (MDI)',r.icon||'mdi:home-outline')+f('aliases','Weitere Bereichsnamen',(r.aliases||[]).join(', '))+f('manual_order','Eigene Reihenfolge statt Gruppen',!!r.manual_order);
+        intro+=this.floorFields(r);
         items=Object.entries(m.rooms[this.room].entities);
       }else if(p==='exclude'){
         intro='<p>Diese Geräte bleiben in den Listen gespeichert, sind aber im gesamten Dashboard ausgeblendet.</p>';
@@ -410,6 +649,7 @@ class HeemEditor extends HTMLElement {
         intro=f('auto_'+p,'Passende Raumsensoren automatisch ergänzen',c['auto_'+p]!==false)+'<p>Beim Entfernen eines Sensors wechselt diese Liste zur manuellen Auswahl.</p>';
         items=m[p].map(id=>[id,this.name(id)]);
       }else{
+        if(p==='calendars')intro='<p>Wähle die Kalender für die Abholung aus. Andere Termine bleiben in der Wochenansicht verfügbar.</p>'+button('types',ic('palette-outline')+'Abfallarten, Farben & Pins','add');
         if(p==='cameras')intro=f('camera_view','Vorschau',c.camera_view||'auto',{auto:'Automatisch',live:'Live'})+'<p>Die ersten beiden Kameras erscheinen auf der Startseite.</p>';
         if(p==='technical')intro=this.single('history','Verlauf · 24 Stunden',['sensor'],'Kein Verlauf');
         if(p==='favorites')intro=button('auto','Automatische Favoriten verwenden','add');
@@ -423,10 +663,10 @@ class HeemEditor extends HTMLElement {
       let middle='';
       if(p==='rooms')middle=button('room:'+i,name+ic('chevron-right'),'grow');
       else if(p==='sections')middle=`<span class="grow">${name}</span>${id==='summary'?'':`<input type="checkbox" data-section="${id}" aria-label="${name} anzeigen" ${c.hidden_sections?.includes(id)?'':'checked'}>`}`;
-      else middle=`<div class="grow">${['exclude','openings','alarms'].includes(p)?name:`<input type="text" aria-label="Anzeigename ${esc(id)}" data-label="${i}" value="${name}">`}<small>${p!=='exclude'&&c.exclude?.includes(id)?'Ausgeblendet · ':''}${esc(id)}</small></div>`;
+      else middle=`<div class="grow">${['controls','exclude','openings','alarms'].includes(p)?name:`<input type="text" aria-label="Anzeigename ${esc(id)}" data-label="${i}" value="${name}">`}<small>${p!=='exclude'&&c.exclude?.includes(id)?'Ausgeblendet · ':''}${esc(id)}</small></div>`;
       const arrow=(op,dir,title,disabled)=>button(op+':'+i,ic('chevron-'+dir),'',`aria-label="${title} · ${name}" ${disabled?'disabled':''}`);
       return `<div class="item" data-i="${i}">${button('handle',ic('drag-horizontal-variant'),'handle',`aria-label="Sortieren · ${name}"`)}${middle}${arrow('up','up','Nach oben',i===0)}${arrow('down','down','Nach unten',i===items.length-1)}${p==='sections'?'':button('remove:'+i,ic('minus-circle-outline'),'remove',`aria-label="Entfernen · ${name}"`)}</div>`;
-    }).join('');
+    }).join('')+details;
   }
   search(query){
     const d=pages[this.page]?.[2],used=new Set(this.items.map(([id])=>id));
@@ -436,6 +676,7 @@ class HeemEditor extends HTMLElement {
   }
   input(t){
     const c=this.c,p=this.page,{field:k,label,section}=t.dataset;
+    if(this.setupInput(t,k))return;
     if(t.hasAttribute('data-search'))return this.search(t.value);
     if(section){
       const hidden=new Set(c.hidden_sections||[]);
@@ -460,7 +701,8 @@ class HeemEditor extends HTMLElement {
   }
   storeItems(reorder=true){
     const p=this.page,c=this.c,ids=this.items.map(([id])=>id);
-    if(p==='rooms')c.rooms=ids.map(i=>this.rooms[i]);
+    if(p==='controls'){this.rooms[this.room].controls=ids;c.rooms=this.rooms}
+    else if(p==='rooms')c.rooms=ids.map(i=>this.rooms[i]);
     else if(p==='sections'||p==='exclude'||p==='openings'||p==='alarms')c[p]=ids;
     else if(p==='room'){
       const r=this.rooms[this.room];
@@ -481,6 +723,22 @@ class HeemEditor extends HTMLElement {
     if(!action||this.busy)return;
     const [op,v]=action.split(':'),i=+v,c=this.c,p=this.page;
     if(op==='handle')return;
+    if(op==='controls'||op==='types'){
+      this.picking=false;this.page=op;return this.render(true);
+    }
+    if(op==='controlAuto'){
+      delete this.rooms[this.room].controls;c.rooms=this.rooms;this.changed();return this.render();
+    }
+    if(op==='newType'||op==='deleteType'){
+      c.waste_types??=clone(wasteDefaults);
+      if(op==='newType')c.waste_types.push({name:'Neue Abfallart',icon:'trash-can',color:'#a698ed',match:'',visible:true,pin:true});
+      else c.waste_types.splice(i,1);
+      this.changed();this.render();
+      if(op==='newType'){
+        const last=this.q('details:last-of-type');last.open=true;last.querySelector('input').select();
+      }
+      return;
+    }
     if(op==='cancel')return this.onCancel();
     if(op==='save'){
       if(!this.dirty)return;
@@ -493,7 +751,7 @@ class HeemEditor extends HTMLElement {
     }
     if(['page','back','room'].includes(op)){
       this.picking=false;this.renaming=false;
-      this.page=op==='page'?v:op==='room'?'room':p==='room'?'rooms':'index';
+      this.page=op==='page'?v:op==='room'?'room':p==='room'?'rooms':p==='controls'?'room':'index';
       if(op==='room')this.room=i;
       return this.render(true);
     }
@@ -522,6 +780,7 @@ class HeemEditor extends HTMLElement {
       }
       if(p==='room'){
         const r=this.rooms[this.room];r.ignored=unique([...(r.ignored||[]),id]);
+        if(r.controls)r.controls=r.controls.filter(x=>x!==id);
       }
       if(p==='openings'||p==='alarms')c['auto_'+p]=false;
       this.items.splice(i,1);this.storeItems();
@@ -579,7 +838,7 @@ class HeemPanel extends HTMLElement {
   constructor(){
     super();
     this.attachShadow({mode:'open'});
-    this.page='home';this.pending=new Set();this.parts=new Map();
+    this.resetAgenda();this.page='home';this.pending=new Set();this.parts=new Map();
     const root=this.shadowRoot;
     root.innerHTML=`<style>${CSS}</style><div class="shell"><div class="sky"></div><aside class="glass"></aside><main><div class="wrap"><header></header><div class="content"></div></div></main><nav class="glass"></nav><dialog></dialog><div class="notice" role="status"></div></div>`;
     this.q=s=>root.querySelector(s);
@@ -617,18 +876,18 @@ class HeemPanel extends HTMLElement {
     this.size();requestAnimationFrame(this.size);
     window.addEventListener('resize',this.size);
     document.addEventListener('visibilitychange',this.visibility);
-    this.clock=setInterval(()=>this.backdrop(),60000);
+    this.clock=setInterval(()=>{if(!document.hidden){this.backdrop();if(list(this.m?.calendars).length)this.paint()}},60000);
     this.resize=new ResizeObserver(this.size);if(this.parentElement)this.resize.observe(this.parentElement);
     this.paint();
   }
   disconnectedCallback(){
-    this.endLight();clearInterval(this.clock);clearTimeout(this.toastTimer);this.resize?.disconnect();
+    this.resetAgenda();this.endLight();clearInterval(this.clock);clearTimeout(this.toastTimer);this.resize?.disconnect();
     window.removeEventListener('resize',this.size);document.removeEventListener('visibilitychange',this.visibility);
     this.dialog.close();
   }
   setConfig(config){
     if(!config?.model)throw Error('Bitte die Strategie custom:heem verwenden.');
-    this.c=config.settings;this.m=config.model;this.key=null;
+    this.resetAgenda();this.c=config.settings;this.m=config.model;this.key=null;
     this.parts.clear();this.page='home';this.paint();
   }
   set hass(h){
@@ -636,7 +895,9 @@ class HeemPanel extends HTMLElement {
     for(const el of this.parts.values())el.hass=h;
     if(this.fullCard)this.fullCard.hass=h;
     const editor=this.q('heem-strategy-editor');if(editor)editor.hass=h;
+    if(prev&&prev.user?.id!==h.user?.id)this.resetAgenda();
     if(!this.m||document.hidden)return;
+    if(prev&&(prev.connected!==h.connected||list(this.m.calendars).some(id=>prev.states[id]!==h.states[id])))this.range=null;
     if(!prev||prev.user?.id!==h.user?.id||prev.connected!==h.connected||this.m.watch.some(id=>prev.states[id]!==h.states[id]))this.paint();
   }
   get hass(){return this.h}
@@ -645,6 +906,7 @@ class HeemPanel extends HTMLElement {
     const key='heem.v1.'+(this.h.user?.id||'local')+'.'+(this.c.storage_key||this.c.title||'HEEM');
     if(this.key===key)return;
     this.key=key;
+    this.pins={};try{this.pins=JSON.parse(localStorage.getItem(key+'.pins'))||{}}catch{}
     let data={};try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}
     this.theme=[data.theme,this.c.default_theme].find(t=>list(themes).includes(t))||'hybrid';
     this.mode=[data.mode,this.c.appearance].find(t=>list(modes).includes(t))||'auto';
@@ -674,7 +936,21 @@ class HeemPanel extends HTMLElement {
   }
   async act(action){
     const [op,v]=action.split(':');
-    if(op==='go'){this.dialog.close();return this.go(v)}
+    if(op==='go'){this.dialog.close();return v==='more'?this.menu():this.go(v)}
+    if(op==='pin')return this.togglePin(+v);
+    if(op==='date')return this.changeDate(v);
+    if(op==='day'){this.selected=this.selected===+v?null:+v;return this.paint()}
+    if(op==='retry'){this.range=null;return this.paint()}
+    if(op==='toggle'&&['switch','fan'].includes(domain(v))&&this.m.rooms.some(r=>roomControls(r,this.h).includes(v))){
+      const state=this.h.states[v]?.state;
+      if(!['on','off'].includes(state)||this.h.connected===false)return this.toast('Gerät nicht erreichbar.');
+      if(this.pending.has(v))return;
+      this.pending.add(v);
+      try{await this.h.callService(domain(v),state==='on'?'turn_off':'turn_on',{entity_id:v})}
+      catch{this.toast('Schalten fehlgeschlagen')}
+      finally{this.pending.delete(v)}
+      return;
+    }
     if(op==='info'){this.dialog.close();return this.info(v)}
     if(op==='close')return this.dialog.close();
     if(op==='menu')return this.menu();
@@ -701,6 +977,7 @@ class HeemPanel extends HTMLElement {
     }
   }
   go(page){
+    if(page==='waste'){this.cursor=null;this.selected=null}
     this.stopHold();this.page=page;this.paint();
     this.q('main').scrollTop=0;this.q('h1')?.focus({preventScroll:true});
   }
@@ -714,7 +991,7 @@ class HeemPanel extends HTMLElement {
     this.show(`<div class="row"><h2>Darstellung</h2>${button('close',ic('close'),'round','aria-label="Schließen"')}</div>
     <h3>Design</h3>${choices(themes,'theme')}<h3>Hintergrund</h3>${choices(modes,'mode')}
     <p>Automatisch folgt dem Sonnenstand und Wetter. Die Auswahl gilt für diesen Browser.</p>
-    <div class="quick">${['people','calendar','security','tech'].map(k=>button('go:'+k,ic(extra[k]?.[1]||mainNav[k][1])+esc((extra[k]||mainNav[k])[0]))).join('')}</div>
+    <div class="quick">${['cams','tech','people','calendar','security','waste'].map(k=>button('go:'+k,ic(extra[k]?.[1]||mainNav[k][1])+esc(k==='waste'?'Abfallkalender':k==='calendar'?'Alle Termine':(extra[k]||mainNav[k])[0]))).join('')}</div>
     ${this.h.user?.is_admin?button('settings',ic('tune-variant')+'Einstellungen','setup'):''}`);
   }
   async settings(){
@@ -764,7 +1041,7 @@ class HeemPanel extends HTMLElement {
     const b=e.target.closest('[data-do^="toggle:"]');
     if(!b||e.button!==0||this.gesture)return;
     this.held=null;const id=b.dataset.do.slice(7);
-    this.gesture={id,b,pointer:e.pointerId,x:e.clientX,y:e.clientY,canDim:this.dimmable(id)};
+    this.gesture={id,b,pointer:e.pointerId,x:e.clientX,y:e.clientY,initial:this.percent(id),canDim:this.dimmable(id)};
     b.setPointerCapture(e.pointerId);
     this.hold=setTimeout(()=>{this.gesture=null;this.held=b;this.info(id)},550);
   }
@@ -777,8 +1054,10 @@ class HeemPanel extends HTMLElement {
     if(!g.sliding&&(!g.canDim||dy>dx)){g.scroll=true;return}
     const track=g.b.querySelector('.track');
     if(!track||!this.dimmable(g.id)){g.scroll=true;return}
-    const rect=track.getBoundingClientRect();
-    g.sliding=true;g.pct=Math.max(1,Math.min(100,Math.round(100*(e.clientX-rect.left)/rect.width)));
+    const quick=g.b.classList.contains('rc');
+    const rect=(quick?g.b.parentElement:track).getBoundingClientRect();
+    const pct=quick?g.initial+100*(e.clientX-g.x)/rect.width:100*(e.clientX-rect.left)/rect.width;
+    g.sliding=true;g.pct=Math.max(1,Math.min(100,Math.round(pct)));
     g.b.style.setProperty('--level',g.pct+'%');g.b.classList.add('sliding');
     g.b.querySelector('small').textContent=g.pct+' %';
   }
@@ -877,23 +1156,183 @@ class HeemPanel extends HTMLElement {
       return `<div class="feed">${ok?this.slot(id,this.picture(id,this.c.camera_view==='live'?'live':'auto')):''}${button('camera:'+id,`<span>${ic(ok?'arrow-expand':'video-off-outline')}</span><b>${esc(name)}${ok?'':' · '+esc(this.describe(id))}</b>`,'overlay')}</div>`;
     }).join('')}</div>`;
   }
+  roomReading(r){
+    const ids=list(r.entities),s=this.h.states,states=ids.map(id=>s[id]).filter(valid);
+    const contact=ids.find(id=>['garage','garage_door','gate'].includes(s[id]?.attributes.device_class));
+    if(contact)return this.describe(contact);
+    const t=this.temp(ids);
+    const humidity=states.find(x=>x.attributes.device_class==='humidity')?.state??states.find(x=>x.attributes.current_humidity!=null)?.attributes.current_humidity;
+    const label=[t==='—'?'':t.replace(/^(-?\d+)°$/,'$1,0°')+(this.h.config?.unit_system?.temperature||'°C').replace('°',''),Number.isFinite(Number(humidity))?fmt(Math.round(+humidity))+' %':''].filter(Boolean).join(' · ');
+    return label||ids.length+' '+(ids.length===1?'Gerät':'Geräte');
+  }
+  quickControl(r,id){
+    const s=this.h.states[id],d=domain(id),opt=r.control_options?.[id]||{};
+    const active=valid(s)&&['on','playing','open','opening','unlocked','cleaning','home'].includes(s.state);
+    const toggle=opt.tap!=='info'&&['on','off'].includes(s?.state)&&['switch','fan','light'].includes(d);
+    const dim=toggle&&this.dimmable(id);
+    const text=esc((r.entities[id]||id)+' · '+(dim?this.percent(id)+' %':this.describe(id)));
+    const sym=opt.icon||(!valid(s)?'help-circle-outline':d==='light'?active?'lightbulb-on':'lightbulb-off-outline':quickGlyph(id,this.h));
+    const attrs=`aria-label="${text}" title="${text}"${toggle?` aria-pressed="${active}"`:''}${dim?' data-dim aria-keyshortcuts="ArrowLeft ArrowRight" aria-description="Zum Dimmen wischen"':''}`;
+    return button((toggle?'toggle:':'info:')+id,ic(sym)+(dim?'<span class="track"></span><small></small>':''),
+      'rc'+(active?(d==='light'?' lit':['binary_sensor','lock'].includes(d)?' alert':' running'):'')+(!valid(s)?' dim':''),attrs);
+  }
+  floorCards(){
+    const floors=new Map();
+    this.m.rooms.forEach((r,i)=>{
+      const auto=areaFloor(this.h,r),name=r.floor?.trim()||auto?.name||'Weitere Räume';
+      const floor=Object.values(this.h.floors||{}).find(f=>f.name===name);
+      const level=floor?.level??(/erdgeschoss|^eg$/i.test(name)?0:/untergeschoss|keller|^ug$/i.test(name)?-1:parseInt(name,10));
+      const glyph=floor?.icon||(/außen|aussen|outdoor/i.test(name)?'home-floor-a':Number.isInteger(level)&&level>=-2&&level<=3?'home-floor-'+(level<0?'negative-':'')+Math.abs(level):'home-outline');
+      if(!floors.has(name))floors.set(name,{glyph,cards:[],level:Number.isFinite(level)?level:-100});
+      const ids=roomControls(r,this.h);
+      const head=button('go:r'+i,`<i>${ic(r.icon||'home-outline')}</i><span><b>${esc(r.name)}</b><small>${esc(this.roomReading(r))}</small></span>`,'roomhead');
+      floors.get(name).cards.push(`<section class="glass roomcard">${head}${ids.length?`<div class="controls">${ids.map(id=>this.quickControl(r,id)).join('')}</div>`:''}</section>`);
+    });
+    if(!floors.size)return '<p class="first">Noch keine Räume eingerichtet.</p>';
+    return [...floors].sort((a,b)=>b[1].level-a[1].level).map(([name,f])=>
+      `<h2 class="floor">${ic(f.glyph)}${esc(name)}</h2><div class="roomgrid">${f.cards.join('')}</div>`).join('');
+  }
+  today(){return civilDay(new Date(),this.h.config?.time_zone)}
+  resetAgenda(){
+    this.ticket=(this.ticket||0)+1;this.events=[];this.failed=[];this.range=null;
+    this.cursor=null;this.selected=null;this.loading=false;this.fetched=0;
+  }
+  async loadAgenda(force=false){
+    const ids=list(this.m?.calendars);
+    if(!this.isConnected||!this.h||!ids.length||document.hidden||this.h.connected===false)return;
+    const today=this.today(),focus=this.cursor??today;
+    const lo=monthStart(focus)-7,hi=monthStart(focus,1)+7;
+    if(!force&&this.range&&this.range.start<=lo&&this.range.end>=hi&&this.range.today===today&&
+       (this.loading||Date.now()-this.fetched<900000))return;
+    const start=Math.min(lo,today-1),end=Math.max(hi,today+63);
+    const ticket=this.ticket=(this.ticket||0)+1;
+    this.range={start,end,today};this.loading=true;
+    const zone=this.h.config?.time_zone;
+    const query='?start='+encodeURIComponent(dayDate(start-1).toISOString())+'&end='+encodeURIComponent(dayDate(end+1).toISOString());
+    const rows={},failed=[];
+    await Promise.all(ids.map(async id=>{
+      try{
+        if(!/^calendar\.[a-z0-9_]+$/.test(id)||!this.h.states[id])throw Error();
+        const result=await this.h.callApi('GET','calendars/'+id+query);
+        if(!Array.isArray(result))throw Error();
+        rows[id]=result;
+      }catch{
+        const a=this.h.states[id]?.attributes;
+        failed.push(id);
+        rows[id]=a?.start_time?[{summary:a.message,start:a.start_time,end:a.end_time}]:[];
+      }
+    }));
+    if(ticket!==this.ticket||!this.isConnected)return;
+    this.events=getPickups(this.c,this.m.calendars,rows,zone);
+    this.failed=failed;this.loading=false;this.fetched=Date.now();this.paint();
+  }
+  pinned(item){
+    return this.pins?.[this.pinKey(item)]??(item.pin!==false);
+  }
+  pinKey(t){return JSON.stringify([t.name,t.source||'',t.match||''])}
+  togglePin(index){
+    const t=wasteTypes(this.c)[index];if(!t)return;
+    const value=!this.pinned(t);
+    this.pins={...this.pins,[this.pinKey(t)]:value};
+    try{localStorage.setItem(this.key+'.pins',JSON.stringify(this.pins))}
+    catch{this.toast('Pin gilt nur für diese Sitzung.')}
+    this.paint();this.toast(t.name+(value?' angeheftet':' gelöst'));
+  }
+  upcoming(){
+    const today=this.today();
+    return (this.events||[]).filter(e=>e.day>=today&&e.until>Date.now());
+  }
+  dateLabel(e,relative=true){
+    const delta=e.day-this.today();
+    const date=dayFormat(e.day,{day:'numeric',month:'short'});
+    const prefix=delta===0?'Heute':delta===1?'Morgen':delta>1&&delta<8?'In '+delta+' Tagen':'';
+    return relative&&prefix?prefix+' · '+date:dayFormat(e.day,{weekday:'short',day:'numeric',month:'short'});
+  }
+  pickup(e,mode){
+    const pinned=this.pinned(e),hero=mode==='hero',mini=mode==='mini';
+    const reminder=this.c.waste_time&&e.day===this.today()+1&&new Date().toLocaleTimeString('de-DE',{timeZone:this.h.config?.time_zone,hour:'2-digit',minute:'2-digit'})>=this.c.waste_time;
+    const title=hero||reminder?`<small>${reminder?'Heute Abend bereitstellen':'Nächste Abholung'}</small>`:'';
+    const content=`<i>${ic(e.icon||'trash-can')}</i><span>${title}<b>${esc(e.name)}</b><small>${esc(this.dateLabel(e,hero||mini))}</small></span>`;
+    const pin=button('pin:'+e.index,ic(pinned?'pin':'pin-outline'),'pin',`aria-label="${esc(e.name)} ${pinned?'lösen':'anheften'}" aria-pressed="${pinned}"`);
+    return `<div class="glass pickup ${mode}" style="--tint:${safeTint(e.color)}">${button(mini?'go:waste':'info:'+e.id,content,'event')}${pin}${mini?button('go:waste',ic('chevron-right'),'toWaste','aria-label="Abfallkalender"'):''}</div>`;
+  }
+  reminders(){
+    const hours=Number(this.c.waste_hours??48);
+    if(!hours||!list(this.m.calendars).length)return '';
+    const now=new Date().toLocaleTimeString('de-DE',{timeZone:this.h.config?.time_zone,hour:'2-digit',minute:'2-digit'}).split(':').map(Number);
+    const delta=now[0]+now[1]/60;
+    const today=this.today();
+    const items=this.upcoming().filter(e=>this.pinned(e)&&(e.day-today)*24-delta<=hours);
+    const warning=this.failed?.length?button('go:waste',ic('calendar-alert')+'Abfallkalender unvollständig','setup'):'';
+    return warning+(items.length?'<div class="reminders">'+items.map(e=>this.pickup(e,'mini')).join('')+'</div>':'');
+  }
+  calendarGrid(){
+    const today=this.today(),focus=this.cursor??today,month=this.monthly;
+    const first=month?monthStart(focus):focus-weekday(focus),last=month?monthStart(focus,1)-1:first+6;
+    const start=first-weekday(first),end=last+6-weekday(last);
+    const label=d=>dayFormat(d,{month:'long'});
+    const title=month?label(first)+' '+dayDate(first).getUTCFullYear():label(first)+(label(last)!==label(first)?' / '+label(last):'');
+    const arrows=(action,icon,text)=>button('date:'+action,ic(icon),'',`aria-label="${text}"`);
+    const head=arrows('prev','chevron-left','Zurückblättern')+button('date:mode',esc(title)+ic(month?'chevron-up':'chevron-down'),'period',`title="${month?'Woche':'Monat'} anzeigen"`)+arrows('next','chevron-right','Weiterblättern');
+    let cells=['Mo','Di','Mi','Do','Fr','Sa','So'].map(s=>'<span>'+s+'</span>').join('');
+    for(let d=start;d<=end;d++){
+      const rows=(this.events||[]).filter(e=>e.day===d);
+      const dots=rows.map(e=>`<i style="background:${safeTint(e.color)}"></i>`).join('');
+      const aria=[dayFormat(d,{dateStyle:'long'}),...rows.map(e=>e.name)].join(' · ');
+      cells+=button('day:'+d,`<b>${dayDate(d).getUTCDate()}</b><span>${dots}</span>`,
+        (d===today?'today ':'')+(d<first||d>last?'outside ':'')+(this.selected===d?'selected':''),
+        `aria-label="${esc(aria)}" aria-pressed="${this.selected===d}" style="--tint:${safeTint(rows[0]?.color)}"`);
+    }
+    const reset=this.selected!=null||today<first||today>last?button('date:today','Zurück zu heute','todayLink'):'';
+    return `<div class="glass dates"><div class="calhead">${head}</div><div class="week">${cells}</div>${reset}</div>`;
+  }
+  changeDate(op){
+    const now=this.today(),focus=this.cursor??now;
+    if(op==='today')this.cursor=null;
+    else if(op==='mode'){this.monthly=!this.monthly;this.cursor=this.selected??focus}
+    else{
+      const k=op==='prev'?-1:1;
+      const next=this.monthly?monthStart(focus,k):focus+7*k;
+      if(next<monthStart(now,-6)||next>=monthStart(now,7))return this.toast('Vorschau bis sechs Monate.');
+      this.cursor=next;
+    }
+    this.selected=null;this.paint();
+  }
+  wastePage(){
+    if(!list(this.m.calendars).length)return '<p class="first">Unter Einstellungen → Abfallkalender einen Kalender hinzufügen.</p>'+
+      (this.h.user?.is_admin?button('settings','Einstellungen','setup'):'');
+    const next=this.upcoming(),hero=next[0],today=this.today(),focus=this.cursor??today;
+    let rows=next.slice(1,13),heading='Weitere Abholungen';
+    if(this.selected!=null){
+      rows=this.events.filter(e=>e.day===this.selected);
+      heading=dayFormat(this.selected,{weekday:'long',day:'numeric',month:'long'});
+    }else if(this.cursor!=null||this.monthly){
+      const first=this.monthly?monthStart(focus):focus-weekday(focus);
+      const end=this.monthly?monthStart(focus,1):first+7;
+      rows=this.events.filter(e=>e.day>=first&&e.day<end);
+      heading=this.monthly?'Abholungen im Monat':'Abholungen der Woche';
+    }
+    const status=this.loading?'<p role="status">Kalender wird geladen …</p>':this.failed?.length?
+      button('retry','Kalender unvollständig · Erneut laden','setup'):'';
+    return `<div class="wastepage"><div>${hero?this.pickup(hero,'hero'):''}${status}${this.calendarGrid()}</div><div><h2>${esc(heading)}</h2>${rows.map(e=>this.pickup(e,'entry')).join('')||(this.loading?'':'<p>Keine passenden Abholungen in diesem Zeitraum.</p>')}</div></div>`;
+  }
   body(){
     const m=this.m,p=this.page,rooms=m.rooms,s=this.h.states;
     const group=(title,ids,map,page)=>ids.length?this.heading(title,page)+this.tiles(ids,map):'';
     const people=()=>this.tiles(list(m.people),m.people,'people');
-    const room=(r,i)=>button('go:r'+i,ic(r.icon||'home-outline')+`<span><b>${esc(r.name)}</b><small>${list(r.entities).length} ${list(r.entities).length===1?"Entität":"Entitäten"}${this.temp(list(r.entities))==='—'?'':' · '+this.temp(list(r.entities))}</small></span>`+ic('chevron-right'),'room');
+    if(p==='waste')return this.wastePage();
     if(p==='home'){
       const render={
         summary:()=>this.summary(),
         favorites:()=>list(m.favorites).length?this.heading('Favoriten')+this.tiles(list(m.favorites),m.favorites,'favs'):'',
         cameras:()=>list(m.cameras).length?this.heading('Kameras','cams')+this.cameras(true):'',
         people:()=>list(m.people).length?this.heading('Personen','people')+people():'',
-        calendars:()=>group('Kalender',list(m.calendars),m.calendars,'calendar'),
-        rooms:()=>rooms.length?this.heading('Räume','rooms')+`<div class="grid">${rooms.map(room).join('')}</div>`:''
+        calendars:()=>this.reminders(),
+        rooms:()=>rooms.length?this.heading('Räume','rooms')+this.floorCards():''
       };
       return sortedSections(this.c).filter(k=>k==='summary'||!this.c.hidden_sections?.includes(k)).map(k=>render[k]()).join('');
     }
-    if(p==='rooms')return `<div class="grid first">${rooms.map(room).join('')}</div>`+this.heading('Übersicht')+this.summary();
+    if(p==='rooms')return this.reminders()+this.floorCards();
     if(/^r\d+$/.test(p)){
       const r=rooms[Number(p.slice(1))],ids=list(r.entities);
       if(r.manual_order)return this.tiles(ids,r.entities,'first');
@@ -963,12 +1402,14 @@ class HeemPanel extends HTMLElement {
   paint(){
     if(!this.h||!this.m||!this.isConnected)return;
     this.prefs();this.backdrop();this.desired=new Map();
+    this.shell.dataset.page=this.page;
+    this.loadAgenda();
     const p=this.page,room=/^r\d+$/.test(p)?this.m.rooms[Number(p.slice(1))]:null;
     const nav=entries=>list(entries).map(k=>button('go:'+k,ic(entries[k][1])+`<span>${esc(entries[k][0])}</span>`,'',p===k?'aria-current="page"':'')).join('');
     const rooms=Object.fromEntries(this.m.rooms.map((r,i)=>['r'+i,[r.name,r.icon||'home-outline']]));
-    this.sync(this.q('aside'),nav(mainNav)+'<h3>Räume</h3>'+nav(rooms)+'<h3>Mehr</h3>'+nav({people:extra.people,calendar:extra.calendar}));
+    this.sync(this.q('aside'),nav({home:mainNav.home,rooms:mainNav.rooms,waste:['Abfallkalender','calendar-month-outline'],...secondaryNav})+'<h3>Räume</h3>'+nav(rooms)+'<h3>Mehr</h3>'+nav({people:extra.people,calendar:['Alle Termine','calendar']}));
     this.sync(this.q('nav'),nav(mainNav));
-    const title=p==='home'?(this.c.title||'HEEM'):room?.name||mainNav[p]?.[0]||extra[p]?.[0];
+    const title=p==='waste'?'Abfallkalender':p==='home'?(this.c.title||'HEEM'):room?.name||mainNav[p]?.[0]||extra[p]?.[0];
     const back=mainNav[p]?'':button('go:'+(room?'rooms':'home'),ic('chevron-left'),'round glass','aria-label="Zurück"');
     this.sync(this.q('header'),back+`<h1 tabindex="-1">${esc(title)}</h1>`+(p==='home'?this.weather():'')+button('menu',ic('dots-horizontal'),'glass round','aria-label="Darstellung und mehr"'));
     this.sync(this.q('.content'),(this.h.connected===false?'<p class="banner">Offline · Letzte bekannte Werte</p>':'')+this.body());

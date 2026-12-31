@@ -1,5 +1,14 @@
 # HEEM changelog
 
+## v2.0.0-rc.2 · Room cards, mowers and calendar previews
+
+- Keep the original room surfaces and add state colors for active devices, open blinds, moving covers and alerts. Blinds display their position when available.
+- Enable Enhanced Glass under Design & language for additional highlights and shadows. It starts off.
+- Add a mower to a room, check its activity and battery when reported, and open the controls supported by the integration.
+- Add, preview and reorder native and installed custom cards within individual rooms.
+- Hide empty calendar previews. Select pinned pickups or all events and set Days ahead from 0 to 365. The default includes today and the next two days. Existing preview settings carry over.
+- Keep the full calendar available from navigation. Native calendar cards on Home and in rooms follow the selected date window.
+
 ## v2.0.0-rc.1 · Home controls and visual editing
 
 This pre-release combines the planned v1.3 through v2.0 work into one upgrade from v1.2.0.

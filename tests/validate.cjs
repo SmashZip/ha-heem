@@ -244,6 +244,37 @@ const hass = {
   p.resetAgenda();done(events);await pending;
   assert.equal(p.events.length,0,'Ignore responses for a previous dashboard');
 
+  // Calendar preview uses local dates, independent from the full calendar.
+  const scheduled=[
+    {summary:'Check <gate>',start:'2027-01-02T18:00:00+01:00'},
+    {summary:'Cancelled',status:'cancelled',start:'2026-12-30'},
+    {summary:'Bad date',start:'not a date'},
+    {summary:'In the past',start:'2026-12-29',end:'2026-12-30'},
+    {summary:'Next month',start:'2027-03-30'}
+  ];
+  env.callApi=async(method,path)=>{api.push([method,path]);return scheduled};
+  p.c={...setup,calendar_preview:'all',calendar_days:2};p.calendarRows=[];
+  await p.loadAgenda(true);
+  assert.equal(p.reminders(),'');
+  p.c.calendar_days=3;
+  assert.match(p.reminders(),/Check &lt;gate&gt;/);
+  assert.doesNotMatch(p.reminders(),/Cancelled|Bad date|In the past|Next month/);
+  assert.equal(p.calendarCardVisible({entities:['calendar.test']}),true);
+  assert.equal(p.calendarCardVisible({entities:['calendar.other']}),false);
+  p.c.calendar_days=0;assert.equal(p.reminders(),'');
+  p.c.calendar_days=100;
+  await p.loadAgenda();
+  assert.match(p.reminders(),/Next month/);
+  assert.ok(decodeURIComponent(api.at(-1)[1]).includes('2027-04'));
+  p.c.calendar_preview='off';assert.equal(p.reminders(),'');
+  p.c={...setup,waste_hours:24};p.events=[{name:'Glass',day:p.today()+2,until:Infinity,index:0}];
+  assert.equal(p.reminders(),'');
+  p.c.calendar_days=2;assert.match(p.reminders(),/Glass/);
+  p.failed=['calendar.test'];p.events=[];assert.equal(p.reminders(),'');
+  p.c={...setup,calendar_days:0};p.events=[{name:'Glass',day:p.today(),until:Infinity,index:0}];
+  assert.match(p.reminders(),/Glass/);
+  p.events[0].until=Date.now()-1;assert.equal(p.reminders(),'');
+  p.c=setup;
   // Combined 2.0 build. No live devices, connections, credentials or outside dependencies.
   const util=vm.runInNewContext('({supports,layoutFor,validateConfig,knownImage,translateText,reorder,dayFormat})',context);
   assert.throws(()=>util.validateConfig({type:'custom:heem',rooms:[{name:'Lab',controls:{}}]}));
@@ -286,6 +317,30 @@ const hass = {
     events:[],today:p.today,paint(){},toast(){},dialog:{open:true},desired:new Map(),q(){return null},sync(){}});
   const alerts=panel2.suggestions();
   for(const key of ['heat','door','battery','away','rain','service'])assert.ok(alerts.includes('dismiss:'+key),key);
+  // Changing a cover state must refresh both its room tile and its shortcut.
+  const testRoom={entities:{'cover.shade':'Shade'}};
+  panel2.page='r0';
+  for(const [value,status] of [['open','open'],['opening','moving'],['closing','moving'],['closed',''],['unavailable',''],['unknown','']]){
+    addState('cover.shade',value,{device_class:'blind',current_position:72});
+    for(const html of [panel2.tile('cover.shade'),panel2.quickControl(testRoom,'cover.shade')]){
+      assert.equal(html.match(/data-room-state="(\w+)"/)?.[1]||'',status);
+      assert.equal(html.includes('72 %'),!!status);
+      assert.ok(html.includes('info:cover.shade'));
+    }
+  }
+  addState('cover.shade','open',{device_class:'blind'});
+  assert.equal(panel2.roomStatus('cover.shade'),'open');
+  assert.doesNotMatch(panel2.tile('cover.shade'),/%/);
+  assert.equal(panel2.roomStatus('cover.test'),'alert');
+  assert.equal(panel2.roomStatus('binary_sensor.glass'),'alert');
+  assert.equal(panel2.roomStatus('climate.test'),'heating');
+  assert.equal(panel2.roomStatus('fan.clean'),'running');
+  assert.equal(panel2.roomStatus('light.test'),'lit');
+  assert.equal(panel2.roomStatus('missing.entity'),'');
+  assert.equal(util.translateText('Offen · 72 %','en'),'Open · 72 %');
+  delete current.states['cover.shade'];
+  panel2.page='home';
+  assert.doesNotMatch(panel2.tile('cover.test'),/data-room-state|80 %/);
   assert.match(panel2.summary(),/radiator/);
   assert.equal(util.supports(current,'scene.study','turn_on'),true);
   assert.equal(util.supports(current,'scene.night','turn_on'),false);
@@ -312,6 +367,67 @@ const hass = {
   for(const page of ['wizard','design2','scenes','energy2','weather2','garage2','blocks','rules','backup']){
     editor.page=page;const html=editor.content();assert.ok(html.length);assert.doesNotMatch(html,/NaN|undefined/);
   }
+  // Existing dashboards must keep their original surfaces unless explicitly enabled.
+  editor.page='design2';
+  const flag='enhanced_glass';
+  const checked=()=>/data-field="enhanced_glass"\s+checked/.test(editor.content());
+  const setGlass=value=>editor.input({dataset:{field:flag},type:'checkbox',checked:value,hasAttribute:()=>false});
+  assert.match(editor.content(),/data-field="enhanced_glass"/);
+  assert.equal(checked(),false);
+  assert.equal(util.translateText('Verstärkter Glaseffekt','en'),'Enhanced Glass');
+  const classes=new Set();
+  const view=Object.assign(Object.create(panel.prototype),{page:'home',q:()=>({style:{}}),shell:{
+    classList:{toggle:(key,yes)=>yes?classes.add(key):classes.delete(key)},dataset:{},style:{setProperty(){}}
+  }});
+  function verifyGlass(config,expected){
+    view.c=JSON.parse(JSON.stringify(config));view.applyDesign();
+    assert.equal(classes.has('enhanced-glass'),expected);
+  }
+  verifyGlass({},false);
+  verifyGlass({opacity:55,enhanced_glass:'false'},false);
+  setGlass(true);assert.ok(checked());verifyGlass(editor.c,true);
+  setGlass(false);assert.ok(!checked());verifyGlass(editor.c,false);
+  setGlass(true);await editor.action('resetDesign');
+  assert.equal(editor.c[flag],undefined);verifyGlass(editor.c,false);
+  // Shared and room cards use separate configurations and layout order.
+  for(const days of [-1,2.4,366])assert.throws(()=>util.validateConfig({...next,calendar_days:days}));
+  for(const blocks of [{},[null],[{config:{type:'custom:heem-panel'}}],[{config:{type:'custom:'}}]])
+    assert.throws(()=>util.validateConfig({...next,rooms:[{name:'Deck',blocks}]}));
+  const homeBefore=JSON.stringify(editor.c.blocks);
+  editor.room=0;editor.page='room';
+  assert.match(editor.content(),/pickMower/);assert.match(editor.content(),/newBlock/);
+  await editor.action('newBlock');
+  assert.equal(editor.page,'block');
+  editor.q=()=>({value:'{"type":"custom:rain-chart","entity":"sensor.test_grid"}'});
+  await editor.action('applyCard');
+  assert.equal(editor.c.rooms[0].blocks[0].config.type,'custom:rain-chart');
+  await editor.action('back');assert.equal(editor.page,'room');
+  await editor.action('newBlock');await editor.action('back');await editor.action('cardUp:1');
+  assert.equal(editor.c.rooms[0].blocks[0].config.type,'tile');
+  await editor.action('block:0');await editor.action('delBlock');
+  assert.equal(editor.page,'room');assert.equal(editor.c.rooms[0].blocks.length,1);
+  assert.equal(JSON.stringify(editor.c.blocks),homeBefore);
+  const garden={name:'Garden',entities:{'lawn_mower.test':'Mower'},blocks:editor.c.rooms[0].blocks};
+  const mconfig={...next,rooms:[garden,{name:'Second',entities:{},blocks:[{config:{type:'calendar',entities:['calendar.test']}}]}]};
+  const testView=Object.assign(Object.create(panel.prototype),{h:current,c:mconfig,m:await genWith(mconfig,current),today:p.today,desired:new Map(),page:'r0',lang:'en'});
+  assert.ok(testView.m.agendaSources.includes('calendar.test'));
+  assert.ok(roomControls(garden,current).includes('lawn_mower.test'));
+  assert.match(testView.body(),/room-r0-0/);assert.match(testView.body(),/Mähroboter/);
+  assert.equal(testView.desired.get('room-r0-0').type,'custom:rain-chart');
+  testView.m.rooms[0].manual_order=true;assert.match(testView.body(),/room-r0-0/);
+  testView.page='r1';assert.equal(testView.body(),'');
+  testView.calendarRows=[{day:p.today()+1,id:'calendar.test',until:Infinity}];
+  assert.match(testView.body(),/room-r1-0/);
+  testView.page='r0';
+  for(const [status,tone] of Object.entries({docked:'',idle:'',mowing:'running',paused:'moving',returning:'open',error:'alert',unavailable:''})){
+    addState('lawn_mower.test',status,{supported_features:5,battery_level:79});
+    assert.equal(testView.roomStatus('lawn_mower.test'),tone);
+    assert.equal(testView.body().includes('79 %'),status!=='unavailable');
+    assert.match(testView.quickControl(garden,'lawn_mower.test'),/info:lawn_mower.test/);
+  }
+  addState('lawn_mower.test','docked',{supported_features:5});
+  context.window.confirm=()=>false;panel2.deviceId='lawn_mower.test';
+  await panel2.deviceAction('start_mowing');assert.equal(calls.length,startCalls);
   panel2.draft=util.layoutFor(next,{hidden:['summary','people']});
   assert.deepEqual([...panel2.draft.hidden],['people']);
   panel2.moveItem('favorites',0,1);assert.equal(panel2.ordered('favorites')[0],'fan.clean');

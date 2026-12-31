@@ -31,7 +31,7 @@ HEEM is source-available. Install it through a HACS **custom repository**. The n
 
 ## Try HEEM 2.0
 
-This guide covers [v2.0.0-rc.1](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.1). The [stable release](https://github.com/SmashZip/ha-heem/releases/latest) remains available. Back up your dashboard before trying the release candidate. A resource update affects every dashboard loading the same module. Use a test instance for isolation.
+This guide covers [v2.0.0-rc.2](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.2). The [stable release](https://github.com/SmashZip/ha-heem/releases/latest) remains available. Back up your dashboard before trying the release candidate. A resource update affects every dashboard loading the same module. Use a test instance for isolation.
 
 **English is the default** for new dashboards and upgrades without a language preference. Administrators can select English, Deutsch, Français or Lëtzebuergesch under **⋯ → Settings → Design & language → Language**. Use **⋯ → This device → Language** for a personal override, or choose **Default** to follow the dashboard. Personal preferences apply to the current Home Assistant user in this browser. Home Assistant cards, integration-provided text and entity names may follow their own language. Some secondary messages still use German, especially in French and Luxembourgish.
 
@@ -77,12 +77,12 @@ Open **⋯ → This device** to choose a start page, sidebar behavior, idle retu
 ## Install with HACS
 
 1. Select **Add to Home Assistant** above, confirm your instance and open HEEM in HACS or Marketplace. If the link is unavailable, open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
-2. Search for **HEEM Dashboard Strategy** and choose **v2.0.0-rc.1** from the available versions to test 2.0. Enable pre-releases if offered. If it is unavailable, use the manual method below.
+2. Search for **HEEM Dashboard Strategy** and choose **v2.0.0-rc.2** from the available versions to test 2.0. Enable pre-releases if offered. If it is unavailable, use the manual method below.
 3. Check **Settings → Dashboards → ⋮ → Resources**. If the HEEM module is missing, add `/hacsfiles/ha-heem/ha-heem.js` as a JavaScript module. Keep an existing HACS version parameter. Use only one copy of the resource.
 4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Settings** as an administrator. Keep the existing dashboard.
 5. For a new installation, open **Settings → Dashboards → Add dashboard** and choose **HEEM** under community dashboards when available. Create the dashboard, open it, then use **⋯ → Settings**.
 
-**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/releases/download/v2.0.0-rc.1/ha-heem.js), place it in `/config/www/ha-heem.js`, register `/local/ha-heem.js?v=2.0.0-rc.1` as a JavaScript module and continue from step 4. Restart Home Assistant if you just created the www directory.
+**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/releases/download/v2.0.0-rc.2/ha-heem.js), place it in `/config/www/ha-heem.js`, register `/local/ha-heem.js?v=2.0.0-rc.2` as a JavaScript module and continue from step 4. Restart Home Assistant if you just created the www directory.
 
 ## Rooms and collection dates
 
@@ -95,14 +95,22 @@ On phones the dock shows **HEEM**, **Rooms**, **Calendar** and **More**. Find ca
 3. Choose direct switching or details for lights, fans and switches. Other devices open their device controls. Door contacts show status. Removing a shortcut leaves the device in the room.
 4. Save, then open **Rooms**. Tap the room name for all devices. Swipe horizontally from a dimmable light shortcut to adjust brightness. Tap to toggle or hold for details.
 
+### Room appearance and cards
+
+Status colors are always available. To add highlights and deeper shadows, enable **Settings → Design & language → Enhanced Glass**. This option starts off.
+
+Open **Settings → Rooms**, select a room and choose **Add mower** for an available lawn mower. The mower tile shows its activity and battery when reported. Tap for supported controls or use **Edit shortcuts** to add it to the overview.
+
+Use **Add card** in the same room to insert a native or installed custom card beneath the devices. Select **custom** and enter its type for third-party cards. Use the arrows to sort the cards. **Settings → Cards** manages the home screen separately.
+
 ### Waste collection
 
 1. Select one or more existing Home Assistant calendar entities in **⋯ → Settings → Waste calendar**. Existing calendar selections carry over automatically. HEEM reads those calendars and never writes to them.
 2. Open **Waste types** to edit the name, MDI icon, color, visibility, default pin and comma-separated search terms for each collection type. Start with Glass, Paper, Valorlux, Organic waste, Bulky waste and Residual waste, or add your own. For a dedicated collection calendar, select the source and clear the search terms to use every event. For a shared calendar, use terms that match the event titles.
 3. Select **Calendar** in the dock. Tap the month name to switch between week and month, use the arrows to browse and tap any date to see its pickups. Multiple dots mean multiple types. **More → All events** keeps unrelated events available.
-4. Tap a pin to show or hide that type on your home and room screens. Personal pins are saved per user and browser and override shared defaults. The default preview is 48 hours. Change it in **Waste types** or turn it off. An optional evening reminder appears on the open dashboard. It does not send push notifications.
+4. Tap a pin to show or hide that type on your home and room screens. Personal pins are saved per user and browser and override shared defaults. Set **Days ahead** in **Waste calendar**. The default includes today and the next two days. Choose 0 for today only. Select **Pinned pickups**, **All events** or **Off**. The preview disappears when empty. Native calendar cards on Home and in rooms follow the same date window. An optional evening reminder appears on the open dashboard. It does not send push notifications.
 
-The calendar uses the time zone configured in Home Assistant. The initial agenda looks ahead about two months. You can browse six months in either direction. A failed calendar request shows a warning and falls back to the next event reported by the entity when possible.
+The calendar uses the time zone configured in Home Assistant. The initial agenda looks ahead at least two months. Set **Days ahead** from 0 to 365. The dedicated calendar remains accessible even when the preview is hidden. You can browse six months in either direction. A failed calendar request shows a warning and falls back to the next event reported by the entity when possible.
 
 
 ## Configure your home
@@ -172,6 +180,10 @@ strategy:
 | `appearance` | `auto`, `day`, `dusk` or `night`. Auto uses sun elevation, a clock fallback and a weather tint. |
 | `discover` | Adds supported visible devices by area, using the entity assignment before the device assignment. Select false for manual rooms only. |
 | `exclude` | List of entity IDs to omit, including explicit mappings. |
+| `enhanced_glass` | Set to `true` for additional highlights and shadows. Defaults to `false`. |
+| `calendar_days` | Whole number from 0 to 365. Includes today and this many additional local days. Defaults to 2 or uses your previous preview window. |
+| `calendar_preview` | `pinned` for pinned pickups, `all` for all events on the selected calendars, or `off` to hide the built-in preview. |
+| `rooms[].blocks` | Ordered list of room cards. Each entry takes an optional `title` and a Home Assistant card `config` object. |
 | `camera_view` | `auto` for lighter previews or `live` for live requests on the grid. |
 | `storage_key` | Set a different value for each dashboard if you use multiple copies. |
 

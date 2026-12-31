@@ -52,7 +52,7 @@ not liable for losses or damages arising from its use.
 
 Project: https://github.com/SmashZip/ha-heem
 */
-/* HEEM 2.0.0-rc.1 | Home Assistant dashboard strategy + responsive panel
+/* HEEM 2.0.0-rc.2 | Home Assistant dashboard strategy + responsive panel
  * Standalone ES module. All household configuration comes from Lovelace.
  */
 const CSS = `:host{display:block;width:100%;height:var(--zh-height,100dvh);container-type:inline-size;isolation:isolate;text-align:left}
@@ -215,9 +215,7 @@ nav.glass{border-radius:34px}nav button{border-radius:26px}
 .controls{display:flex;gap:5px;position:relative}
 .rc{display:flex;justify-content:center;flex:1 1 0;min-width:0;min-height:36px;border-radius:60px;background:#081222ab;box-shadow:inset 0 1px #ffffff24,0 1px 1px #d7efff19;position:relative}
 .rc ha-icon{--mdc-icon-size:21px}
-.rc.lit{background:linear-gradient(135deg,#81581f,#342405);color:#ffdc54;box-shadow:inset 0 0 0 1px #fbc94547}
-.rc.running{background:linear-gradient(145deg,#06b5ff,#0076e4);box-shadow:inset 0 1px 1px #d9faffaa}
-.rc.alert{background:#a53a27}.rc[data-dim]{touch-action:pan-y pinch-zoom;cursor:ew-resize}
+.rc[data-dim]{touch-action:pan-y pinch-zoom;cursor:ew-resize}
 .rc .track,.rc small{display:none}.rc.sliding{z-index:2;transform:none}
 .rc.sliding small{display:block;position:absolute;bottom:110%;left:0;padding:6px 10px;border-radius:13px;color:white;background:#0a132e;font-size:14px;box-shadow:0 3px 14px #0004}
 .wastepage{margin-top:13px;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
@@ -373,6 +371,54 @@ dialog.sheet{max-height:89dvh;border-radius:32px;background:linear-gradient(140d
 .shell.tuned .tile{min-height:calc(76px * var(--density))}
 .shell.tuned .roomcard{gap:calc(14px * var(--density))}
 .shell.tuned .tile.on{background:#fffaf0;color:#111927}
+/* Room surfaces share an upper-left light source, including over custom photos. */
+.enhanced-glass .roomgrid .roomcard,.enhanced-glass.room-detail .tile{
+  position:relative;isolation:isolate;
+  --rim:inset 0 1px 1px #ffffff70,inset 0 0 0 1px #dceaff33,inset 0 -2px 3px #08122938;
+  --lift:0 2px 4px #040b2040,0 9px 18px -5px #03092180;
+  box-shadow:var(--rim),var(--lift)
+}
+.enhanced-glass[data-style=liquid] :is(.roomgrid .roomcard,.tile){
+  --rim:inset 1px 2px 2px #ffffffb8,inset -1px -2px 2px #ffffff73,inset 0 0 12px #ebddff40
+}
+.enhanced-glass .roomgrid .roomcard:before,.enhanced-glass.room-detail .tile:not([data-room-state]):before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 12% 0%,#dceaff24,transparent 58%),
+    linear-gradient(165deg,#ffffff0d,transparent 38%,#07142d38)
+}
+.enhanced-glass.room-detail .tile.on{
+  background:radial-gradient(ellipse at 12% 65%,#ffe4a3,transparent 55%),linear-gradient(155deg,#fff,#fff1d9);
+  --rim:inset 0 2px 1px #fff,inset 0 -2px 3px #be711439;
+  box-shadow:var(--rim),var(--lift),0 0 16px -3px #ffbd5866
+}
+.enhanced-glass.room-detail .tile[data-dim]{padding-block:10px 16px}
+.enhanced-glass.room-detail .tile i,.enhanced-glass .roomgrid .roomhead i,.enhanced-glass .roomgrid .rc{
+  background:linear-gradient(160deg,#ffffff1e,transparent 70%),#0713299c;
+  box-shadow:inset 0 1px 1px #ffffff48,inset 0 -1px 2px #04091f54,0 2px 4px #03091e52
+}
+.enhanced-glass.room-detail .tile.on i{
+  color:#fff;background:linear-gradient(155deg,#ffcc47,#f58b08);
+  box-shadow:inset 0 1px 1px #ffffffe0,inset 0 -2px 3px #b85c0052,0 2px 5px #c46e0040,0 0 12px #ffb3298c
+}
+/* State colors are paired with device text or the shortcut's accessible label. */
+[data-room-state=open],[data-room-state=cooling]{--lit-edge:#288df0;--lit-base:#103e83;--lit-icon:#95dfff}
+[data-room-state=moving],[data-room-state=heating]{--lit-edge:#de8222;--lit-base:#79340f;--lit-icon:#ffe0a2}
+[data-room-state=alert]{--lit-edge:#de5149;--lit-base:#801e35;--lit-icon:#ffcfbf}
+[data-room-state=running]{--lit-edge:#0eaa99;--lit-base:#065055;--lit-icon:#99ffea}
+[data-room-state=media]{--lit-edge:#9869eb;--lit-base:#4a298e;--lit-icon:#ead4ff}
+.roomgrid .rc[data-room-state=lit]{--lit-edge:#eda720;--lit-base:#8e4806}
+.room-detail .native{margin-top:12px}
+.room-detail .tile[data-room-state]:not(.on){position:relative;isolation:isolate}
+.room-detail .tile[data-room-state]:not(.on):before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(145deg,var(--lit-edge) -38%,var(--lit-base) 90%);
+  opacity:.86
+}
+.enhanced-glass.room-detail .tile[data-room-state]:not(.on) i ha-icon{color:var(--lit-icon)}
+.roomgrid .rc[data-room-state]{background:linear-gradient(155deg,var(--lit-edge),var(--lit-base))}
+.enhanced-glass.room-detail .tile:active,.enhanced-glass .roomgrid .rc:active{
+  box-shadow:inset 0 2px 5px #09132840,inset 0 0 0 1px #ffffff30,0 1px 2px #040b2033
+}
 @keyframes rain2{to{background-position:-41px 0}}
 @keyframes float2{50%{transform:translateY(-5px)}}
 @keyframes roll2{to{height:55%}}
@@ -427,6 +473,30 @@ const monthStart=(n,offset=0)=>{
   const d=dayDate(n);
   return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+offset,1)/DAY;
 };
+// Use Home Assistant's local dates for both previews and native calendar cards.
+const previewDays=c=>Math.trunc(bound(c.calendar_days??Math.ceil(Number(c.waste_hours??48)/24),0,365,2));
+const previewMode=c=>c.calendar_preview??(Number(c.waste_hours??48)===0?'off':'pinned');
+const cardSources=cfg=>unique([...(Array.isArray(cfg.entities)?cfg.entities:[]),cfg.entity]
+  .map(x=>typeof x==='string'?x:x?.entity).filter(id=>/^calendar\.[a-z0-9_]+$/.test(id)));
+function eventWindow(ev,zone){
+  const day=civilDay(ev.start,zone);
+  if(!Number.isInteger(day)||ev.status==='cancelled')return null;
+  const end=ev.end?.dateTime??ev.end?.date??ev.end;
+  const start=ev.start?.dateTime??ev.start?.date??ev.start;
+  const stamp=typeof start==='string'&&start.match(/[T ](\d\d:\d\d)/);
+  const zoned=x=>typeof x==='string'&&/[T ]\d\d:\d\d.*(?:Z|[+-]\d\d:?\d\d)$/.test(x);
+  const clock={timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'};
+  const time=zoned(start)?new Date(start).toLocaleTimeString('en-GB',clock):stamp?.[1]||'';
+  const until=zoned(end)?Date.parse(end):Infinity;
+  const localEnd=typeof end==='string'&&!zoned(end)&&/^\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d)?/.test(end)
+    ?end.slice(0,16).replace(' ','T')+(end.length===10?'T00:00':''):null;
+  return {day,time,until,localEnd};
+}
+function liveEvents(items,today,zone){
+  const now=new Date(),clock=dayISO(today)+'T'+now.toLocaleTimeString('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  return (items||[]).filter(e=>e.until>+now&&(!e.localEnd||e.localEnd>clock)&&
+    (e.day>=today||Number.isFinite(e.until)||e.localEnd));
+}
 const wasteDefaults=[
   ['Glas','bottle-wine','#54dc84','glas, verre, glass, glieser'],
   ['Papier','layers-triple','#3296ff','papier, carton, karton, paper, pabeier'],
@@ -450,13 +520,11 @@ function getPickups(c,calendars,events,zone){
   for(const [id,rows] of Object.entries(events||{})){
     if(!Object.hasOwn(calendars,id))continue;
     for(const ev of rows){
-      const day=civilDay(ev.start,zone);
-      if(!Number.isInteger(day)||ev.status==='cancelled')continue;
+      const window=eventWindow(ev,zone);if(!window)continue;
+      const {day,until}=window;
       for(const rule of matchTypes(c,id,calendars[id],ev.summary||'')){
         const key=day+'-'+rule.index;
-        const end=ev.end?.dateTime??ev.end;
-        const until=typeof end==='string'&&end.includes('T')&&/([+-]\d\d:?\d\d|Z)$/.test(end)?Date.parse(end):Infinity;
-        if(!found.has(key)||found.get(key).until<until)found.set(key,{...rule,day,id,until,color:safeTint(rule.color)});
+        if(!found.has(key)||found.get(key).until<until)found.set(key,{...rule,...window,id,color:safeTint(rule.color)});
       }
     }
   }
@@ -471,7 +539,7 @@ function areaFloor(h,r){
 function roomControls(r,h){
   const ids=list(r.entities);
   if(Array.isArray(r.controls))return unique(r.controls).filter(id=>Object.hasOwn(r.entities,id)).slice(0,4);
-  const candidates=ids.filter(id=>['light','media_player','cover','switch','fan','climate','lock','vacuum','binary_sensor','person'].includes(domain(id)));
+  const candidates=ids.filter(id=>['light','media_player','cover','switch','fan','climate','lock','vacuum','lawn_mower','binary_sensor','person'].includes(domain(id)));
   const rank=id=>({light:0,media_player:1,cover:2,switch:3,fan:4,binary_sensor:5,climate:6}[domain(id)]??7);
   candidates.sort((a,b)=>rank(a)-rank(b));
   const distinct=new Map();
@@ -568,9 +636,18 @@ function validateConfig(config){
     }
   };
   validate(config);
+  if(config.calendar_days!=null&&(!Number.isInteger(config.calendar_days)||config.calendar_days<0||config.calendar_days>365))
+    throw Error('Ganze Zahl zwischen 0 und 365 eingeben.');
   for(const key of ['sections','hidden_sections','exclude','rooms','vehicles','blocks','waste_types','alarms','openings'])if(config[key]!=null&&!Array.isArray(config[key]))throw Error('Ungültig · '+key);
   for(const r of config.rooms||[])if(!r?.name?.trim()||r.controls&&!Array.isArray(r.controls))throw Error('Raumname oder Schnellzugriff fehlt');
-  for(const b of config.blocks||[])if(!b?.config?.type||b.config.type==='custom:heem-panel')throw Error('Ungültige Karte');
+  for(const owner of [config,...(config.rooms||[])]){
+    if(owner.blocks==null)continue;
+    if(!Array.isArray(owner.blocks))throw Error('Ungültige Karte');
+    for(const b of owner.blocks){
+      const type=b?.config?.type;
+      if(typeof type!=='string'||!type.trim()||['custom:heem-panel','custom:'].includes(type.trim()))throw Error('Ungültige Karte');
+    }
+  }
   for(const k of ['cameras','calendars','favorites','people','technical','scenes'])if(config[k]&&(typeof config[k]!=='object'||Array.isArray(config[k])))throw Error('Ungültig · '+k);
   const object=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
   const strings=v=>Array.isArray(v)&&v.every(item=>typeof item==='string');
@@ -586,7 +663,6 @@ function validateConfig(config){
     for(const k of ['controls','ignored','aliases','entity_order'])if(r[k]!=null&&!strings(r[k]))throw Error('Ungültig · '+k);
     if(r.entities!=null&&!object(r.entities))throw Error('Ungültiger Raum');
   }
-  for(const b of config.blocks||[])if(typeof b.config.type!=='string'||!b.config.type.trim()||b.config.type==='custom:')throw Error('Ungültige Karte');
   return config;
 }
 function saveJSON(value,name){
@@ -709,6 +785,8 @@ Anzeigen & sortieren|Show & arrange|Afficher et trier|Weisen an zortéieren
 Design, Wetter & Erkennung|Design, weather and discovery|Design, météo et détection|Design, Wieder an Erkennung
 Design & Sprache|Design & language|Design et langue|Design a Sprooch
 Gerätesteuerung|Device controls|Commandes|Steierung
+Verstärkter Glaseffekt|Enhanced Glass|Effet de verre renforcé|Verstäerkte Glaseffekt
+Hebt Raumkarten und Geräte mit Glanz und Schatten hervor. Statusfarben bleiben immer sichtbar.|Adds highlights and shadows to room cards and devices. Status colors stay visible either way.|Ajoute des reflets et des ombres aux pièces et aux appareils. Les couleurs d’état restent visibles.|Füügt Liichtreflexer a Schied fir Raim an Apparater derbäi. D’Statusfaarwe bleiwen ëmmer siichtbar.
 Akzentfarbe|Accent color|Couleur d’accent|Akzentfaarf
 Deckkraft|Opacity|Opacité|Deckkraaft
 Ecken|Corners|Coins|Ecken
@@ -717,6 +795,21 @@ Kartengröße|Card size|Taille des cartes|Kaartegréisst
 Hintergrundbild|Wallpaper|Fond d’écran|Hannergrondbild
 Raumbild|Room image|Photo de la pièce|Foto vum Zëmmer
 Karten|Cards|Cartes|Kaarten
+Raumkarten|Room cards|Cartes de la pièce|Zëmmerkaarten
+Mähroboter|Lawn mowers|Robots tondeuses|Méiroboter
+Mähroboter hinzufügen|Add mower|Ajouter un robot tondeuse|Méiroboter dobäisetzen
+Mäht|Mowing|Tonte|Méit
+In der Station|Docked|À la station|Op der Statioun
+Fährt zurück|Returning|Retour à la station|Fiert zeréck
+Angehalten|Paused|En pause|Pauséiert
+Im Leerlauf|Idle|Au repos|Inaktiv
+Mäherfehler|Error|Erreur|Feeler
+Kalendervorschau|Calendar preview|Aperçu du calendrier|Kalenneriwwersiicht
+Angeheftete Abholungen|Pinned pickups|Collectes épinglées|Ugehaangen Offäll
+Tage im Voraus|Days ahead|Jours à venir|Deeg am Viraus
+Heute und die nächsten Tage. 0 zeigt nur heute. Ohne Termin bleibt die Vorschau ausgeblendet.|Includes today. Set 0 for today only. The preview stays hidden when there are no events.|Aujourd’hui est inclus. Saisissez 0 pour aujourd’hui uniquement. Sans événement, l’aperçu reste masqué.|Haut ass mat abegraff. 0 weist nëmmen haut. Ouni Termin bleift d’Iwwersiicht verstoppt.
+Ganze Zahl zwischen 0 und 365 eingeben.|Enter a whole number from 0 to 365.|Saisissez un nombre entier de 0 à 365.|Gitt eng ganz Zuel vun 0 bis 365 an.
+Kalender auswählen und die Vorschau auf der Startseite und unter Räume einstellen.|Select calendars and set the preview for Home and Rooms.|Sélectionnez les calendriers et réglez l’aperçu pour l’accueil et les pièces.|Kalenneren auswielen an d’Iwwersiicht fir Heem an Zëmmer astellen.
 Karte hinzufügen|Add card|Ajouter une carte|Kaart dobäisetzen
 Karte entfernen|Remove card|Supprimer la carte|Kaart ewechhuelen
 Kartentyp|Card type|Type de carte|Kaartentyp
@@ -908,7 +1001,7 @@ Restmüll|Residual waste|Déchets résiduels|Reschtoffall
 Rollued|Blinds|Volets|Rolllueden
 Schalten|Toggle
 Schalten fehlgeschlagen|Switching failed
-Schließt|Closing
+Schließt|Closing|Fermeture|Geet zou
 Schnellzugriff hinzufügen|Add shortcut
 Sicherung fehlgeschlagen|Backup failed
 Sichtbarkeit|Visibility
@@ -942,7 +1035,7 @@ Wochenansicht|Week view
 Wähle die Kalender für die Abholung aus. Andere Termine bleiben in der Wochenansicht verfügbar.|Select your collection calendars. Other events remain available in week view.
 Zum Dimmen wischen|Swipe to dim
 Zurückblättern|Previous
-Öffnet|Opening
+Öffnet|Opening|Ouverture|Geet op
 ＋ Gerät aus diesem Raum wählen|＋ Choose a device in this room
 Bis zu vier Tasten. Ziehen zum Sortieren. Tore, Schlösser und Rollläden öffnen zur Bedienung den Gerätedialog.|Add up to four shortcuts. Drag to reorder. Gates, locks and blinds open device controls.
 * Nicht alle Lichter sind erreichbar.|* Some lights are unavailable.
@@ -1063,8 +1156,10 @@ function generateModel(c,h) {
   if(!c.manual_favorites&&!list(favorites).length)for(const id of [...lights,...climate,...openings].slice(0,6))favorites[id]=names[id];
   const weather=skip.has(c.weather)?null:c.weather||list(h.states).find(id=>domain(id)==='weather'&&!skip.has(id)&&!hidden(h.entities?.[id]));
   const history=skip.has(c.history)?null:c.history;
-  const watch=unique([...ids,...alarms,...openings,weather,history,'sun.sun'].filter(Boolean));
-  return enrich({rooms,cameras,people,technical,calendars,favorites,batteries,names,openings,alarms,lights,climate,weather,history,watch},c,h,skip);
+  const agendaSources=unique([...list(calendars),...[c,...rooms].flatMap(owner=>(owner.blocks||[])
+    .filter(b=>b.config.type==='calendar').flatMap(b=>cardSources(b.config))).filter(id=>!skip.has(id))]);
+  const watch=unique([...ids,...agendaSources,...alarms,...openings,weather,history,'sun.sun'].filter(Boolean));
+  return enrich({rooms,cameras,people,technical,calendars,agendaSources,favorites,batteries,names,openings,alarms,lights,climate,weather,history,watch},c,h,skip);
 }
 const sections={summary:'Übersicht',suggestions:'Hinweise',scenes:'Szenen',favorites:'Favoriten',cameras:'Kameras',people:'Personen',calendars:'Kalender',rooms:'Räume'};
 const pages={
@@ -1210,6 +1305,18 @@ class HeemEditor extends HTMLElement {
   bindKeys(keys){
     return keys.map(k=>this.choose('link_'+k,bindings[k][0],this.c['link_'+k],({radar:['image','camera'],movement:['binary_sensor'],warning:['binary_sensor','sensor'],irrigation:['switch']})[k]||['sensor'])).join('');
   }
+  get cardOwner(){
+    return this.roomBlock?this.c.rooms[this.room]:this.c;
+  }
+  roomCardsEditor(r){
+    const cards=r.blocks||[];
+    return '<h3>Raumkarten</h3>'+cards.map((b,i)=>{
+      const name=esc(b.title||b.config.type);
+      return '<div class="item">'+button('block:'+i,ic('view-dashboard-outline')+name,'grow')+
+        button('cardUp:'+i,ic('chevron-up'),'','aria-label="Nach oben · '+name+'" '+(i?'':'disabled'))+
+        button('cardDown:'+i,ic('chevron-down'),'','aria-label="Nach unten · '+name+'" '+(i+1===cards.length?'disabled':''))+'</div>';
+    }).join('')+button('newBlock',ic('plus')+'Karte hinzufügen','add');
+  }
   extraPage(p){
     const c=this.c,f=this.field.bind(this);
     if(p==='wizard'){
@@ -1222,6 +1329,8 @@ class HeemEditor extends HTMLElement {
       return `<p>HEEM · ${step+1} / 3</p>${run[step]()}<div class="line">${step?button('wizardPrev','Zurück','add'):''}${button('wizardNext',step===2?'Fertig':'Weiter','add')}</div>`;
     }
     if(p==='design2')return f('language','Sprache',langOf(c,this.h),languageNames)+f('sheets','Gerätesteuerung',c.sheets!==false)+
+      f('enhanced_glass','Verstärkter Glaseffekt',c.enhanced_glass===true)+
+      '<p>Hebt Raumkarten und Geräte mit Glanz und Schatten hervor. Statusfarben bleiben immer sichtbar.</p>'+
       `<label class="field"><span>Akzentfarbe</span><input type="color" data-field="accent" value="${safeTint(c.accent||'#ffca87')}"></label>`+
       visualSlider('opacity','Deckkraft',c.opacity??55,10,95)+visualSlider('radius','Ecken',c.radius??22,4,36)+
       visualSlider('gap','Abstand',c.gap??12,4,28)+visualSlider('scale','Kartengröße',c.scale??100,80,130,5)+
@@ -1242,7 +1351,7 @@ class HeemEditor extends HTMLElement {
     if(p==='backup')return `<p>Nur vertrauenswürdige HEEM-Dateien verwenden. Die Sicherung enthält Bilder und Gerätekonfigurationen.</p>${button('download','Exportieren','add')}<label class="field">Importieren<input type="file" accept=".json,application/json" data-import></label>${button('rollback','Letzte Sicherung laden','add')}`;
     if(p==='blocks')return (c.blocks||[]).map((b,i)=>button('block:'+i,ic('view-dashboard-outline')+esc(b.title||b.config.type),'add')).join('')+button('newBlock',ic('plus')+'Karte hinzufügen','add');
     if(p==='block'){
-      const b=c.blocks[this.blockIndex],cfg=b.config;
+      const b=this.cardOwner.blocks[this.blockIndex],cfg=b.config;
       const types=['tile','gauge','thermostat','media-control','history-graph','entities','weather-forecast','picture-entity','button','alarm-panel','calendar','markdown','custom'];
       const custom=cfg.type.startsWith('custom:');
       return f('blockTitle','Titel',b.title)+f('blockType','Kartentyp',custom?'custom':cfg.type,Object.fromEntries(unique([...types,custom?'custom':cfg.type]).map(t=>[t,t])))+
@@ -1256,9 +1365,9 @@ class HeemEditor extends HTMLElement {
   }
   async previewCard(){
     const host=this.q('.cardPreview');if(!host)return;
-    const seq=this.previewSeq={},block=this.c.blocks[this.blockIndex];
+    const seq=this.previewSeq={},block=this.cardOwner.blocks[this.blockIndex];
     const cfg=clone(block.config);
-    if(!cfg.type||cfg.type==='custom:heem-panel'||cfg.type==='custom:')return;
+    if(!cfg.type||cfg.type==='custom:heem-panel'||cfg.type==='custom:'){host.replaceChildren();return}
     try{
       const helpers=await window.loadCardHelpers();if(!host.isConnected||this.previewSeq!==seq)return;
       const card=helpers.createCardElement(cfg);card.hass=this.h;host.replaceChildren(card);host.inert=true;
@@ -1268,8 +1377,8 @@ class HeemEditor extends HTMLElement {
         if(!editor||!host.isConnected||this.previewSeq!==seq)return;
         editor.hass=this.h;editor.setConfig(cfg);
         editor.addEventListener('config-changed',ev=>{
-          ev.stopPropagation();if(!ev.detail?.config?.type)return;
-          block.config=clone(ev.detail.config);this.q('textarea').value=JSON.stringify(block.config,null,2);this.changed();this.previewCard();
+          ev.stopPropagation();if(!ev.detail?.config?.type||!native.isConnected||!native.contains(editor))return;
+          block.config=clone(ev.detail.config);this.q('textarea[aria-label=JSON]').value=JSON.stringify(block.config,null,2);this.changed();this.previewCard();
         });
         native.append(editor);
       }
@@ -1296,17 +1405,20 @@ class HeemEditor extends HTMLElement {
       const [,i,field]=k.split('_');this.c.vehicles[i][field]=t.value;this.changed();return true;
     }
     if(this.page==='block'){
-      const b=this.c.blocks[this.blockIndex],cfg=b.config;
+      const b=this.cardOwner.blocks[this.blockIndex],cfg=b.config;
       if(k==='blockTitle')b.title=t.value;
       else if(k==='cardText')cfg.content=t.value;
       else if(k==='blockType')b.config={type:t.value==='custom'?'custom:':t.value};
-      else if(k==='customTag')cfg.type='custom:'+t.value.replace(/^custom:/,'').replace(/[^a-z0-9_-]/gi,'');
+      else if(k==='customTag'){
+        cfg.type='custom:'+t.value.replace(/^custom:/i,'').replace(/[^a-z0-9_-]/gi,'').toLowerCase();
+        this.q('.cardEditor')?.replaceChildren();
+      }
       else if(k==='blockEntity'){
         if(['calendar','entities','history-graph'].includes(cfg.type))cfg.entities=[t.value];else cfg.entity=t.value;
       }else return true;
       this.changed();
       if(['blockType','blockEntity'].includes(k))this.render();
-      else{this.q('textarea').value=JSON.stringify(b.config,null,2);this.previewCard()}
+      else{this.q('textarea[aria-label=JSON]').value=JSON.stringify(b.config,null,2);this.previewCard()}
       return true;
     }
     const out=t.parentElement?.querySelector('output');if(out)out.textContent=t.value;
@@ -1348,12 +1460,21 @@ class HeemEditor extends HTMLElement {
       if(this.step===3){this.step=0;c.onboarded=true;this.page='index';this.changed()}
       this.render(true);return true;
     }
-    if(op==='resetDesign')for(const k of ['opacity','accent','radius','gap','scale','wallpaper'])delete c[k];
+    if(op==='resetDesign')for(const k of ['opacity','accent','radius','gap','scale','wallpaper','enhanced_glass'])delete c[k];
     else if(op==='newCar'){(c.vehicles??=[]).push({name:(this.lang==='en'?'Car ':'Auto ')+((c.vehicles?.length||0)+1)})}
     else if(op==='delCar')c.vehicles.splice(i,1);
-    else if(op==='block'||op==='newBlock'){
-      if(op==='newBlock'){(c.blocks??=[]).push({title:'',config:{type:'tile'}});this.changed()}
-      this.blockIndex=op==='newBlock'?c.blocks.length-1:i;this.page='block';this.render(true);return true;
+    else if(op==='cardUp'||op==='cardDown'){
+      const cards=this.rooms[this.room].blocks,j=i+(op==='cardUp'?-1:1);
+      if(!cards?.[i]||!cards[j])return true;
+      [cards[i],cards[j]]=[cards[j],cards[i]];c.rooms=this.rooms;
+    }else if(op==='block'||op==='newBlock'){
+      this.roomBlock=this.page==='room';this.picking=false;
+      if(this.roomBlock)c.rooms=this.rooms;
+      const cards=this.cardOwner.blocks??=[];
+      if(op==='newBlock'){cards.push({title:'',config:{type:'tile'}});this.changed()}
+      this.blockIndex=op==='newBlock'?cards.length-1:i;this.page='block';this.render(true);return true;
+    }else if(op==='delBlock'&&this.roomBlock){
+      this.cardOwner.blocks.splice(this.blockIndex,1);this.page='room';
     }else if(op==='delBlock'){
       const key='block_'+this.blockIndex;
       c.blocks.splice(this.blockIndex,1);
@@ -1362,8 +1483,8 @@ class HeemEditor extends HTMLElement {
       for(const prop of ['sizes','titles'])if(c[prop])c[prop]=Object.fromEntries(Object.entries(c[prop]).filter(([k])=>k!==key).map(([k,v])=>[rekey(k),v]));
       this.page='blocks';
     }else if(op==='applyCard'){
-      const cfg=JSON.parse(this.q('textarea').value);
-      validateConfig({type:'custom:heem',blocks:[{config:cfg}]});c.blocks[this.blockIndex].config=cfg;
+      const cfg=JSON.parse(this.q('textarea[aria-label=JSON]').value);
+      validateConfig({type:'custom:heem',blocks:[{config:cfg}]});this.cardOwner.blocks[this.blockIndex].config=cfg;
     }else return false;
     this.changed();this.render();
     if(op==='newCar'){const el=this.q('details:last-of-type');el.open=true;el.scrollIntoView({block:'nearest'})}
@@ -1390,6 +1511,12 @@ class HeemEditor extends HTMLElement {
     return {intro:`<p>${esc(r.name)} · Bis zu vier Tasten. Ziehen zum Sortieren. Tore, Schlösser und Rollläden öffnen zur Bedienung den Gerätedialog.</p>`+
       button('controlAuto','Automatisch auswählen','add')+pick,items:ids.map(id=>[id,room.entities[id]]),details};
   }
+  calendarFields(){
+    const c=this.c;
+    return this.field('calendar_preview','Kalendervorschau',previewMode(c),{pinned:'Angeheftete Abholungen',all:'Alle Termine',off:'Aus'})+
+      `<label class="field"><span>Tage im Voraus</span><input type="number" min="0" max="365" step="1" inputmode="numeric" data-field="calendar_days" value="${previewDays(c)}"></label>
+      <p>Heute und die nächsten Tage. 0 zeigt nur heute. Ohne Termin bleibt die Vorschau ausgeblendet.</p>`;
+  }
   wasteSetup(){
     const c=this.c,types=wasteTypes(c);
     const sources={'':'Alle ausgewählten Kalender',...c.calendars};
@@ -1403,13 +1530,18 @@ class HeemEditor extends HTMLElement {
         ${button('deleteType:'+i,'Abfallart entfernen','remove')}</details>`;
     }).join('');
     return `<p>Kalender unter „Abfallkalender“ auswählen. Suchbegriffe mit Kommas trennen. Bei einem eigenen Kalender für eine Abfallart das Suchfeld leeren, um alle Termine zu übernehmen.</p>`+
-      this.field('waste_hours','Vorschau auf Startseite und in Räumen',String(c.waste_hours??48),{'0':'Aus','24':'24 Stunden','48':'48 Stunden','72':'72 Stunden','168':'7 Tage'})+
+      this.calendarFields()+
       `<label class="field"><span>Hinweis am Vorabend</span><input type="time" data-field="waste_time" value="${esc(c.waste_time||'')}"></label>
       <p>Der Hinweis erscheint auf dem geöffneten Dashboard. Uhrzeit leer lassen zum Deaktivieren. Persönliche Pins haben Vorrang.</p>`+
       cards+button('newType',ic('plus')+'Abfallart hinzufügen','add');
   }
   setupInput(t,k){
     const c=this.c;
+    if(k==='calendar_days'){
+      if(t.value===''&&!t.validity?.badInput)delete c.calendar_days;
+      else c.calendar_days=t.validity?.badInput?'':Number(t.value);
+      this.changed();return true;
+    }
     if(t.hasAttribute('data-add-control')){
       if(t.value&&this.items.length<4){
         this.items.push([t.value,this.name(t.value)]);this.storeItems();this.changed();this.render();
@@ -1462,7 +1594,9 @@ class HeemEditor extends HTMLElement {
       if(p==='room'){
         const r=this.rooms[this.room];
         intro=f('name','Raumname',r.name)+f('icon','Symbol (MDI)',r.icon||'mdi:home-outline')+f('aliases','Weitere Bereichsnamen',(r.aliases||[]).join(', '))+f('manual_order','Eigene Reihenfolge statt Gruppen',!!r.manual_order);
-        intro+=this.floorFields(r)+photoField('room','Raumbild',r.image);
+        intro+=this.floorFields(r)+photoField('room','Raumbild',r.image)+this.roomCardsEditor(r)+'<h3>Geräte</h3>';
+        if(!this.picking&&list(this.h.states).some(id=>domain(id)==='lawn_mower'&&!this.c.exclude?.includes(id)&&!Object.hasOwn(m.rooms[this.room].entities,id)))
+          intro+=button('pickMower',ic('robot-mower')+'Mähroboter hinzufügen','add');
         items=Object.entries(m.rooms[this.room].entities);
       }else if(p==='exclude'){
         intro='<p>Diese Geräte bleiben in den Listen gespeichert, sind aber im gesamten Dashboard ausgeblendet.</p>';
@@ -1471,7 +1605,7 @@ class HeemEditor extends HTMLElement {
         intro=f('auto_'+p,'Passende Raumsensoren automatisch ergänzen',c['auto_'+p]!==false)+'<p>Beim Entfernen eines Sensors wechselt diese Liste zur manuellen Auswahl.</p>';
         items=m[p].map(id=>[id,this.name(id)]);
       }else{
-        if(p==='calendars')intro='<p>Wähle die Kalender für die Abholung aus. Andere Termine bleiben in der Wochenansicht verfügbar.</p>'+button('types',ic('palette-outline')+'Abfallarten, Farben & Pins','add');
+        if(p==='calendars')intro='<p>Kalender auswählen und die Vorschau auf der Startseite und unter Räume einstellen.</p>'+this.calendarFields()+button('types',ic('palette-outline')+'Abfallarten, Farben & Pins','add');
         if(p==='cameras')intro=f('camera_view','Vorschau',c.camera_view||'auto',{auto:'Automatisch',live:'Live'})+'<p>Die ersten beiden Kameras erscheinen auf der Startseite.</p>';
         if(p==='technical')intro=this.single('history','Verlauf · 24 Stunden',['sensor'],'Kein Verlauf');
         if(p==='favorites')intro=button('auto','Automatische Favoriten verwenden','add');
@@ -1576,12 +1710,17 @@ class HeemEditor extends HTMLElement {
     }
     if(['page','back','room'].includes(op)){
       this.picking=false;this.renaming=false;
-      this.page=op==='page'?v:op==='room'?'room':p==='block'?'blocks':p==='room'?'rooms':p==='controls'?'room':'index';
+      this.page=op==='page'?v:op==='room'?'room':p==='block'?(this.roomBlock?'room':'blocks'):p==='room'?'rooms':p==='controls'?'room':'index';
       if(op==='room')this.room=i;
       return this.render(true);
     }
     if(op==='unpick'){this.picking=false;return this.render(true)}
-    if(op==='pick'){this.picking=true;return this.render(true)}
+    if(op==='pick'||op==='pickMower'){
+      this.picking=true;this.render(true);
+      const input=this.q('[data-search]');
+      if(op==='pickMower'){input.value='lawn_mower.';this.search(input.value)}
+      input.scrollIntoView({block:'center'});return;
+    }
     if(op==='up'||op==='down')return this.move(i,i+(op==='up'?-1:1));
     if(op==='new'){
       this.room=this.rooms.length;this.renaming=true;
@@ -1740,7 +1879,7 @@ class HeemPanel extends HTMLElement {
       this.sync(this.dialog.firstElementChild,this.deviceSheet(this.deviceId));translateUI(this.dialog,this.lang);
     }
     if(!this.m||document.hidden)return;
-    if(prev&&(prev.connected!==h.connected||list(this.m.calendars).some(id=>prev.states[id]!==h.states[id])))this.range=null;
+    if(prev&&(prev.connected!==h.connected||(this.m.agendaSources||list(this.m.calendars)).some(id=>prev.states[id]!==h.states[id])))this.range=null;
     if(registryChanged||!prev||prev.user?.id!==h.user?.id||prev.connected!==h.connected||this.m.watch.some(id=>prev.states[id]!==h.states[id]))this.paint();
   }
   get hass(){return this.h}
@@ -1778,6 +1917,7 @@ class HeemPanel extends HTMLElement {
     this.lang=p.language||langOf(c,this.h);
     s.dataset.sidebar=p.sidebar||'auto';
     s.classList.toggle('tuned',['radius','gap','scale','opacity'].some(k=>c[k]!=null));
+    s.classList.toggle('enhanced-glass',c.enhanced_glass===true);
     s.classList.toggle('gated',!!this.draft);
     s.style.setProperty('--gold',safeTint(c.accent||'#ffca87'));
     s.style.setProperty('--round2',bound(c.radius??22,4,36)+'px');
@@ -1962,7 +2102,7 @@ class HeemPanel extends HTMLElement {
       let html;
       if(k.startsWith('block_')){
         const b=c.blocks[+k.slice(6)];if(!b)return '';
-        html=this.heading(b.title||b.config.type)+this.slot('custom-'+k,b.config);
+        html=this.embeddedCard(b,'custom-'+k,true);
       }else html=render[k]?.()||'';
       if(!html&&!this.draft)return '';
       const width=layout.sizes[k]||'wide';
@@ -2194,7 +2334,7 @@ class HeemPanel extends HTMLElement {
       }
     }
     const tomorrow=this.upcoming().filter(e=>e.day===this.today()+1&&this.pinned(e));
-    if(tomorrow.length&&(layoutFor(c,this.personal?.layout).hidden.includes('calendars')||!this.reminders()))add('trash','trash-can','Abholung morgen · '+tomorrow.map(t=>t.name).join(', '),'go:waste','Kalender');
+    if(previewDays(c)>=1&&previewMode(c)!=='off'&&tomorrow.length&&(layoutFor(c,this.personal?.layout).hidden.includes('calendars')||!this.reminders()))add('trash','trash-can','Abholung morgen · '+tomorrow.map(t=>t.name).join(', '),'go:waste','Kalender');
     const low=list(m.batteries).filter(id=>valid(s[id])&&(domain(id)==='binary_sensor'?s[id].state==='on':Number(s[id].state)<=bound(c.battery_limit??20,1,100)));
     if(low.length)add('battery','battery-alert',low.length+' · '+translateText('Batterie schwach',this.lang),'go:tech','Prüfen');
     const people=list(m.people),lit=m.lights.filter(id=>active(s[id]));
@@ -2484,24 +2624,61 @@ class HeemPanel extends HTMLElement {
     if(d==='climate'&&Number.isFinite(a.current_temperature))return fmt(a.current_temperature,this.lang)+'°'+(v==='off'?' · Aus':Number.isFinite(a.temperature)?' → '+fmt(a.temperature,this.lang)+'°':'');
     if(d==='person')return ({home:'Daheim',not_home:'Unterwegs'})[v]||v;
     if(d==='weather'&&this.lang==='en')return translateText(v,'en');
-    if(d==='lawn_mower'&&this.lang==='en')return translateText(v,'en');
+    if(d==='lawn_mower')return ({mowing:'Mäht',returning:'Fährt zurück',docked:'In der Station',paused:'Angehalten',idle:'Im Leerlauf',error:'Mäherfehler'})[v]||v;
     if(d==='calendar')return a.message||'Keine Termine';
     if(d==='cover')return ({open:'Offen',closed:'Geschlossen',opening:'Öffnet',closing:'Schließt'})[v]||v;
     if(d==='sensor'&&a.unit_of_measurement&&Number.isFinite(Number(v)))return fmt(v,this.lang)+' '+a.unit_of_measurement;
     if(['switch','light'].includes(d))return v==='on'?'An':'Aus';
     try{return this.h.formatEntityState(s)}catch{return ({on:'An',off:'Aus',idle:'Bereit',playing:'Wiedergabe',paused:'Pausiert'})[v]||v}
   }
+  // Room tiles and overview shortcuts must agree, even during cover travel.
+  roomStatus(id){
+    const s=this.h.states[id];
+    if(!valid(s))return '';
+    const d=domain(id),v=s.state,a=s.attributes||{};
+    if(d==='cover'){
+      if(v==='opening'||v==='closing')return 'moving';
+      if(v!=='open')return '';
+      return ['garage','gate','door','window'].includes(a.device_class)?'alert':'open';
+    }
+    if(d==='binary_sensor'&&v==='on'){
+      return this.m.openings.includes(id)||this.m.alarms.includes(id)||contacts.includes(a.device_class)||hazards.includes(a.device_class)?'alert':'running';
+    }
+    if((d==='lock'&&['unlocked','jammed','open'].includes(v))||(d==='alarm_control_panel'&&v==='triggered'))return 'alert';
+    if(d==='light'&&v==='on')return 'lit';
+    if(d==='lawn_mower')return ({mowing:'running',paused:'moving',returning:'open',error:'alert'})[v]||'';
+    if(d==='media_player'&&['playing','on'].includes(v))return 'media';
+    if(d==='climate'&&v!=='off'){
+      if(a.hvac_action==='heating')return 'heating';
+      if(a.hvac_action==='cooling')return 'cooling';
+    }
+    return active(s)?'running':'';
+  }
+  roomDescription(id){
+    const s=this.h.states[id],label=this.describe(id),pos=s?.attributes?.current_position;
+    if(domain(id)==='lawn_mower'&&valid(s)){
+      const battery=this.m.related?.[id]?.map(key=>this.h.states[key]).find(b=>valid(b)&&b.attributes.device_class==='battery'&&b.attributes.unit_of_measurement==='%');
+      const level=battery?.state??s.attributes?.battery_level;
+      if(level!=null&&level!==''&&Number.isFinite(+level)&&+level>=0&&+level<=100)return label+' · '+Math.round(+level)+' %';
+    }
+    if(domain(id)==='binary_sensor'&&contacts.includes(s?.attributes?.device_class)&&['on','off'].includes(s.state))
+      return s.state==='on'?'Offen':'Geschlossen';
+    if(domain(id)==='cover'&&['open','opening','closing'].includes(s?.state)&&Number.isFinite(pos)&&pos>=0&&pos<=100)
+      return label+' · '+Math.round(pos)+' %';
+    return label;
+  }
   tile(id,name){
     const s=this.h.states[id],d=domain(id),a=s?.attributes||{},on=s?.state==='on';
     const active=d==='light'&&on,alert=on&&(this.m.openings.includes(id)||this.m.alarms.includes(id));
     const sym=active?'lightbulb':d==='light'?glyph.light:this.m.openings.includes(id)?(id.includes('garag')?'garage-variant':classes[a.device_class]||'door'):a.icon||classes[a.device_class]||glyph[d]||'circle-outline';
     const label=name||this.m.names[id]||a.friendly_name||id;
-    const dim=this.dimmable(id),desc=dim?this.percent(id)+' %':this.describe(id);
+    const inRoom=/^r\d+$/.test(this.page),status=inRoom?this.roomStatus(id):'';
+    const dim=this.dimmable(id),desc=dim?this.percent(id)+' %':inRoom?this.roomDescription(id):this.describe(id);
     const date=d==='calendar' && a.start_time?new Date(String(a.start_time).replace(' ','T').replace(/^(\d{4}-\d{2}-\d{2})$/,'$1T00:00:00')):null;
     const when=date&&!isNaN(date)?date.toLocaleDateString(this.lang||'de',{day:'numeric',month:'short',weekday:'short'})+' · ':'';
     const toggle=d==='light'&&['on','off'].includes(s?.state);
     return button((toggle?'toggle:':'info:')+id,`<i>${ic(sym)}</i><span><b data-raw>${esc(label)}</b><small>${esc(when+desc)}</small></span>${dim?'<span class="track" aria-hidden="true"></span>':''}`,
-      'tile'+(active?' on':'')+(alert?' warn':'')+(!valid(s)?' dim':''),`${dim?`data-dim style="--level:${this.percent(id)}%" aria-description="Zum Dimmen wischen oder Pfeiltasten links und rechts verwenden" aria-keyshortcuts="ArrowLeft ArrowRight"`:''} title="${esc(label+' · '+translateText(desc,this.lang)+' ('+id+')')}"`);
+      'tile'+(active?' on':'')+(alert?' warn':'')+(!valid(s)?' dim':''),`${status?`data-room-state="${status}" `:''}${dim?`data-dim style="--level:${this.percent(id)}%" aria-description="Zum Dimmen wischen oder Pfeiltasten links und rechts verwenden" aria-keyshortcuts="ArrowLeft ArrowRight"`:''} title="${esc(label+' · '+translateText(desc,this.lang)+' ('+id+')')}"`);
   }
   tiles(ids,labels,cls=''){
     if(!ids.length)return '<p class="empty">Keine Einträge vorhanden.</p>';
@@ -2537,6 +2714,11 @@ class HeemPanel extends HTMLElement {
     const icon=w.state==='clear-night'?'night':pattern.includes(w.state)?w.state:'partly-cloudy';
     return button('go:weather2',ic('weather-'+(icon==='partlycloudy'?'partly-cloudy':icon==='snowy-rainy'?'snowy-rainy':icon))+(Number.isFinite(w.attributes.temperature)?fmt(w.attributes.temperature,this.lang)+'°':''),'glass weather','aria-label="Wetter"');
   }
+  embeddedCard(b,key,home=false){
+    if(b.config.type==='calendar'&&!this.calendarCardVisible(b.config))return '';
+    const title=b.title||(home?b.config.type:'');
+    return (title?this.heading(title):'')+this.slot(key,b.config);
+  }
   slot(key,config){
     this.desired.set(key,config);
     return `<div class="native" data-slot="${esc(key)}"></div>`;
@@ -2561,14 +2743,14 @@ class HeemPanel extends HTMLElement {
   }
   quickControl(r,id){
     const s=this.h.states[id],d=domain(id),opt=r.control_options?.[id]||{};
-    const active=valid(s)&&['on','playing','open','opening','unlocked','cleaning','home'].includes(s.state);
+    const status=this.roomStatus(id),active=s?.state==='on';
     const toggle=opt.tap!=='info'&&['on','off'].includes(s?.state)&&['switch','fan','light'].includes(d);
     const dim=toggle&&this.dimmable(id);
-    const text=esc((r.entities[id]||id)+' · '+(dim?this.percent(id)+' %':this.describe(id)));
+    const text=esc((r.entities[id]||id)+' · '+(dim?this.percent(id)+' %':this.roomDescription(id)));
     const sym=opt.icon||(!valid(s)?'help-circle-outline':d==='light'?active?'lightbulb-on':'lightbulb-off-outline':quickGlyph(id,this.h));
     const attrs=`aria-label="${text}" title="${text}"${toggle?` aria-pressed="${active}"`:''}${dim?' data-dim aria-keyshortcuts="ArrowLeft ArrowRight" aria-description="Zum Dimmen wischen"':''}`;
     return button((toggle?'toggle:':'info:')+id,ic(sym)+(dim?'<span class="track"></span><small></small>':''),
-      'rc'+(active?(d==='light'?' lit':['binary_sensor','lock'].includes(d)?' alert':' running'):'')+(!valid(s)?' dim':''),attrs);
+      'rc'+(!valid(s)?' dim':''),attrs+(status?` data-room-state="${status}"`:''));
   }
   floorCards(){
     const floors=new Map();
@@ -2590,14 +2772,14 @@ class HeemPanel extends HTMLElement {
   }
   today(){return civilDay(new Date(),this.h.config?.time_zone)}
   resetAgenda(){
-    this.ticket=(this.ticket||0)+1;this.events=[];this.failed=[];this.range=null;
+    this.ticket=(this.ticket||0)+1;this.events=[];this.calendarRows=[];this.failed=[];this.range=null;
     this.cursor=null;this.selected=null;this.loading=false;this.fetched=0;
   }
   async loadAgenda(force=false){
-    const ids=list(this.m?.calendars);
+    const ids=this.m?.agendaSources||list(this.m?.calendars);
     if(!this.isConnected||!this.h||!ids.length||document.hidden||this.h.connected===false)return;
     const today=this.today(),focus=this.cursor??today;
-    const lo=monthStart(focus)-7,hi=monthStart(focus,1)+7;
+    const lo=monthStart(focus)-7,hi=Math.max(monthStart(focus,1)+7,today+previewDays(this.c)+1);
     if(!force&&this.range&&this.range.start<=lo&&this.range.end>=hi&&this.range.today===today&&
        (this.loading||Date.now()-this.fetched<900000))return;
     const start=Math.min(lo,today-1),end=Math.max(hi,today+63);
@@ -2619,6 +2801,10 @@ class HeemPanel extends HTMLElement {
       }
     }));
     if(ticket!==this.ticket||!this.isConnected)return;
+    this.calendarRows=Object.entries(rows).flatMap(([id,entries])=>entries.flatMap(ev=>{
+      const range=eventWindow(ev,zone);
+      return range?[{...range,id,name:ev.summary||this.m.calendars[id]||id}]:[];
+    })).sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time));
     this.events=getPickups(this.c,this.m.calendars,rows,zone);
     this.failed=failed;this.loading=false;this.fetched=Date.now();this.paint();
   }
@@ -2635,8 +2821,15 @@ class HeemPanel extends HTMLElement {
     this.paint();this.toast(t.name+(value?' angeheftet':' gelöst'));
   }
   upcoming(){
-    const today=this.today();
-    return (this.events||[]).filter(e=>e.day>=today&&e.until>Date.now());
+    return liveEvents(this.events,this.today(),this.h.config?.time_zone);
+  }
+  calendarMatches(ids){
+    const today=this.today(),end=today+previewDays(this.c);
+    return liveEvents(this.calendarRows,today,this.h.config?.time_zone).filter(e=>e.day<=end&&ids.includes(e.id));
+  }
+  calendarCardVisible(cfg){
+    const ids=cardSources(cfg);
+    return !ids.length||this.calendarMatches(ids).length>0;
   }
   dateLabel(e,relative=true){
     const delta=e.day-this.today();
@@ -2653,14 +2846,19 @@ class HeemPanel extends HTMLElement {
     return `<div class="glass pickup ${mode}" style="--tint:${safeTint(e.color)}">${button(mini?'go:waste':'info:'+e.id,content,'event')}${pin}${mini?button('go:waste',ic('chevron-right'),'toWaste','aria-label="Abfallkalender"'):''}</div>`;
   }
   reminders(){
-    const hours=Number(this.c.waste_hours??48);
-    if(!hours||!list(this.m.calendars).length)return '';
-    const now=new Date().toLocaleTimeString('de-DE',{timeZone:this.h.config?.time_zone,hour:'2-digit',minute:'2-digit'}).split(':').map(Number);
-    const delta=now[0]+now[1]/60;
-    const today=this.today();
-    const items=this.upcoming().filter(e=>this.pinned(e)&&(e.day-today)*24-delta<=hours);
-    const warning=this.failed?.length?button('go:waste',ic('calendar-alert')+'Abfallkalender unvollständig','setup'):'';
-    return warning+(items.length?'<div class="reminders">'+items.map(e=>this.pickup(e,'mini')).join('')+'</div>':'');
+    const mode=previewMode(this.c),ids=list(this.m.calendars);
+    if(mode==='off'||!ids.length)return '';
+    const end=this.today()+previewDays(this.c);
+    const items=mode==='all'?this.calendarMatches(ids):this.upcoming().filter(e=>this.pinned(e)&&e.day<=end);
+    if(!items.length)return '';
+    const warning=this.failed?.some(id=>ids.includes(id))?button('go:waste',ic('calendar-alert')+'Abfallkalender unvollständig','setup'):'';
+    const rows=items.map(e=>{
+      if(mode!=='all')return this.pickup(e,'mini');
+      const when=[this.dateLabel(e),e.time].filter(Boolean).join(' · ');
+      const label=`<i>${ic('calendar-month-outline')}</i><span><b data-raw>${esc(e.name)}</b><small>${esc(when)}</small></span>`;
+      return '<div class="glass pickup mini" style="--tint:#6bb7ff">'+button('go:calendar',label,'event')+'</div>';
+    });
+    return warning+'<div class="reminders">'+rows.join('')+'</div>';
   }
   calendarGrid(){
     const today=this.today(),focus=this.cursor??today,month=this.monthly;
@@ -2708,7 +2906,7 @@ class HeemPanel extends HTMLElement {
       rows=this.events.filter(e=>e.day>=first&&e.day<end);
       heading=this.monthly?'Abholungen im Monat':'Abholungen der Woche';
     }
-    const status=this.loading?'<p role="status">Kalender wird geladen …</p>':this.failed?.length?
+    const status=this.loading?'<p role="status">Kalender wird geladen …</p>':this.failed?.some(id=>Object.hasOwn(this.m.calendars,id))?
       button('retry','Kalender unvollständig · Erneut laden','setup'):'';
     return `<div class="wastepage"><div>${hero?this.pickup(hero,'hero'):''}${status}${this.calendarGrid()}</div><div><h2>${esc(heading)}</h2>${rows.map(e=>this.pickup(e,'entry')).join('')||(this.loading?'':'<p>Keine passenden Abholungen in diesem Zeitraum.</p>')}</div></div>`;
   }
@@ -2737,10 +2935,12 @@ class HeemPanel extends HTMLElement {
     if(p==='rooms')return this.reminders()+this.floorCards();
     if(/^r\d+$/.test(p)){
       const r=rooms[Number(p.slice(1))],ids=list(r.entities);
-      if(r.manual_order)return this.tiles(ids,r.entities,'first');
-      const groups=[['Licht',['light']],['Klima',['climate','humidifier','fan']],['Rollued',['cover']],['Multimedia',['media_player']],['Schalter',['switch']]];
+      const cards=(r.blocks||[]).map((b,i)=>this.embeddedCard(b,'room-'+p+'-'+i)).join('');
+      if(!ids.length&&r.blocks?.length)return cards;
+      if(r.manual_order)return this.tiles(ids,r.entities,'first')+cards;
+      const groups=[['Licht',['light']],['Klima',['climate','humidifier','fan']],['Rollued',['cover']],['Multimedia',['media_player']],['Schalter',['switch']],['Mähroboter',['lawn_mower']]];
       const other=ids.filter(id=>!groups.some(([,ds])=>ds.includes(domain(id))));
-      return groups.map(([n,ds])=>group(n,ids.filter(id=>ds.includes(domain(id))),r.entities)).join('')+group('Weitere Geräte & Sensoren',other,r.entities);
+      return groups.map(([n,ds])=>group(n,ids.filter(id=>ds.includes(domain(id))),r.entities)).join('')+group('Weitere Geräte & Sensoren',other,r.entities)+cards;
     }
     if(p==='lights'||p==='climate'){
       const ids=p==='lights'?m.lights:m.climate;
@@ -2808,6 +3008,7 @@ class HeemPanel extends HTMLElement {
     this.shell.lang=this.lang;this.shell.dataset.page=this.page;
     this.loadAgenda();
     const p=this.page,room=/^r\d+$/.test(p)?this.m.rooms[Number(p.slice(1))]:null;
+    this.shell.classList.toggle('room-detail',!!room);
     const nav=entries=>list(entries).map(k=>button('go:'+k,ic(entries[k][1])+`<span>${esc(entries[k][0])}</span>`,'',p===k?'aria-current="page"':'')).join('');
     const rooms=Object.fromEntries(this.m.rooms.map((r,i)=>['r'+i,[r.name,r.icon||'home-outline']]));
     this.sync(this.q('aside'),nav({home:mainNav.home,rooms:mainNav.rooms,waste:['Abfallkalender','calendar-month-outline'],...secondaryNav,energy2:extra.energy2,weather2:extra.weather2,security:extra.security,garage2:extra.garage2})+'<h3>Räume</h3>'+nav(rooms)+'<h3>Mehr</h3>'+nav({people:extra.people,calendar:['Alle Termine','calendar']}));

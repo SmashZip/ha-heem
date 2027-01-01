@@ -29,9 +29,19 @@ No sales, paid installations, commercial hosting, business use, ad-supported ver
 
 HEEM is source-available. Install it through a HACS **custom repository**. The noncommercial terms exclude it from the default HACS catalog.
 
+## v2.0.0-rc.9 · HEEM Bubble
+
+Choose **⋯ → Design → HEEM Bubble** for this browser, or set **Settings → Design & language → Default theme** and save. Choose **Classic** in the same list to return to full-page rooms. Hybrid and Liquid Glass remain available. Existing themes are preserved on installation. Device-specific day and night schedules take precedence. Set both to Current for manual switching.
+
+- Open Rooms for a floor-by-floor view. Active lights use yellow, blinds blue, media purple and alerts coral. Custom shortcut colors take priority.
+- Tap a summary to see matching devices. Choose the categories under Settings → Summaries. Counts with missing readings use an asterisk or dash.
+- Tap the room name to open a live sheet. Close it with ×, Escape or a downward swipe on the handle. Expand it for the complete room including custom cards. Rooms with only custom cards open directly. Disable Bubble room pop-ups in Design & language if preferred.
+- Under Settings → Rooms, choose a room and edit shortcuts. Drag to reorder, set tap, double-tap and hold actions, and choose icons, sizes or colors. Each page shares its width among one to four controls. Swipe for the next four.
+- Set wallpaper, opacity and motion in Design & language. Enhanced Glass remains optional and off by default. Review calendar days, pinned waste types and suggestion rules to control when reminders appear.
+
 ## Try HEEM 2.0
 
-[v2.0.0-rc.8](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.8) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
+[v2.0.0-rc.9](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.9) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
 
 ## v2.0.0-rc.8
 
@@ -93,12 +103,12 @@ Open **⋯ → This device** to choose a start page, sidebar behavior, idle retu
 ## Install with HACS
 
 1. Select **Add to Home Assistant** above, confirm your instance and open HEEM in HACS or Marketplace. If the link is unavailable, open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
-2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.8**.
+2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.9**.
 3. Check **Settings → Dashboards → ⋮ → Resources**. If the HEEM module is missing, add `/hacsfiles/ha-heem/ha-heem.js` as a JavaScript module. Keep an existing HACS version parameter. Use only one copy of the resource.
 4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Settings** as an administrator. Keep the existing dashboard.
 5. For a new installation, open **Settings → Dashboards → Add dashboard** and choose **HEEM** under community dashboards when available. Create the dashboard, open it, then use **⋯ → Settings**.
 
-**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.8/dist/ha-heem.js) as /config/www/ha-heem-rc8.js and switch the existing module to /local/ha-heem-rc8.js?v=2.0.0-rc.8. Keep only one HEEM resource active.
+**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.9/dist/ha-heem.js) as /config/www/ha-heem-rc9.js and switch the existing module to /local/ha-heem-rc9.js?v=2.0.0-rc.9. Keep only one HEEM resource active.
 
 ## Rooms and collection dates
 
@@ -236,7 +246,7 @@ strategy:
 
 | Setting | Behavior |
 | --- | --- |
-| `default_theme` | `hybrid`, `classic` or `liquid`. A saved choice takes priority. |
+| `default_theme` | `bubble`, `hybrid`, `classic` or `liquid`. A saved choice takes priority. |
 | `appearance` | `auto`, `day`, `dusk` or `night`. Auto uses sun elevation, a clock fallback and a weather tint. |
 | `discover` | Adds supported visible devices by area, using the entity assignment before the device assignment. Select false for manual rooms only. |
 | `exclude` | List of entity IDs to omit, including explicit mappings. |

@@ -600,5 +600,35 @@ const hass = {
   tracker.states['sensor.distance'].state='unavailable';
   assert.equal(premium.serviceDistance(serviceCar,tracker),null);
 
+  const bubbleRoom={name:'Room & <test>',floor:'1. Floor',entities:{'light.a':'Lamp','cover.shade':'Blind','binary_sensor.window':'Window','media_player.tv':'TV'}};
+  const bh={states:{...lightStates,'cover.shade':{state:'open',attributes:{device_class:'blind'}},'binary_sensor.window':{state:'on',attributes:{device_class:'window'}},'media_player.tv':{state:'playing',attributes:{}}},config:{unit_system:{temperature:'°C'}}};
+  const bp=Object.assign(Object.create(panel.prototype),{page:'rooms',c:{},lang:'en',h:bh,shell:{dataset:{style:'bubble'}},m:{rooms:[bubbleRoom],names:bubbleRoom.entities,openings:['binary_sensor.window'],alarms:[],doors:[],lights:['light.a'],calendars:{},climate:[]},pending:new Set()});
+  const grid=bp.floorCards();
+  assert.match(grid,/bubbleRoom:0/);
+  assert.match(grid,/Room &amp; &lt;test&gt;/);
+  assert.doesNotMatch(grid,/countBar compact/);
+  for(const key of ['lit','open','alert','media'])assert.ok(grid.includes('data-room-state="'+key+'"'),key);
+  assert.match(bp.body(),/count:home:lights/);
+  assert.match(bp.summary(),/count:home:covers/);
+  assert.match(bp.bubbleSheetContent(0),/go:r0/);
+  assert.match(bp.bubbleSheetContent(0),/toggle:light.a/);
+  bp.c.counts_grid=true;
+  assert.match(bp.floorCards(),/countBar compact/);
+  bp.c.counts_home=false;
+  assert.doesNotMatch(bp.body(),/count:home:/);
+  bp.c.bubble_sheets=false;
+  bp.go=k=>bp.page=k;
+  bp.openBubbleRoom(0);
+  assert.equal(bp.page,'r0');
+  bp.shell.dataset.style='classic';
+  assert.match(bp.floorCards(),/go:r0/);
+  assert.doesNotMatch(bp.floorCards(),/bubbleRoom:/);
+  bp.shell.dataset.style='bubble';
+  bp.bubbleRoom=bubbleRoom;
+  bp.dialog={open:true,classList:{contains:()=>true},close(){this.open=false}};
+  bp.m.rooms=[];
+  bp.refreshBubbleRoom();
+  assert.equal(bp.dialog.open,false);
+
   console.log('HEEM checks passed');
 })().catch(err=>{console.error(err);process.exitCode=1});

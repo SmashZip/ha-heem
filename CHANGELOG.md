@@ -1,5 +1,15 @@
 # HEEM changelog
 
+## v2.0.0-rc.9 · HEEM Bubble
+
+Choose **⋯ → Design → HEEM Bubble** for this browser, or set **Settings → Design & language → Default theme** and save. Choose **Classic** in the same list to return to full-page rooms. Hybrid and Liquid Glass remain available. Existing themes are preserved on installation. Device-specific day and night schedules take precedence. Set both to Current for manual switching.
+
+- Open Rooms for a floor-by-floor view. Active lights use yellow, blinds blue, media purple and alerts coral. Custom shortcut colors take priority.
+- Tap a summary to see matching devices. Choose the categories under Settings → Summaries. Counts with missing readings use an asterisk or dash.
+- Tap the room name to open a live sheet. Close it with ×, Escape or a downward swipe on the handle. Expand it for the complete room including custom cards. Rooms with only custom cards open directly. Disable Bubble room pop-ups in Design & language if preferred.
+- Under Settings → Rooms, choose a room and edit shortcuts. Drag to reorder, set tap, double-tap and hold actions, and choose icons, sizes or colors. Each page shares its width among one to four controls. Swipe for the next four.
+- Set wallpaper, opacity and motion in Design & language. Enhanced Glass remains optional and off by default. Review calendar days, pinned waste types and suggestion rules to control when reminders appear.
+
 ## v2.0.0-rc.8
 
 Garage shows fuel and charge gauges. Set service dates or mileage reminders with an odometer in the same units. In Settings → Energy, select grid, solar and household power sensors and check the grid sign convention. Climate offers temperature adjustments for active single-target thermostats within their supported limits and increments.

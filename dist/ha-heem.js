@@ -52,7 +52,7 @@ not liable for losses or damages arising from its use.
 
 Project: https://github.com/SmashZip/ha-heem
 */
-/* HEEM 2.0.0-rc.8 | Home Assistant dashboard strategy + responsive panel
+/* HEEM 2.0.0-rc.9 | Home Assistant dashboard strategy + responsive panel
  * Standalone ES module. All household configuration comes from Lovelace.
  */
 const CSS = `:host{display:block;width:100%;height:var(--zh-height,100dvh);container-type:inline-size;isolation:isolate;text-align:left}
@@ -540,6 +540,80 @@ nav.glass button span{max-width:100%;overflow:hidden;white-space:nowrap;text-ove
 .fuelGauge button b{font-size:1.55em;max-width:none;letter-spacing:-.04em}
 .fuelGauge progress{width:100%;height:13px;accent-color:#74d7ad}
 
+/* Bubble uses the same controls and event delegation as Classic. */
+.shell[data-style=bubble]{--mat:var(--bubble);--edge:inset 0 1px 0 #ffffff17,0 3px 8px #0002;--ink:#f4f4f5;--space:9px}
+.shell[data-style=bubble] .sky{background-color:#101011;background-position:center}
+.shell[data-style=bubble]:not(.hasWallpaper) .sky{background-image:none;filter:none}
+.shell[data-style=bubble] .sky:after{background:transparent}
+.shell[data-style=bubble].hasWallpaper .sky:after{background:#08090b80}
+.shell[data-style=bubble] :is(nav.glass,aside.glass,dialog:not(.full)){background:#202022f7;box-shadow:var(--edge)}
+.shell[data-style=bubble] :is(nav,aside) button[aria-current]{background:#ffffff16;color:#79beff}
+.shell[data-style=bubble] :is(header .glass,.countBar .countChip,.tile:not(.on,.warn),.people .tile,.summary button){background:var(--bubble);box-shadow:var(--edge);border:0}
+.shell[data-style=bubble] .people .tile{border-radius:50px}
+.shell[data-style=bubble] .floor{gap:14px;font-weight:680;letter-spacing:-.02em;margin:19px 9px 13px;color:#eee}
+.shell[data-style=bubble] .floor:after{height:5px;background:#ffffff15}
+.shell[data-style=bubble] .roomgrid .roomcard{border-radius:var(--bubbleRound);padding:9px;gap:calc(21px * var(--density));box-shadow:inset 0 1px 0 #ffffff1a,inset 0 0 0 1px #ffffff06,0 3px 9px #0002}
+.shell[data-style=bubble]:not(.enhanced-glass) .roomgrid .roomcard:not(.photo){background-color:var(--bubble)}
+.shell[data-style=bubble]:not(.enhanced-glass,.glowRooms) .roomgrid .roomcard:not(.photo){background-image:none}
+.shell[data-style=bubble] .roomhead{gap:9px;letter-spacing:-.01em;line-height:1.28}
+.shell[data-style=bubble] .roomhead i{width:42px;height:42px;background:#0004;color:var(--bubbleIcon,#c7c7cb);box-shadow:none}
+.shell[data-style=bubble] .roomhead b{display:block;font-weight:650}
+.shell[data-style=bubble] .roomhead small{display:block;color:#b8b8bd;margin-top:3px;font-size:.88em;line-height:1.25;white-space:normal}
+.shell[data-style=bubble] .controls{gap:7px}
+.shell[data-style=bubble] .rc:not(.sliding){box-shadow:inset 0 1px 0 #ffffff0b}
+.shell[data-style=bubble] .rc:not([data-room-state]){background:#0004;color:#dedee1}
+.shell[data-style=bubble] .rc[data-room-state]:not([data-tinted]){background:#14775f;color:white}
+.shell[data-style=bubble] .rc:is([data-room-state=open],[data-room-state=cooling]):not([data-tinted]){background:#076cba}
+.shell[data-style=bubble] .rc[data-room-state=media]:not([data-tinted]){background:#7151af}
+.shell[data-style=bubble] .rc[data-room-state=alert]:not([data-tinted]){color:#ff948b;background:#392729}
+.shell[data-style=bubble] .rc[data-room-state=lit]:not([data-tinted]){color:#ffdb45;background:#342e20}
+.shell[data-style=bubble] .rc:is([data-room-state=moving],[data-room-state=heating]):not([data-tinted]){background:#994612}
+.shell[data-style=bubble] .countBar{margin:11px 0 14px;gap:7px}
+.shell[data-style=bubble] .countBar.compact{margin:0}
+.shell[data-style=bubble] .countBar:not(.compact) .countChip{justify-content:center;flex:1 0 auto;min-height:44px;font-size:.91em;padding:8px 13px}
+.shell[data-style=bubble] [data-do$=":contacts"] ha-icon{color:#ff948b}
+.shell[data-style=bubble] [data-do$=":lights"] ha-icon{color:#ffdb45}
+.shell[data-style=bubble] .roomcard:has(.compact){gap:9px}
+.shell[data-style=bubble][data-spacing=compact] .roomcard{gap:10px;padding:7px}
+.shell[data-style=bubble][data-spacing=wide] .roomcard{gap:25px;padding:11px}
+@container(max-width:600px){
+ .shell[data-style=bubble] main{padding-inline:clamp(7px,2.1cqw,12px)}
+ .shell[data-style=bubble] .roomgrid .roomcard{padding:7px}
+ .shell[data-style=bubble] .roomhead{font-size:clamp(13px,3.55cqw,16px);gap:8px}
+ .shell[data-style=bubble] .controls{gap:clamp(4px,1.7cqw,8px)}
+ .shell[data-style=bubble] .shortcutPages[data-size=standard] .rc:not([data-caption]){min-height:clamp(34px,9.5cqw,46px)}
+ .shell[data-style=bubble].largeTouch .shortcutPages[data-size=standard] .rc{min-height:50px}
+ .shell[data-style=bubble] .floor{font-size:17px}
+}
+@container(max-width:365px){
+ .shell[data-style=bubble] .roomhead i{width:32px;height:32px}
+ .shell[data-style=bubble] .controls{gap:4px}
+}
+dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:100%;border-radius:29px 29px 0 0;max-height:min(85dvh,var(--zh-height));overscroll-behavior:contain;background:#19191b}
+.bubbleSheet article{padding:0 16px calc(22px + env(safe-area-inset-bottom,0px))}
+.bubbleSheet .grip{height:28px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.bubbleSheet .grip:before{content:'';width:42px;height:5px;border-radius:4px;background:#ffffff42}
+.bubbleSheet .roomTitle{flex:1;min-width:0;overflow-wrap:anywhere}
+.bubbleSheet .roomTitle small{color:#bdbdc2;display:block;margin-top:3px}
+.bubbleSheet .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
+.bubbleSheet .tile{border-radius:23px}
+.bubbleSheet .tile:not(.on,.warn){background:#ffffff0c!important}
+.bubbleSheet .tile[data-room-state] i{color:var(--lit-icon,#ffdb45)}
+.bubbleSheet .tile[data-room-state=lit] i{color:#493505}
+.shell .themeOptions{display:grid;grid-template-columns:1fr 1fr}
+@keyframes heemRise{from{transform:translateY(60%);opacity:.2}}
+@media(prefers-reduced-motion:no-preference){
+ .shell:not([data-motion=off]) .bubbleSheet[open]{animation:heemRise .23s cubic-bezier(.15,.72,.3,1)}
+ .shell[data-style=bubble]:not([data-motion=off]) :is(.rc,.roomhead,.countChip){transition:background-color .19s,color .19s,transform .15s}
+ .shell[data-style=bubble] :is(.rc:not(.sliding),.roomhead,.countChip):active{transform:scale(.96)}
+}
+.shell[data-style=bubble] .roomhead b{white-space:normal}
+.shell[data-style=bubble] .roomhead small{overflow-wrap:anywhere}
+.shell[data-style=bubble] .floor ha-icon{color:#e5e5e8}
+@media(prefers-reduced-motion:reduce){
+ .shell[data-style=bubble] :is(button,.rc,.roomhead,.countChip){transition:none!important;animation:none!important}
+}
+
 `;
 const list = o => Object.keys(o || {});
 const unique = a => [...new Set(a)];
@@ -553,7 +627,7 @@ const button = (action,body,cls='',attrs='') => `<button type="button" class="${
 const mainNav = {home:['HEEM','home'],rooms:['Räume','sofa'],waste:['Kalender','calendar-month-outline'],more:['Mehr','dots-horizontal']};
 const secondaryNav={cams:['Kameras','video-outline'],tech:['Technik','cog-outline']};
 const extra = {...secondaryNav,energy2:['Energie','lightning-bolt'],weather2:['Wetter','weather-partly-cloudy'],garage2:['Garage','garage'],people:['Personen','account-multiple-outline'],calendar:['Kalender','calendar-month-outline'],lights:['Licht','lightbulb-outline'],climate:['Klima','thermometer'],security:['Sicherheit','shield-outline']};
-const themes = {classic:'Classic',hybrid:'Hybrid',liquid:'Liquid Glass'};
+const themes = {bubble:'HEEM Bubble',classic:'Classic',hybrid:'Hybrid',liquid:'Liquid Glass'};
 const modes = {auto:'Automatisch',day:'Hell',dusk:'Abend',night:'Dunkel'};
 const classes = {temperature:'thermometer',humidity:'water-percent',battery:'battery-medium',door:'door',window:'window-closed-variant',garage_door:'garage-variant',smoke:'smoke-detector-outline',motion:'motion-sensor',presence:'account-outline',power:'flash-outline',energy:'lightning-bolt-outline',occupancy:'account-outline',moisture:'water-alert-outline'};
 const glyph = {lawn_mower:'robot-mower',light:'lightbulb-outline',climate:'thermometer',binary_sensor:'radiobox-marked',sensor:'chart-line',switch:'power-socket-eu',media_player:'speaker',cover:'blinds-horizontal',person:'account-outline',calendar:'calendar-month-outline',camera:'video-outline',fan:'fan',vacuum:'robot-vacuum',lock:'lock-outline',weather:'weather-partly-cloudy'};
@@ -1826,7 +1900,7 @@ class HeemEditor extends HTMLElement {
   countsEditor(){
     const f=this.field.bind(this),c=this.c;
     return f('counts_home','Startseite',c.counts_home!==false)+f('counts_room','Raumansicht',c.counts_room!==false)+
-      f('counts_grid','Raumkarten',c.counts_grid!==false)+f('counts_zero','Nullwerte anzeigen',!!c.counts_zero)+
+      f('counts_grid','Raumkarten',c.counts_grid??(c.default_theme!=='bubble'))+f('counts_zero','Nullwerte anzeigen',!!c.counts_zero)+
       '<h3>Geräte</h3>'+list(summaryKinds).map(k=>f('count_'+k,summaryKinds[k][0],countKeys(c).includes(k))).join('');
   }
   visualAction(op,v){
@@ -1942,7 +2016,9 @@ class HeemEditor extends HTMLElement {
       ];
       return `<p>HEEM · ${step+1} / 3</p>${run[step]()}<div class="line">${step?button('wizardPrev','Zurück','add'):''}${button('wizardNext',step===2?'Fertig':'Weiter','add')}</div>`;
     }
-    if(p==='design2')return f('language','Sprache',langOf(c,this.h),languageNames)+f('sheets','Gerätesteuerung',c.sheets!==false)+
+    if(p==='design2')return f('default_theme','Standarddesign',c.default_theme||'hybrid',themes)+
+      f('bubble_sheets',({de:'Bubble · Raum-Pop-ups',fr:'Bubble · Fiches des pièces',lb:'Bubble · Raumfënsteren'})[this.lang]||'Bubble · Room pop-ups',c.bubble_sheets!==false)+
+      f('language','Sprache',langOf(c,this.h),languageNames)+f('sheets','Gerätesteuerung',c.sheets!==false)+
       f('spacing','Spacing',c.spacing||'standard',{standard:'Comfortable',compact:'Compact',wide:'Spacious'})+
       f('animation','Motion',c.animation||'standard',{standard:'Standard',off:'Off',soft:'Subtle',full:'Expressive'})+
       f('weather_fx','Animated weather',!!c.weather_fx)+f('room_glow','Active room gradients',!!c.room_glow)+
@@ -2138,7 +2214,7 @@ class HeemEditor extends HTMLElement {
       if(this.step===3){this.step=0;c.onboarded=true;this.page='index';this.changed()}
       this.render(true);return true;
     }
-    if(op==='resetDesign')for(const k of ['opacity','accent','radius','gap','scale','wallpaper','enhanced_glass','blur','animation','spacing','room_glow','weather_fx'])delete c[k];
+    if(op==='resetDesign')for(const k of ['bubble_sheets','opacity','accent','radius','gap','scale','wallpaper','enhanced_glass','blur','animation','spacing','room_glow','weather_fx'])delete c[k];
     else if(op==='newCar'){(c.vehicles??=[]).push({name:(this.lang==='en'?'Car ':'Auto ')+((c.vehicles?.length||0)+1)})}
     else if(op==='delCar')c.vehicles.splice(i,1);
     else if(op==='cardUp'||op==='cardDown'){
@@ -2346,7 +2422,7 @@ class HeemEditor extends HTMLElement {
       }else if(value===''&&!/^dock[0-4]$/.test(k))delete c[k];else c[k]=value;
     }else return;
     this.changed();
-    if(k?.startsWith('auto_')||k==='language')this.render();
+    if(k?.startsWith('auto_')||k==='language'||k==='default_theme')this.render();
   }
   storeItems(reorder=true){
     const p=this.page,c=this.c,ids=this.items.map(([id])=>id);
@@ -2509,7 +2585,7 @@ class HeemPanel extends HTMLElement {
     this.modernEvents();
     this.liveEvents();this.sheetEvents();this.touchWall();
     this.dialog.addEventListener('click',e=>{if(e.target===this.dialog&&!this.q('heem-strategy-editor'))this.dialog.close()});
-    this.dialog.addEventListener('close',()=>{if(!this.dialog.open){this.bulkChoice=null;this.dialog.innerHTML='';this.fullCard=null;this.deviceId=null}});
+    this.dialog.addEventListener('close',()=>{if(!this.dialog.open){this.bulkChoice=null;this.dialog.innerHTML='';this.fullCard=null;this.deviceId=null;this.bubbleRoom=null}});
     root.addEventListener('click',e=>{
       const b=e.target.closest('button[data-do]'); if(!b)return;
       if(this.held===b && e.detail!==0){this.held=null;return}
@@ -2800,6 +2876,9 @@ class HeemPanel extends HTMLElement {
     const room=/^r\d+$/.test(this.page)?this.m.rooms[Number(this.page.slice(1))]:null;
     if(room?.tint)s.style.setProperty('--gold',safeTint(room.tint));
     const image=knownImage(room?.image)||knownImage(c.wallpaper),sky=this.q('.sky');
+    s.classList.toggle('hasWallpaper',!!image);
+    s.style.setProperty('--bubble','rgba(39,39,41,'+bound(c.opacity??(image?86:100),10,100)/100+')');
+    s.style.setProperty('--bubbleRound',bound(c.radius??28,4,36)+'px');
     if(image!==this.currentImage){
       sky.style.backgroundImage=image?'url("'+image+'")':'';
       sky.style.backgroundSize=image?'cover':'';
@@ -3422,6 +3501,7 @@ class HeemPanel extends HTMLElement {
   }
   async act(action){
     const [op,v,arg]=action.split(':');
+    if(op==='bubbleRoom'&&/^\d+$/.test(v))return this.openBubbleRoom(+v);
     if(op==='adjustZone'&&this.page==='climate'&&this.m.climate.includes(v)&&domain(v)==='climate'){
       const temperature=temperatureStep(this.h.states[v],Number(arg));
       if(temperature!==null)await this.send(v,'set_temperature',{temperature});
@@ -3476,7 +3556,7 @@ class HeemPanel extends HTMLElement {
       return;
     }
     if(op==='theme'||op==='mode'){
-      this[op]=v;this.save();this.menu();this.dialog.querySelector(`[data-do="${action}"]`)?.focus();return;
+      this[op]=v;this.save();this.paint();this.menu();this.dialog.querySelector(`[data-do="${action}"]`)?.focus();return;
     }
     if(op==='toggle'&&domain(v)==='light'&&this.m.lights.includes(v)){
       const state=this.h.states[v]?.state;
@@ -3499,7 +3579,7 @@ class HeemPanel extends HTMLElement {
     translateUI(this.dialog,this.lang);if(!this.dialog.open)this.dialog.showModal();
   }
   menu(){
-    const choices=(map,k)=>`<div class="choices">${list(map).map(t=>button(k+':'+t,esc(map[t]),'',`aria-pressed="${t===this[k]}"`)).join('')}</div>`;
+    const choices=(map,k)=>`<div class="choices${k==='theme'?' themeOptions':''}">${list(map).map(t=>button(k+':'+t,esc(map[t]),'',`aria-pressed="${t===this[k]}"`)).join('')}</div>`;
     this.show(`<div class="row"><h2>Darstellung</h2>${button('close',ic('close'),'round','aria-label="Schließen"')}</div>
     <h3>Design</h3>${choices(themes,'theme')}<h3>Hintergrund</h3>${choices(modes,'mode')}
     <p>Automatisch folgt dem Sonnenstand und Wetter. Die Auswahl gilt für diesen Browser.</p>
@@ -3528,7 +3608,11 @@ class HeemPanel extends HTMLElement {
       editor.onSave=async config=>{
         this.backup(base.strategy);await writeDashboard(this.h,path,base,config);
         dialog.close();
+        const themeChanged=config.default_theme!==this.c.default_theme;
         this.setConfig({settings:config,model:generateModel(config,this.h)});
+        if(themeChanged&&Object.hasOwn(themes,config.default_theme)){
+          this.theme=config.default_theme;this.save();this.paint();
+        }
         this.q('main').scrollTop=0;this.toast('Einstellungen gespeichert');
       };
       editor.hass=this.h;editor.setConfig(base.strategy);
@@ -3654,12 +3738,12 @@ class HeemPanel extends HTMLElement {
       return label+' · '+Math.round(pos)+' %';
     return label;
   }
-  tile(id,name){
+  tile(id,name,inSheet=false){
     const s=this.h.states[id],d=domain(id),a=s?.attributes||{},on=s?.state==='on';
     const active=d==='light'&&on,alert=on&&(this.m.openings.includes(id)||this.m.alarms.includes(id));
     const sym=active?'lightbulb':d==='light'?glyph.light:this.m.openings.includes(id)?(id.includes('garag')?'garage-variant':classes[a.device_class]||'door'):a.icon||classes[a.device_class]||glyph[d]||'circle-outline';
     const label=name||this.m.names[id]||a.friendly_name||id;
-    const inRoom=/^r\d+$/.test(this.page),status=inRoom?this.roomStatus(id):'';
+    const inRoom=inSheet||/^r\d+$/.test(this.page),status=inRoom?this.roomStatus(id):'';
     const dim=this.dimmable(id),desc=dim?this.percent(id)+' %':inRoom?this.roomDescription(id):this.describe(id);
     const date=d==='calendar' && a.start_time?new Date(String(a.start_time).replace(' ','T').replace(/^(\d{4}-\d{2}-\d{2})$/,'$1T00:00:00')):null;
     const when=date&&!isNaN(date)?date.toLocaleDateString(this.lang||'de',{day:'numeric',month:'short',weekday:'short'})+' · ':'';
@@ -3686,14 +3770,16 @@ class HeemPanel extends HTMLElement {
     return countsFor(ids,this.h,this.m,this.c);
   }
   countBar(scope,compact=false,inHome=false){
-    if(compact?this.c.counts_grid===false:inHome?this.c.counts_home===false:scope!=='home'&&this.c.counts_room===false)return '';
+    if(compact?!(this.c.counts_grid??!this.bubble):inHome?this.c.counts_home===false:scope!=='home'&&this.c.counts_room===false)return '';
     const counts=this.countGroups(scope);
-    const entries=countKeys(this.c).filter(k=>!(inHome&&k==='lights')&&counts[k].total&&(this.c.counts_zero||counts[k].ids.length||counts[k].missing));
+    const entries=countKeys(this.c).filter(k=>!(inHome&&!this.bubble&&k==='lights')&&counts[k].total&&(this.c.counts_zero||counts[k].ids.length||counts[k].missing));
     if(!entries.length)return '';
     const chips=entries.map(k=>{
       const g=counts[k],label=countLabel(k,g,this.lang);
-      const short=g.missing===g.total?'—':g.ids.length+(g.missing?' *':'');
-      return button('count:'+scope+':'+k,ic(summaryKinds[k][1])+esc(compact?short:label),'countChip',`style="--count:${countColors[list(summaryKinds).indexOf(k)]}" data-raw aria-label="${esc(label)}" title="${esc(label)}"${!g.ids.length?' disabled':''}`);
+      const verb=({de:['an','offen'],fr:['allumé','ouvert'],lb:['un','op']})[this.lang]||['on','open'];
+      const mini=this.bubble&&!compact&&['lights','covers','contacts'].includes(k)&&this.lang!=='fr';
+      const short=g.missing===g.total?'—':g.ids.length+(mini?' '+verb[k==='lights'?0:1]:'')+(g.missing?' *':'');
+      return button('count:'+scope+':'+k,ic(this.bubble&&k==='contacts'?'window-closed-variant':summaryKinds[k][1])+esc(compact||mini?short:label),'countChip',`style="--count:${countColors[list(summaryKinds).indexOf(k)]}" data-raw aria-label="${esc(label)}" title="${esc(label)}"${!g.ids.length?' disabled':''}`);
     });
     return `<div class="countBar${compact?' compact':''}">${chips.join('')}</div>`;
   }
@@ -3729,6 +3815,10 @@ class HeemPanel extends HTMLElement {
     const sensors=[...contacts,...m.alarms],missing=sensors.filter(id=>!valid(s[id])).length;
     const status=this.h.connected===false?'Offline':alert?'Alarm':open?open+' offen':missing?missing+' unklar':contacts.length?'Alles zu':m.alarms.length?'Normal':'—';
     const lightStatus=this.c.counts_home!==false&&countKeys(this.c).includes('lights')&&count?countLabel('lights',group,this.lang):m.lights.some(id=>valid(s[id]))?count+' an'+(m.lights.some(id=>!valid(s[id]))?' *':''):'—';
+    if(this.bubble&&this.c.counts_home!==false){
+      const chips=this.countBar('home',false,true);
+      if(chips)return chips+(alert||missing?button('go:security',ic('alert-circle-outline')+(alert?'Alarm · Sensoren prüfen':missing+' Sicherheitsstatus unbekannt'),'banner'):'');
+    }
     return `<section class="summary">${[['lights',lightStatus],['climate',this.temp(m.climate)],['security',status]].map(([k,t])=>button('go:'+k,ic(k==='climate'&&heating?'radiator':extra[k][1])+`<span><b>${k==='climate'&&heating?'Heizung':extra[k][0]}</b><small>${esc(t)}</small></span>`,k)).join('')}</section>`+
     this.countBar('home',false,true)+(alert||missing?button('go:security',ic('alert-circle-outline')+(alert?'Alarm · Sensoren prüfen':missing+' Sicherheitsstatus unbekannt'),'banner'):'');
   }
@@ -3780,6 +3870,41 @@ class HeemPanel extends HTMLElement {
     return button(dest?'go:'+opt.tap:(toggle?'toggle:':'info:')+id,ic(sym)+caption+(dim?'<span class="track"></span><small></small>':''),
       'rc'+(!valid(s)?' dim':''),attrs+style+(caption?' data-caption':'')+(status?` data-room-state="${status}"`:''));
   }
+  get bubble(){return this.shell?.dataset?.style==='bubble'}
+  bubbleSheetContent(i){
+    const room=this.m.rooms[i];
+    const expand=button('go:r'+i,ic('arrow-expand'),'round','aria-label="'+esc(translateText('Vollbild',this.lang))+'"');
+    const close=button('close',ic('close'),'round','aria-label="'+esc(translateText('Schließen',this.lang))+'"');
+    return '<div class="grip" aria-hidden="true"></div><div class="row"><div class="roomTitle"><h2 data-raw>'+esc(room.name)+'</h2><small>'+esc(this.roomReading(room))+'</small></div>'+expand+close+'</div>'+
+      this.countBar('r'+i)+'<div class="grid">'+list(room.entities).map(id=>this.tile(id,room.entities[id],true)).join('')+'</div>';
+  }
+  openBubbleRoom(i){
+    const room=this.m.rooms[i];
+    if(!room)return;
+    if(!this.bubble||this.c.bubble_sheets===false||!list(room.entities).length)return this.go('r'+i);
+    this.bubbleRoom=room;
+    this.show(this.bubbleSheetContent(i),'bubbleSheet');
+    this.dialog.setAttribute('aria-label',room.name);
+    this.dialog.scrollTop=0;
+    const grip=this.dialog.querySelector('.grip');
+    let start=null;
+    grip.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      grip.setPointerCapture(e.pointerId);start=e.clientY;
+    };
+    grip.onpointerup=e=>{
+      if(start!=null&&e.clientY-start>60)this.dialog.close();
+      start=null;
+    };
+    grip.onpointercancel=()=>{start=null};
+  }
+  refreshBubbleRoom(){
+    if(!this.dialog.open||!this.dialog.classList.contains('bubbleSheet'))return;
+    const i=this.m.rooms.indexOf(this.bubbleRoom);
+    if(i<0||!this.bubble)return this.dialog.close();
+    this.sync(this.dialog.firstElementChild,this.bubbleSheetContent(i));
+    translateUI(this.dialog,this.lang);
+  }
   floorCards(){
     const floors=new Map();
     this.m.rooms.forEach((r,i)=>{
@@ -3789,12 +3914,12 @@ class HeemPanel extends HTMLElement {
       const glyph=floor?.icon||(/außen|aussen|outdoor/i.test(name)?'home-floor-a':Number.isInteger(level)&&level>=-2&&level<=3?'home-floor-'+(level<0?'negative-':'')+Math.abs(level):'home-outline');
       if(!floors.has(name))floors.set(name,{glyph,cards:[],level:Number.isFinite(level)?level:-100});
       const ids=roomControls(r,this.h);
-      const head=button('go:r'+i,`<i>${ic(r.icon||'home-outline')}</i><span><b data-raw>${esc(r.name)}</b><small>${esc(this.roomReading(r))}</small></span>`,'roomhead');
+      const head=button((this.bubble?'bubbleRoom:':'go:r')+i,`<i>${ic(r.icon||'home-outline')}</i><span><b data-raw>${esc(r.name)}</b><small>${esc(this.roomReading(r))}</small></span>`,'roomhead');
       const controls=ids.length?'<div class="shortcutPages" data-shape="'+esc(r.shape||'round')+'" data-size="'+esc(r.button_size||'standard')+'">'+
         [ids.slice(0,4),ids.slice(4)].filter(a=>a.length).map(a=>'<div class="controls">'+a.map(id=>this.quickControl(r,id)).join('')+'</div>').join('')+'</div>':'';
       const photo=knownImage(r.image);
       const lit=list(r.entities).some(id=>active(this.h.states[id]));
-      const style=` data-active="${lit}" style="--room:${safeTint(r.tint||this.c.accent||'#ffca87')};${photo?'background-image:linear-gradient(#08102566,#0b1425b3),url(&quot;'+esc(photo)+'&quot;)!important':''}"`;
+      const style=` data-active="${lit}" style="${r.tint?'--bubbleIcon:'+safeTint(r.tint)+';':''}--room:${safeTint(r.tint||this.c.accent||'#ffca87')};${photo?'background-image:linear-gradient(#08102566,#0b1425b3),url(&quot;'+esc(photo)+'&quot;)!important':''}"`;
       floors.get(name).cards.push(`<section class="glass roomcard${photo?' photo':''}"${style}>${head}${this.countBar('r'+i,true)}${controls}</section>`);
     });
     if(!floors.size)return '<p class="first">Noch keine Räume eingerichtet.</p>';
@@ -3965,7 +4090,12 @@ class HeemPanel extends HTMLElement {
       const welcome=this.h.user?.is_admin&&!this.c.onboarded&&!this.c.rooms?.length&&!list(this.c.favorites).length?button('config:wizard',ic('creation')+'Einrichtung','setup'):'';
       return welcome+this.renderHome(render);
     }
-    if(p==='rooms')return this.reminders()+this.floorCards();
+    if(p==='rooms'){
+      const warn=this.bubble&&m.alarms.some(id=>s[id]?.state==='on');
+      return (this.bubble?this.countBar('home',false,true):'')+
+        (warn?button('go:security',ic('alert-circle-outline')+'Alarm · Sensoren prüfen','banner'):'')+
+        this.reminders()+this.floorCards();
+    }
     if(/^r\d+$/.test(p)){
       const r=rooms[Number(p.slice(1))],ids=list(r.entities);
       const stats=this.countBar(p);
@@ -4062,6 +4192,7 @@ class HeemPanel extends HTMLElement {
     this.sync(this.q('header'),back+`<h1 tabindex="-1">${esc(title)}</h1>`+(p==='home'?this.weather():'')+button('spot',ic('magnify'),'glass round','aria-label="Search"')+button('menu',ic('dots-horizontal'),'glass round','aria-label="Darstellung und mehr"'));
     this.sync(this.q('.content'),(this.h.connected===false?'<p class="banner">Offline · Letzte bekannte Werte</p>':'')+this.body());
     for(const node of ['main','nav','aside'])translateUI(this.q(node),this.lang);
+    this.refreshBubbleRoom();
     this.mount();
   }
 }

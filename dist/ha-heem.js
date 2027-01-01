@@ -52,7 +52,7 @@ not liable for losses or damages arising from its use.
 
 Project: https://github.com/SmashZip/ha-heem
 */
-/* HEEM 2.0.0-rc.9 | Home Assistant dashboard strategy + responsive panel
+/* HEEM 2.0.0-rc.10 | Home Assistant dashboard strategy + responsive panel
  * Standalone ES module. All household configuration comes from Lovelace.
  */
 const CSS = `:host{display:block;width:100%;height:var(--zh-height,100dvh);container-type:inline-size;isolation:isolate;text-align:left}
@@ -164,8 +164,6 @@ dialog.full{width:min(97vw,125dvh);max-height:98dvh}
   h1{font-size:clamp(29px,8.4cqw,39px)}h2{font-size:clamp(22px,6.2cqw,28px);margin-top:32px}
   .tile,.room{padding:10px;gap:8px;min-height:68px}.tile i{width:2.15em;height:2.15em}
   .feeds{grid-template-columns:1fr;gap:15px}.feed{border-radius:20px}
-  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * var(--pad));padding:1px var(--pad);scroll-padding-left:var(--pad);scrollbar-width:none}
-  .rail .feed{flex:0 0 94%;scroll-snap-align:start}
   main{scroll-padding-bottom:105px;mask-image:linear-gradient(black calc(100% - 104px),transparent calc(100% - 72px));-webkit-mask-image:linear-gradient(black calc(100% - 104px),transparent calc(100% - 72px))}
 }
 @container (max-width:370px){
@@ -614,6 +612,57 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
  .shell[data-style=bubble] :is(button,.rc,.roomhead,.countChip){transition:none!important;animation:none!important}
 }
 
+/* Keep sideways scrolling inside intentional controls, never on the dashboard. */
+:host{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+.shell,.shell>main,.shell .wrap,.content,.builder,.zone,.inside,.roomgrid,.roomcard,.native{min-width:0;max-width:100%}
+.shell>main,dialog.bubbleSheet{overflow-x:hidden;overscroll-behavior-x:none}
+.shell .wrap{overflow-x:clip}
+.shell :is(.native,.rail2,.vehicles,.countBar,.shortcutPages){overscroll-behavior-x:contain}
+.shell .native{overflow-x:auto}
+.shell :is(.tile,.roomhead,.rc,.grid,.floor,.summary button,.people>*,.controls){min-width:0}
+.shell :is(.floor,h2,.tile span){overflow-wrap:anywhere}
+.shell header,.shell .buttons,.shell .edithead{flex-wrap:wrap}
+.shell header h1{min-width:min(24%,100px)}
+.shell .floor:after{min-width:0}
+.shell[data-style=bubble] .countBar:not(.compact){flex-wrap:wrap;overflow-x:visible}
+.shell[data-style=bubble] .countBar:not(.compact) .countChip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.shell[data-style=bubble] .shortcutPages:has(.controls+.controls){flex-direction:column;overflow:visible;gap:6px;padding:0}
+.shell[data-style=bubble] .shortcutPages:has(.controls+.controls) .controls{flex:auto}
+.shell[data-style=bubble] .roomcard:has(.controls+.controls) .roomhead:after{display:none}
+.shell[data-style=bubble] .roomcard:has(.shortcutPages){align-self:stretch}
+.shell[data-style=bubble] .bubbleSheet{max-height:92dvh;background:#1c1c1d}
+.bubbleSheet .roomTitle{display:flex;align-items:center;gap:10px;border-radius:32px;background:#28282a;padding:7px 12px 7px 7px}
+.bubbleSheet .roomTitle h2{font-size:.98em;letter-spacing:-.02em;margin:0}
+.bubbleSheet .roomTitle i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#0004}
+.bubbleSheet .row .round{flex:none;width:44px;height:44px}
+.bubbleSheet .deviceError:empty{display:none}
+.shell[data-style=bubble] .category .floor{margin:20px 10px 13px;gap:18px;font-size:clamp(16px,4cqw,20px)}
+.shell[data-style=bubble] .category .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+.shell[data-style=bubble] .category .tile,.shell[data-style=bubble] .categoryRow{border-radius:29px;min-height:56px;background:#29292b!important;color:#eee;box-shadow:none;padding:7px 9px;gap:9px;letter-spacing:0;font-size:.94rem}
+.shell[data-style=bubble] .category .tile i{width:39px;height:39px;background:#1c1c1e;color:#b8b8ba}
+.shell[data-style=bubble] .category .tile ha-icon{--mdc-icon-size:21px}
+.shell[data-style=bubble] .category .tile small{color:#bababc;font-size:.86em}
+.shell[data-style=bubble] .category .tile[data-room-state] i{color:var(--lit-icon,#ffd269)}
+.shell[data-style=bubble] .category .tile[data-room-state=open] i{color:#2196ed}
+.shell[data-style=bubble] .category .tile[data-room-state=alert] i{color:#ff9288}
+.shell[data-style=bubble] .category .tile:before{display:none}
+.shell[data-style=bubble] .category .tile[data-room-state=lit]{background:linear-gradient(to right,#94561d var(--level,100%),#29292b var(--level,100%))!important}
+.shell[data-style=bubble] .category .tile[data-room-state=lit] :is(i,small){color:#ffd396}
+.category .tile[data-dim] .track{inset:0;height:100%;background:none;opacity:0}
+.categoryRow{display:flex;align-items:center;grid-column:1/-1;flex-wrap:wrap;min-width:0}
+.shell[data-style=bubble] .categoryRow .tile{flex:1 1 124px;padding:0;min-height:40px;background:transparent!important}
+.roomActions{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;margin-left:auto;max-width:100%;gap:1px}
+.roomActions.thermostat{background:#1b1b1c;border-radius:24px;font-size:.9em}
+.inlineCmd{width:40px;height:41px;border-radius:50%;justify-content:center}
+.inlineCmd ha-icon{--mdc-icon-size:21px}
+.inlineCmd:disabled{opacity:.36}
+.inlineCmd:active,.inlineCmd[data-do$=":media_play"]{background:#086bb7}
+@container(max-width:365px){.shell[data-style=bubble] .category .tile{gap:6px;font-size:.84rem;padding-inline:6px}.shell[data-style=bubble] .category .tile i{width:31px;height:31px}}
+@container(max-width:315px){.shell[data-style=bubble] :is(.category .grid,.roomgrid){grid-template-columns:minmax(0,1fr)}}
+.shell .feed{min-width:0;width:100%}
+.shell .feed .native{overflow:hidden}
+@container zone (max-width:610px){.inside .feeds{grid-template-columns:minmax(0,1fr)}}
+
 `;
 const list = o => Object.keys(o || {});
 const unique = a => [...new Set(a)];
@@ -891,7 +940,14 @@ function supports(h,id,action){
   return (valid(s)||(d==='scene'&&s?.state==='unknown'))&&h.connected!==false&&flag!==undefined&&(!flag||!!(s.attributes.supported_features&flag))&&(!h.services?.[d]||!!h.services[d][action]);
 }
 
-const translationRows=`Eigene Ansichten|Custom views|Vues personnalisées|Eegen Usiichten
+const translationRows=`Lichter|Lights|Lumières|Luuchten
+Media|Media|Médias|Medien
+Kälter|Decrease temperature|Baisser la température|Temperatur erof
+Wärmer|Increase temperature|Augmenter la température|Temperatur erop
+Ton einschalten|Unmute|Rétablir le son|Toun un
+Stummschalten|Mute|Couper le son|Toun aus
+Abspielen|Play|Lire|Ofspillen
+Eigene Ansichten|Custom views|Vues personnalisées|Eegen Usiichten
 Zusammenfassungen|Summaries|Résumés|Iwwersiichten
 Raumansicht|Inside rooms|Dans les pièces|An den Zëmmeren
 Nullwerte anzeigen|Show zero counts|Afficher les zéros|Nullwäerter weisen
@@ -1169,7 +1225,7 @@ Dashboard gewechselt. Bitte Einstellungen neu öffnen.|Dashboard changed. Reopen
 Dashboard konnte nicht geladen werden.|Could not load the dashboard.
 Datei zu groß|File too large
 Der Hinweis erscheint auf dem geöffneten Dashboard. Uhrzeit leer lassen zum Deaktivieren. Persönliche Pins haben Vorrang.|Reminders appear while the dashboard is open. Leave the time blank to turn them off. Personal pins take priority.
-Die ersten beiden Kameras erscheinen auf der Startseite.|The first two cameras appear on the home screen.
+Alle ausgewählten Kameras erscheinen auf der Startseite.|All selected cameras appear on the home screen.|Toutes les caméras sélectionnées apparaissent sur la page d’accueil.|All ausgewielte Kamerae ginn op der Startsäit gewisen.
 Die Übersicht mit Sicherheitswarnungen bleibt sichtbar. Leere Bereiche werden übersprungen.|The summary and security alerts stay visible. Empty sections are skipped.
 Diese Geräte bleiben in den Listen gespeichert, sind aber im gesamten Dashboard ausgeblendet.|These devices remain in your lists and are hidden throughout the dashboard.
 Dieses Dashboard verwendet keine HEEM-Strategie.|This dashboard does not use HEEM.
@@ -2374,7 +2430,7 @@ class HeemEditor extends HTMLElement {
         items=m[p].map(id=>[id,this.name(id)]);
       }else{
         if(p==='calendars')intro='<p>Kalender auswählen und die Vorschau auf der Startseite und unter Räume einstellen.</p>'+this.calendarFields()+button('types',ic('palette-outline')+'Abfallarten, Farben & Pins','add');
-        if(p==='cameras')intro=f('camera_view','Vorschau',c.camera_view||'auto',{auto:'Automatisch',live:'Live'})+'<p>Die ersten beiden Kameras erscheinen auf der Startseite.</p>';
+        if(p==='cameras')intro=f('camera_view','Vorschau',c.camera_view||'auto',{auto:'Automatisch',live:'Live'})+'<p>Alle ausgewählten Kameras erscheinen auf der Startseite.</p>';
         if(p==='technical')intro=this.single('history','Verlauf · 24 Stunden',['sensor'],'Kein Verlauf');
         if(p==='favorites')intro=button('auto','Automatische Favoriten verwenden','add');
         items=Object.entries(m[p]);
@@ -3501,6 +3557,10 @@ class HeemPanel extends HTMLElement {
   }
   async act(action){
     const [op,v,arg]=action.split(':');
+    if(op==='roomCmd'){
+      const error=this.q('.deviceError');if(error)error.textContent='';
+      return this.roomCommand(v,arg);
+    }
     if(op==='bubbleRoom'&&/^\d+$/.test(v))return this.openBubbleRoom(+v);
     if(op==='adjustZone'&&this.page==='climate'&&this.m.climate.includes(v)&&domain(v)==='climate'){
       const temperature=temperatureStep(this.h.states[v],Number(arg));
@@ -3838,10 +3898,10 @@ class HeemPanel extends HTMLElement {
     this.desired.set(key,config);
     return `<div class="native" data-slot="${esc(key)}"></div>`;
   }
-  cameras(home=false){
-    const ids=this.ordered('cameras').slice(0,home?2:undefined);
+  cameras(){
+    const ids=this.ordered('cameras');
     if(!ids.length)return '<p>Keine Kameras eingerichtet.</p>';
-    return `<div class="feeds ${home?'rail':''}">${ids.map(id=>{
+    return `<div class="feeds">${ids.map(id=>{
       const ok=valid(this.h.states[id]);
       const name=this.m.cameras[id];
       return `<div class="feed">${ok?this.slot(id,this.picture(id,this.c.camera_view==='live'?'live':'auto')):''}${button('camera:'+id,`<span>${ic(ok?'arrow-expand':'video-off-outline')}</span><b>${esc(name)}${ok?'':' · '+esc(this.describe(id))}</b>`,'overlay')}</div>`;
@@ -3861,7 +3921,7 @@ class HeemPanel extends HTMLElement {
     const status=this.roomStatus(id),active=s?.state==='on';
     const dest=Object.hasOwn(dockPages(this.c),opt.tap)?{title:dockPages(this.c)[opt.tap][0]}:null;
     const toggle=(!opt.tap||opt.tap==='auto')&&['on','off'].includes(s?.state)&&['switch','fan','light'].includes(d);
-    const dim=toggle&&this.dimmable(id)&&(r.controls?.length||0)<=4;
+    const dim=toggle&&this.dimmable(id)&&(this.bubble||(r.controls?.length||0)<=4);
     const text=esc((opt.label||r.entities[id]||id)+' · '+(dim?this.percent(id)+' %':this.roomDescription(id))+(dest?' · '+dest.title:''));
     const caption=opt.label?`<span class="caption" data-raw>${esc(opt.label)}</span>`:'';
     const style=opt.color?` data-tinted style="--custom-tint:${safeTint(opt.color)}"`:'';
@@ -3871,12 +3931,83 @@ class HeemPanel extends HTMLElement {
       'rc'+(!valid(s)?' dim':''),attrs+style+(caption?' data-caption':'')+(status?` data-room-state="${status}"`:''));
   }
   get bubble(){return this.shell?.dataset?.style==='bubble'}
+  roomCategory(id){
+    const d=domain(id),dc=this.h.states[id]?.attributes?.device_class;
+    if(['lock','alarm_control_panel','cover','camera','siren'].includes(d)||
+      this.m.openings.includes(id)||this.m.alarms.includes(id)||
+      (d==='binary_sensor'&&[...contacts,...hazards,'motion','tamper','lock','problem'].includes(dc)))return 'security';
+    if(['climate','water_heater','humidifier','fan'].includes(d)||d==='sensor'&&['temperature','humidity'].includes(dc))return 'heating';
+    if(d==='light')return 'lights';
+    if(['media_player','remote'].includes(d))return 'media';
+    if(d==='switch')return 'switches';
+    if(d==='lawn_mower')return 'mowers';
+    return 'other';
+  }
+  roomCategories(room){
+    const groups=[
+      ['security','Sicherheit','shield-half-full'],['heating','Heizung','thermometer'],
+      ['lights','Lichter','lightbulb'],['media','Media','play-box'],
+      ['switches','Schalter','power-socket-eu'],['mowers','Mähroboter','robot-mower'],
+      ['other','Weitere Geräte & Sensoren','devices']
+    ];
+    const items=new Map(groups.map(([key])=>[key,[]]));
+    for(const id of list(room.entities))items.get(this.roomCategory(id)).push(id);
+    return groups.map(([key,title,icon])=>{
+      const ids=items.get(key);
+      if(!ids.length)return '';
+      const wide=id=>['cover','climate','media_player'].includes(domain(id));
+      const ordered=room.manual_order?ids:[...ids.filter(id=>!wide(id)),...ids.filter(wide)];
+      const tiles=ordered.map(id=>this.categoryTile(room,id,wide(id))).join('');
+      return `<section class="category" data-category="${key}"><h2 class="floor">${ic(icon)}${title}</h2><div class="grid">${tiles}</div></section>`;
+    }).join('');
+  }
+  roomCommands(id){
+    const h=this.h,s=h.states[id],d=domain(id);
+    if(!valid(s)||h.connected===false)return [];
+    const a=s.attributes;
+    if(d==='cover')return [['open_cover','Öffnen','arrow-up'],['stop_cover','Stopp','stop'],['close_cover','Schließen','arrow-down']].filter(([key])=>supports(h,id,key));
+    if(d==='climate'&&supports(h,id,'set_temperature')&&Number.isFinite(a.temperature)&&s.state!=='off')
+      return [['lower','Kälter','minus'],['raise','Wärmer','plus']];
+    if(d!=='media_player')return [];
+    const active=s.state!=='off'&&s.state!=='standby';
+    const power=active?['turn_off','Ausschalten','power']:['turn_on','Einschalten','power'];
+    const play=s.state==='playing'?['media_pause','Pause','pause']:['media_play','Abspielen','play'];
+    const commands=active?[power,['media_previous_track','Zurück','skip-previous'],['media_next_track','Weiter','skip-next'],
+      ['volume_mute',a.is_volume_muted?'Ton einschalten':'Stummschalten',a.is_volume_muted?'volume-off':'volume-high'],play]:[power];
+    return commands.filter(([key])=>supports(h,id,key));
+  }
+  categoryTile(room,id,wide){
+    const name=room.entities[id]||this.m.names[id]||labelOf(this.h,id);
+    const tile=this.tile(id,name,true);
+    if(!wide)return tile;
+    const commands=this.roomCommands(id),state=this.h.states[id],climate=domain(id)==='climate';
+    const controls=commands.map(([key,label,icon],i)=>{
+      const disabled=climate&&temperatureStep(state,i?1:-1)===null;
+      const title=esc(translateText(label,this.lang)+' · '+name);
+      const target=climate&&i?'<strong>'+esc(fmt(state.attributes.temperature,this.lang)+(this.h.config?.unit_system?.temperature||'°C'))+'</strong>':'';
+      return target+button('roomCmd:'+id+':'+key,ic(icon),'inlineCmd',`aria-label="${title}" title="${title}"${disabled?' disabled':''}`);
+    }).join('');
+    return `<div class="categoryRow">${tile}${controls?'<div class="roomActions '+(climate?'thermostat':'')+'">'+controls+'</div>':''}</div>`;
+  }
+  async roomCommand(id,key){
+    const room=this.dialog.open?(this.dialog.classList.contains('bubbleSheet')?this.bubbleRoom:null):
+      (/^r\d+$/.test(this.page)?this.m.rooms[Number(this.page.slice(1))]:null);
+    if(!this.bubble||!room||!this.m.rooms.includes(room)||!Object.hasOwn(room.entities,id)||
+       !this.m.watch.includes(id)||!this.roomCommands(id).some(([cmd])=>cmd===key))return;
+    if(domain(id)==='climate'){
+      const temperature=temperatureStep(this.h.states[id],key==='raise'?1:-1);
+      if(temperature!==null)return this.send(id,'set_temperature',{temperature});
+      return;
+    }
+    const data=key==='volume_mute'?{is_volume_muted:!this.h.states[id].attributes.is_volume_muted}:{};
+    return this.send(id,key,data,domain(id)==='cover'&&key!=='stop_cover');
+  }
   bubbleSheetContent(i){
     const room=this.m.rooms[i];
     const expand=button('go:r'+i,ic('arrow-expand'),'round','aria-label="'+esc(translateText('Vollbild',this.lang))+'"');
     const close=button('close',ic('close'),'round','aria-label="'+esc(translateText('Schließen',this.lang))+'"');
-    return '<div class="grip" aria-hidden="true"></div><div class="row"><div class="roomTitle"><h2 data-raw>'+esc(room.name)+'</h2><small>'+esc(this.roomReading(room))+'</small></div>'+expand+close+'</div>'+
-      this.countBar('r'+i)+'<div class="grid">'+list(room.entities).map(id=>this.tile(id,room.entities[id],true)).join('')+'</div>';
+    return '<div class="grip" aria-hidden="true"></div><div class="row"><div class="roomTitle"><i>'+ic(room.icon||'home-outline')+'</i><h2 data-raw>'+esc(room.name)+'</h2></div>'+expand+close+'</div>'+
+      this.roomCategories(room)+'<div role="alert" class="deviceError"></div>';
   }
   openBubbleRoom(i){
     const room=this.m.rooms[i];
@@ -3902,7 +4033,9 @@ class HeemPanel extends HTMLElement {
     if(!this.dialog.open||!this.dialog.classList.contains('bubbleSheet'))return;
     const i=this.m.rooms.indexOf(this.bubbleRoom);
     if(i<0||!this.bubble)return this.dialog.close();
+    const error=this.q('.deviceError')?.textContent;
     this.sync(this.dialog.firstElementChild,this.bubbleSheetContent(i));
+    if(error)this.q('.deviceError').textContent=error;
     translateUI(this.dialog,this.lang);
   }
   floorCards(){
@@ -4082,7 +4215,7 @@ class HeemPanel extends HTMLElement {
         suggestions:()=>this.c.suggestions===false?'':this.suggestions(),
         scenes:()=>this.scenes(),
         favorites:()=>list(m.favorites).length?this.heading('Favoriten')+this.tiles(this.ordered('favorites'),m.favorites,'favs'):'',
-        cameras:()=>list(m.cameras).length?this.heading('Kameras','cams')+this.cameras(true):'',
+        cameras:()=>list(m.cameras).length?this.heading('Kameras','cams')+this.cameras():'',
         people:()=>list(m.people).length?this.heading('Personen','people')+people():'',
         calendars:()=>this.reminders(),
         rooms:()=>rooms.length?this.heading('Räume','rooms')+this.floorCards():''
@@ -4109,6 +4242,7 @@ class HeemPanel extends HTMLElement {
       }).join(''):'';
       const rendered=cards?'<div class="builder">'+cards+'</div>':'';
       if(!ids.length&&r.blocks?.length)return rendered;
+      if(this.bubble)return stats+this.roomCategories(r)+rendered;
       if(r.manual_order)return stats+this.tiles(ids,r.entities,'first')+rendered;
       const groups=[['Licht',['light']],['Klima',['climate','humidifier','fan']],['Rollued',['cover']],['Multimedia',['media_player']],['Schalter',['switch']],['Mähroboter',['lawn_mower']]];
       const other=ids.filter(id=>!groups.some(([,ds])=>ds.includes(domain(id))));

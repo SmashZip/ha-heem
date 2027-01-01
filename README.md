@@ -29,6 +29,13 @@ No sales, paid installations, commercial hosting, business use, ad-supported ver
 
 HEEM is source-available. Install it through a HACS **custom repository**. The noncommercial terms exclude it from the default HACS catalog.
 
+## v2.0.0-rc.10 · Mobile layout, rooms and cameras
+
+- Keep dashboard scrolling vertical. In Bubble, extra room shortcuts and summary buttons wrap onto new rows. Dimmable lights retain horizontal brightness gestures.
+- Open a Bubble room for Security, Heating, Lights and Media, followed by switches, mowers and remaining devices when available. Covers appear under Security. The expanded room keeps custom cards. Manual ordering applies within each category.
+- Use supported cover, target temperature and media controls directly in the room. Opening or closing a cover still needs confirmation. Tap the device name for details.
+- Home now displays all cameras selected in Settings → Cameras in their saved order. Camera previews stack on phones. Automatic preview mode reduces load compared with requesting live video for every feed. Review camera visibility before using a shared display.
+
 ## v2.0.0-rc.9 · HEEM Bubble
 
 Choose **⋯ → Design → HEEM Bubble** for this browser, or set **Settings → Design & language → Default theme** and save. Choose **Classic** in the same list to return to full-page rooms. Hybrid and Liquid Glass remain available. Existing themes are preserved on installation. Device-specific day and night schedules take precedence. Set both to Current for manual switching.
@@ -36,12 +43,12 @@ Choose **⋯ → Design → HEEM Bubble** for this browser, or set **Settings �
 - Open Rooms for a floor-by-floor view. Active lights use yellow, blinds blue, media purple and alerts coral. Custom shortcut colors take priority.
 - Tap a summary to see matching devices. Choose the categories under Settings → Summaries. Counts with missing readings use an asterisk or dash.
 - Tap the room name to open a live sheet. Close it with ×, Escape or a downward swipe on the handle. Expand it for the complete room including custom cards. Rooms with only custom cards open directly. Disable Bubble room pop-ups in Design & language if preferred.
-- Under Settings → Rooms, choose a room and edit shortcuts. Drag to reorder, set tap, double-tap and hold actions, and choose icons, sizes or colors. Each page shares its width among one to four controls. Swipe for the next four.
+- Under Settings → Rooms, choose a room and edit shortcuts. Drag to reorder, set tap, double-tap and hold actions, and choose icons, sizes or colors. Bubble shows up to four controls per row, with more controls below.
 - Set wallpaper, opacity and motion in Design & language. Enhanced Glass remains optional and off by default. Review calendar days, pinned waste types and suggestion rules to control when reminders appear.
 
 ## Try HEEM 2.0
 
-[v2.0.0-rc.9](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.9) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
+[v2.0.0-rc.10](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.10) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
 
 ## v2.0.0-rc.8
 
@@ -103,12 +110,12 @@ Open **⋯ → This device** to choose a start page, sidebar behavior, idle retu
 ## Install with HACS
 
 1. Select **Add to Home Assistant** above, confirm your instance and open HEEM in HACS or Marketplace. If the link is unavailable, open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
-2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.9**.
+2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.10**.
 3. Check **Settings → Dashboards → ⋮ → Resources**. If the HEEM module is missing, add `/hacsfiles/ha-heem/ha-heem.js` as a JavaScript module. Keep an existing HACS version parameter. Use only one copy of the resource.
 4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Settings** as an administrator. Keep the existing dashboard.
 5. For a new installation, open **Settings → Dashboards → Add dashboard** and choose **HEEM** under community dashboards when available. Create the dashboard, open it, then use **⋯ → Settings**.
 
-**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.9/dist/ha-heem.js) as /config/www/ha-heem-rc9.js and switch the existing module to /local/ha-heem-rc9.js?v=2.0.0-rc.9. Keep only one HEEM resource active.
+**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.10/dist/ha-heem.js) as /config/www/ha-heem-rc10.js and switch the existing module to /local/ha-heem-rc10.js?v=2.0.0-rc.10. Keep only one HEEM resource active.
 
 ## Rooms and collection dates
 
@@ -116,7 +123,7 @@ On phones the dock shows **HEEM**, **Rooms**, **Calendar** and **More**. Find ca
 
 ### HEEM Studio
 
-Open ⋯ → Settings → Rooms, choose a room and set its accent, photo, button size and shape. Open Edit shortcuts to choose up to eight devices. Drag to reorder. Each group of four occupies one page. Swipe horizontally between pages. With a single page, swipe a dimmable light to adjust it. With two pages, use the device controls to dim. Each shortcut can have an icon, label, active color and separate tap, double-tap and hold actions. Toggle is available on lights, fans and switches. Other devices open details or a page.
+Open ⋯ → Settings → Rooms, choose a room and set its accent, photo, button size and shape. Open Edit shortcuts to choose up to eight devices. Drag to reorder. Bubble shows four shortcuts per row. Swipe a dimmable light to adjust brightness. Other designs use a second page for extra shortcuts. When two pages are present in those designs, use the device controls to dim. Each shortcut can have an icon, label, active color and separate tap, double-tap and hold actions. Toggle is available on lights, fans and switches. Other devices open details or a page.
 
 **Search and navigation**
 
@@ -147,7 +154,7 @@ Open ⋯ → This device. Choose a start page, spacing, large controls, automati
 ### Room cards
 
 1. Open **⋯ → Settings → Rooms**, then select a room. HEEM reads the floor from Home Assistant if available. Enter a **Floor** to override it. Clear the field to restore automatic assignment.
-2. Add any missing devices to the room. Open **Edit shortcuts** and choose up to eight of those devices across two pages. Drag the handles to change the order. Give each shortcut its own MDI icon, short label and active color. **Default color** restores the automatic status color. **Select automatically** restores suggestions.
+2. Add any missing devices to the room. Open **Edit shortcuts** and choose up to eight of those devices in two rows in Bubble or across two pages in other designs. Drag the handles to change the order. Give each shortcut its own MDI icon, short label and active color. **Default color** restores the automatic status color. **Select automatically** restores suggestions.
 3. Choose direct switching or details for lights, fans and switches. You can also select a custom view as the tap action for any shortcut. Other devices default to their device controls. Door contacts show status. Removing a shortcut leaves the device in the room.
 4. Save, then open **Rooms**. Tap the room name for all devices. Swipe horizontally from a dimmable light shortcut to adjust brightness. Tap to toggle or hold for details.
 
@@ -193,7 +200,7 @@ Open **⋯ → Settings** in HEEM. Choose **Save** to save changes to the curren
 | Home | Drag sections into position or hide them. The overview with warnings stays available. |
 | Favorites | Select **Add entity**, search by name or entity ID and choose a result. Edit the display name directly. Clear the list to hide it or restore automatic suggestions. |
 | Rooms | Add a room or tap a room name to edit its icon, aliases and devices. Dragging devices enables your custom order across device types. Turn it off to group by type again. |
-| Cameras, People, Waste calendar, System | Pick entities, edit names and arrange them. The first two cameras appear on the home screen. Set camera preview mode and choose a sensor for the 24-hour history here. |
+| Cameras, People, Waste calendar, System | Pick entities, edit names and arrange them. All selected cameras appear on the home screen. Set camera preview mode and choose a sensor for the 24-hour history here. |
 | Doors & windows, Detectors | Review detected sensors or choose them individually. Removing a sensor makes that list manual. |
 | Hidden | Hide an entity across the entire dashboard. Remove it from this list to show it again. Hiding an entity does not change permissions. |
 

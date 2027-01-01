@@ -1,5 +1,12 @@
 # HEEM changelog
 
+## v2.0.0-rc.10 · Mobile layout, rooms and cameras
+
+- Keep dashboard scrolling vertical. In Bubble, extra room shortcuts and summary buttons wrap onto new rows. Dimmable lights retain horizontal brightness gestures.
+- Open a Bubble room for Security, Heating, Lights and Media, followed by switches, mowers and remaining devices when available. Covers appear under Security. The expanded room keeps custom cards. Manual ordering applies within each category.
+- Use supported cover, target temperature and media controls directly in the room. Opening or closing a cover still needs confirmation. Tap the device name for details.
+- Home now displays all cameras selected in Settings → Cameras in their saved order. Camera previews stack on phones. Automatic preview mode reduces load compared with requesting live video for every feed. Review camera visibility before using a shared display.
+
 ## v2.0.0-rc.9 · HEEM Bubble
 
 Choose **⋯ → Design → HEEM Bubble** for this browser, or set **Settings → Design & language → Default theme** and save. Choose **Classic** in the same list to return to full-page rooms. Hybrid and Liquid Glass remain available. Existing themes are preserved on installation. Device-specific day and night schedules take precedence. Set both to Current for manual switching.

@@ -630,5 +630,51 @@ const hass = {
   bp.refreshBubbleRoom();
   assert.equal(bp.dialog.open,false);
 
+  const grouped=Object.assign(Object.create(panel.prototype),{h:bh,m:{...bp.m,rooms:[bubbleRoom],watch:Object.keys(bubbleRoom.entities)},c:{},lang:'en',shell:{dataset:{style:'bubble'}},page:'r0',dialog:{open:false},pending:new Set()});
+  const sentRoom=[];
+  grouped.send=(...args)=>sentRoom.push(args);
+  bh.states['cover.shade'].attributes.supported_features=11;
+  bh.states['media_player.tv'].attributes.supported_features=9;
+  bh.states['climate.radiator']={state:'heat',attributes:{temperature:20,target_temp_step:0.5,supported_features:1}};
+  bubbleRoom.entities['climate.radiator']='Radiator';
+  grouped.m.watch.push('climate.radiator');
+  for(const html of [grouped.bubbleSheetContent(0),grouped.body()]){
+    assert.deepEqual(Array.from(html.matchAll(/data-category="(\w+)"/g),x=>x[1]),['security','heating','lights','media']);
+    assert.match(html,/roomCmd:cover.shade:stop_cover/);
+    assert.doesNotMatch(html,/roomCmd:media_player.tv:media_next_track/);
+    assert.equal(html.split('toggle:light.a').length,2);
+  }
+  await grouped.roomCommand('cover.shade','open_cover');
+  await grouped.roomCommand('cover.shade','stop_cover');
+  await grouped.roomCommand('climate.radiator','raise');
+  await grouped.roomCommand('media_player.tv','volume_mute');
+  assert.equal(sentRoom[0][3],true);
+  assert.equal(sentRoom[1][3],false);
+  assert.equal(sentRoom[2][2].temperature,20.5);
+  assert.equal(sentRoom[3][2].is_volume_muted,true);
+  await grouped.roomCommand('media_player.tv','media_next_track');
+  await grouped.roomCommand('cover.other','open_cover');
+  grouped.page='home';
+  await grouped.roomCommand('cover.shade','open_cover');
+  assert.equal(sentRoom.length,4);
+  grouped.dialog={open:true,classList:{contains:k=>k==='bubbleSheet'}};
+  grouped.bubbleRoom=bubbleRoom;
+  await grouped.roomCommand('cover.shade','close_cover');
+  assert.equal(sentRoom.length,5);
+  bh.connected=false;
+  await grouped.roomCommand('cover.shade','open_cover');
+  assert.equal(sentRoom.length,5);
+  const fourIds=['camera.porch','camera.patio','camera.garden','camera.yard'];
+  const cams=Object.assign(Object.create(panel.prototype),{c:{camera_view:'live'},personal:{},localLayout:()=>({}),desired:new Map(),h:{states:{}},m:{cameras:{}}});
+  for(const id of fourIds){cams.m.cameras[id]=id;cams.h.states[id]={state:'idle',attributes:{}}}
+  const feeds=cams.cameras(true);
+  assert.equal((feeds.match(/class="feed"/g)||[]).length,4);
+  assert.deepEqual([...cams.desired.keys()],fourIds);
+  assert.equal(cams.desired.get('camera.yard').camera_view,'live');
+  cams.h.states['camera.patio'].state='unavailable';cams.desired.clear();
+  assert.match(cams.cameras(),/video-off-outline/);
+  assert.equal(cams.desired.size,3);
+  assert.ok(cams.desired.has('camera.yard'));
+
   console.log('HEEM checks passed');
 })().catch(err=>{console.error(err);process.exitCode=1});

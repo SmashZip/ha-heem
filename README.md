@@ -31,7 +31,23 @@ HEEM is source-available. Install it through a HACS **custom repository**. The n
 
 ## Try HEEM 2.0
 
-This guide covers [v2.0.0-rc.2](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.2). The [stable release](https://github.com/SmashZip/ha-heem/releases/latest) remains available. Back up your dashboard before trying the release candidate. A resource update affects every dashboard loading the same module. Use a test instance for isolation.
+[v2.0.0-rc.8](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.8) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
+
+## v2.0.0-rc.8
+
+Garage shows fuel and charge gauges. Set service dates or mileage reminders with an odometer in the same units. In Settings → Energy, select grid, solar and household power sensors and check the grid sign convention. Climate offers temperature adjustments for active single-target thermostats within their supported limits and increments.
+
+## v2.0.0-rc.7
+
+Open This device to personalize dock slots, hide shortcuts or inherit shared settings. Schedule day and night themes with the device clock, adjust night dimming and choose the slideshow interval for room photos. These preferences stay with the user and browser.
+
+## v2.0.0-rc.6
+
+In the card editor, require all or any visibility rules. Compare states, active status or numeric thresholds. Minimum age measures time since the entity state changed. Unavailable entities do not match. Search across views and devices, check suggestions and switch supported lights, switches and fans directly in results.
+
+## v2.0.0-rc.5
+
+Edit layout supports drag-and-drop ordering, templates and resizing. Drag the width handle vertically for minimum height (80–1200 px) or use the up and down arrow keys. Tap the height value or press Home on the handle to reset. Cards grow to fit content. Width snaps to the grid on larger screens. Undo and redo are available before saving.
 
 **English is the default** for new dashboards and upgrades without a language preference. Administrators can select English, Deutsch, Français or Lëtzebuergesch under **⋯ → Settings → Design & language → Language**. Use **⋯ → This device → Language** for a personal override, or choose **Default** to follow the dashboard. Personal preferences apply to the current Home Assistant user in this browser. Home Assistant cards, integration-provided text and entity names may follow their own language. Some secondary messages still use German, especially in French and Luxembourgish.
 
@@ -77,22 +93,52 @@ Open **⋯ → This device** to choose a start page, sidebar behavior, idle retu
 ## Install with HACS
 
 1. Select **Add to Home Assistant** above, confirm your instance and open HEEM in HACS or Marketplace. If the link is unavailable, open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
-2. Search for **HEEM Dashboard Strategy** and choose **v2.0.0-rc.2** from the available versions to test 2.0. Enable pre-releases if offered. If it is unavailable, use the manual method below.
+2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.8**.
 3. Check **Settings → Dashboards → ⋮ → Resources**. If the HEEM module is missing, add `/hacsfiles/ha-heem/ha-heem.js` as a JavaScript module. Keep an existing HACS version parameter. Use only one copy of the resource.
 4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Settings** as an administrator. Keep the existing dashboard.
 5. For a new installation, open **Settings → Dashboards → Add dashboard** and choose **HEEM** under community dashboards when available. Create the dashboard, open it, then use **⋯ → Settings**.
 
-**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/releases/download/v2.0.0-rc.2/ha-heem.js), place it in `/config/www/ha-heem.js`, register `/local/ha-heem.js?v=2.0.0-rc.2` as a JavaScript module and continue from step 4. Restart Home Assistant if you just created the www directory.
+**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.8/dist/ha-heem.js) as /config/www/ha-heem-rc8.js and switch the existing module to /local/ha-heem-rc8.js?v=2.0.0-rc.8. Keep only one HEEM resource active.
 
 ## Rooms and collection dates
 
 On phones the dock shows **HEEM**, **Rooms**, **Calendar** and **More**. Find cameras, technical information and all calendar events in **More**. Tablets also have a sidebar.
 
+### HEEM Studio
+
+Open ⋯ → Settings → Rooms, choose a room and set its accent, photo, button size and shape. Open Edit shortcuts to choose up to eight devices. Drag to reorder. Each group of four occupies one page. Swipe horizontally between pages. With a single page, swipe a dimmable light to adjust it. With two pages, use the device controls to dim. Each shortcut can have an icon, label, active color and separate tap, double-tap and hold actions. Toggle is available on lights, fans and switches. Other devices open details or a page.
+
+**Search and navigation**
+
+Use the magnifying glass in the header or Ctrl/Cmd + K while focused in HEEM. Search by entity ID or name, including automations, or open a room, view or settings page. Device results open HEEM controls or Home Assistant details. Scene activation asks for confirmation. In Settings → Navigation choose up to five destinations, a dock style and optional auto-hide on scroll. If the tablet shows the sidebar, choose This device → Sidebar → Off to use the dock.
+
+**Summaries and suggestions**
+
+Choose categories and placement in Settings → Summaries. Swipe the counter row to see more. Tap a count to see devices. Hold a supported count to review a group action. Confirm only after checking the device list. Supported actions include turning off lights, switches or fans, pausing players and closing supported blinds, curtains, shades or shutters. Garage doors and locks are excluded. Battery alerts use the limit in Suggestions. A star next to a number means incomplete data.
+Settings → Suggestions includes the garage delay, open windows during rain or heating, mower errors, battery warnings, laundry completion, high power, empty-house lights, waste collection and vehicle service. Choose the laundry entity and the exact finished state from Home Assistant. The power rule uses a W or kW sensor and a fixed threshold in watts. Weather forecasts depend on the integration. Suggestions appear on Home while the dashboard is open.
+
+**Cards, templates and views**
+
+Use Settings → Cards for Home or Add card inside a room or custom view. By entity suggests cards for a device. By card finds registered cards by name, type and description. Star frequently used cards. Previews and visual editors depend on each installed card. Enter type manually and JSON are optional fallbacks.
+Open a card to duplicate it, save it as a template or add a Visibility condition based on an entity. Compare a raw state, choose Active or enter a numerical threshold. An unavailable condition entity hides the card. Find saved templates in Add card → Templates. Copies are independent. In Custom views, choose an icon, title, columns and summaries. Duplicate view copies the cards too.
+
+**Visual layout**
+
+Open ⋯ → Edit layout on Home, a room with cards or a custom view with cards. Drag handles or use arrows. Tap the width handle or drag it horizontally. Sections can be full or half width on larger screens. Custom views can use a full row or a column. The phone stacks cards to fit. Undo and redo apply to the current layout session. Save applies the personal layout to the current user, browser and width range. Widths below 700 px use the phone layout, 700–1199 px use tablet and 1200 px and up use desktop. Shared layout sets the common baseline. Default restores it for the current personal layout. Review custom placement after changing the card list or renaming a room.
+
+**Garage, energy and climate**
+
+Settings → Garage accepts vehicle photos, status, charge or fuel, range, windows, locks, odometer and service deadlines. Swipe between vehicles. To add BavarianData, install it separately, create a custom view with the BMW card, then choose that view under Garage → Show cards from. In Energy, bind your available sensors for power, solar, storage and consumption. Select day, week or month for graphs. Climate shows average temperature, heating and cooling activity and per-room controls.
+
+**Tablet**
+
+Open ⋯ → This device. Choose a start page, spacing, large controls, automatic return, night dimming, screen wake lock and screensaver. Fullscreen and keeping the display awake require browser support. A motion sensor can dismiss the HEEM screensaver while the browser is running. It cannot wake a powered-off tablet. Enable the optional slideshow to rotate room photos every minute. Upcoming events follow the calendar preview mode and days ahead. The local PIN guards HEEM settings on this browser. Home Assistant manages actual permissions.
+
 ### Room cards
 
 1. Open **⋯ → Settings → Rooms**, then select a room. HEEM reads the floor from Home Assistant if available. Enter a **Floor** to override it. Clear the field to restore automatic assignment.
-2. Add any missing devices to the room. Open **Edit shortcuts** and choose up to four of those devices. Drag the handles to change the order. Each shortcut can have its own MDI icon. **Select automatically** restores suggestions.
-3. Choose direct switching or details for lights, fans and switches. Other devices open their device controls. Door contacts show status. Removing a shortcut leaves the device in the room.
+2. Add any missing devices to the room. Open **Edit shortcuts** and choose up to eight of those devices across two pages. Drag the handles to change the order. Give each shortcut its own MDI icon, short label and active color. **Default color** restores the automatic status color. **Select automatically** restores suggestions.
+3. Choose direct switching or details for lights, fans and switches. You can also select a custom view as the tap action for any shortcut. Other devices default to their device controls. Door contacts show status. Removing a shortcut leaves the device in the room.
 4. Save, then open **Rooms**. Tap the room name for all devices. Swipe horizontally from a dimmable light shortcut to adjust brightness. Tap to toggle or hold for details.
 
 ### Room appearance and cards
@@ -101,7 +147,21 @@ Status colors are always available. To add highlights and deeper shadows, enable
 
 Open **Settings → Rooms**, select a room and choose **Add mower** for an available lawn mower. The mower tile shows its activity and battery when reported. Tap for supported controls or use **Edit shortcuts** to add it to the overview.
 
-Use **Add card** in the same room to insert a native or installed custom card beneath the devices. Select **custom** and enter its type for third-party cards. Use the arrows to sort the cards. **Settings → Cards** manages the home screen separately.
+### Visual card picker
+
+Select **Add card** in a room, a custom view or **Settings → Cards** for Home. Use **By entity** to start with an entity and prefill it where supported. **By card** searches the names, types and descriptions of built-in cards and registered custom cards. Tap the star to keep a card near the top in this browser.
+
+For example, after installing and loading BavarianData, search for **BMW**, choose **BavarianData Card** and pick the vehicle in its editor. Available previews and editors depend on each card. HEEM reads `window.customCards`. For cards without registration use **Enter type manually**. Optional JSON remains available for advanced settings. Use the arrows in a room or view to change card order.
+
+### Custom views
+
+Open **Settings → Custom views → Add view**. Choose a title, an icon, automatic layout or one to three columns and whether to show home-wide summaries. Phones use a single column when space is limited. Add cards and save. Views appear in **More** and the sidebar. Set one as the starting page under **This device**, or open **Rooms → Garage → Edit shortcuts** and select it as a tap action. Removing a view removes its cards and resets linked room buttons to Details.
+
+### Summaries
+
+Open **Settings → Summaries** to choose lights, blinds, doors and windows, switches, media, fans, heating or lawn mowers. Enable summaries on Home, room cards and room detail pages independently. Zero counts are hidden by default. Tap an active count to inspect the devices. The existing Lights tile on Home still opens the full list.
+
+Room counts use the entities in that room. Home counts combine dashboard entities by ID. A light group is skipped when all its members are represented. An asterisk means data is incomplete. Unknown devices do not count as active.
 
 ### Waste collection
 

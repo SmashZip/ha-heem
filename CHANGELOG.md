@@ -1,5 +1,35 @@
 # HEEM changelog
 
+## v2.0.0-rc.8
+
+Garage shows fuel and charge gauges. Set service dates or mileage reminders with an odometer in the same units. In Settings → Energy, select grid, solar and household power sensors and check the grid sign convention. Climate offers temperature adjustments for active single-target thermostats within their supported limits and increments.
+
+## v2.0.0-rc.7
+
+Open This device to personalize dock slots, hide shortcuts or inherit shared settings. Schedule day and night themes with the device clock, adjust night dimming and choose the slideshow interval for room photos. These preferences stay with the user and browser.
+
+## v2.0.0-rc.6
+
+In the card editor, require all or any visibility rules. Compare states, active status or numeric thresholds. Minimum age measures time since the entity state changed. Unavailable entities do not match. Search across views and devices, check suggestions and switch supported lights, switches and fans directly in results.
+
+## v2.0.0-rc.5
+
+Edit layout supports drag-and-drop ordering, templates and resizing. Drag the width handle vertically for minimum height (80–1200 px) or use the up and down arrow keys. Tap the height value or press Home on the handle to reset. Cards grow to fit content. Width snaps to the grid on larger screens. Undo and redo are available before saving.
+
+## v2.0.0-rc.4 · Studio
+
+- Add five dock destinations, dashboard search, two shortcut pages and configurable gestures.
+- Extend visual layouts to custom views and room cards with resize handles, undo, redo and per-screen personal layouts.
+- Duplicate cards and views, save reusable templates and set card visibility.
+- Add scrollable counts with group action review, additional suggestions, vehicle details, climate summaries and tablet display options.
+
+## v2.0.0-rc.3 · Visual card picker, custom views and summaries
+
+- Browse by card or entity, search registered custom cards, star favorites and use supported card previews and visual editors.
+- Create, arrange and open custom views from More, the sidebar, the device start page and room shortcuts.
+- Set a label and active color for each of the four room shortcuts. Keep the existing icon, order and tap options.
+- Choose summary categories and placement. Tap active counts to inspect the matching devices.
+
 ## v2.0.0-rc.2 · Room cards, mowers and calendar previews
 
 - Keep the original room surfaces and add state colors for active devices, open blinds, moving covers and alerts. Blinds display their position when available.

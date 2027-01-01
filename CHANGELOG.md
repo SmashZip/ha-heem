@@ -1,5 +1,19 @@
 # HEEM changelog
 
+## v2.0.0-rc.13 · Dark mode for HEEM Flow
+
+- Select HEEM Flow in the three-dot menu. Under HEEM Flow · Color mode, choose Light (default), Dark or Automatic. The same setting is in This device.
+- Automatic follows the existing day and night schedule. Use the device clock for custom start and end times. The default uses the sun elevation with a clock fallback.
+- Flow remembers its palette separately for this user, dashboard and browser. Glass, Bubble and Classic retain their background preferences.
+
+## v2.0.0-rc.12 · Flow, Glass and device designs
+
+- Open **⋯ → This device → Design for this device** and choose Classic, HEEM Bubble, HEEM Flow or HEEM Glass. Save on each device. Administrators can also open **Settings → Design for this device**. The design buttons in the appearance menu apply immediately.
+- Profiles are local to the browser or app, Home Assistant user and dashboard. Clearing local storage resets the selection. Choose Dashboard default to follow the administrator's default. Existing Hybrid and Liquid Glass selections continue to work.
+- Day and night choices take precedence over the base design. Set both to Current for a fixed design. The quick picker updates the active scheduled design when one is set.
+- Flow uses a light palette and illustrated weather. Glass uses an alpine background or your configured wallpaper, with adjustable glass opacity. Both reuse room categories, custom cards, status colors and full-card dimming. An active or paused media player can appear above the dock. Tap its title for device controls or disable Mini player in This device.
+- Weather appears when a weather entity is available. If no home section order is configured, Flow and Glass prioritize the summary, suggestions, rooms and favorites.
+
 ## v2.0.0-rc.11 · Room categories and full-card dimming
 
 - In HEEM Settings → Rooms → select a room → Room categories, use the handles or arrows to reorder sections, add a named category and choose a section for each entity. Press Save. Automatic grouping remains the default.

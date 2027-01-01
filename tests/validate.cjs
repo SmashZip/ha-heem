@@ -710,5 +710,97 @@ const hass = {
   dim11.beginLight(point11(20));dim11.endLight(point11(150));
   assert.deepEqual(levels,[80]);
 
+  // Browser profiles belong to one user and dashboard. Switching designs never writes the shared strategy.
+  const profileConfig={title:'RC12 test',default_theme:'bubble'};
+  const newBrowser=(user='case1')=>{
+    const mock=Object.assign(Object.create(panel.prototype),{c:profileConfig,h:{user:{id:user},states:{}},m:{watch:[]},
+      shell:{dataset:{},classList:{toggle(){}}},q:()=>({value:''}),dialog:{close(){}},wakeLock(){},touchWall(){},go(){},wallTick(){}});
+    mock.prefs();return mock;
+  };
+  const saveDesign=async (mock,design)=>{
+    mock.dialog.querySelectorAll=()=>[{dataset:{personal:'design'},value:design}];
+    await mock.wallAction('saveProfile');
+    assert.equal(mock.theme,design||profileConfig.default_theme);
+  };
+  context.window.location={pathname:'/dashboard-a/home'};
+  const phone12=newBrowser();
+  assert.equal(phone12.theme,'bubble');
+  for(const name of ['flow','glass','classic','bubble']){
+    await saveDesign(phone12,name);
+    assert.equal(newBrowser().theme,name);
+    assert.equal(newBrowser('case2').theme,'bubble');
+    assert.equal(profileConfig.default_theme,'bubble');
+  }
+  phone12.theme='glass';phone12.save();
+  const oldStore=context.localStorage,otherStore=new Map();
+  context.localStorage={getItem:k=>otherStore.get(k)??null,setItem:(k,v)=>otherStore.set(k,v)};
+  assert.equal(newBrowser().theme,'bubble');
+  await saveDesign(newBrowser(),'flow');
+  assert.equal(newBrowser().theme,'flow');
+  context.localStorage=oldStore;
+  assert.equal(newBrowser().theme,'glass');
+  context.window.location.pathname='/dashboard-b/home';
+  assert.equal(newBrowser().theme,'bubble');
+  context.window.location.pathname='/dashboard-a/rooms';
+  profileConfig.default_theme='classic';
+  assert.equal(newBrowser().theme,'glass');
+  await saveDesign(phone12,'');
+  assert.equal(newBrowser().theme,'classic');
+  const scheduled12=newBrowser();
+  scheduled12.personal={dayTheme:'flow',nightTheme:'glass'};
+  scheduled12.h.states['sun.sun']={attributes:{elevation:22}};
+  scheduled12.backdrop();assert.equal(scheduled12.shell.dataset.style,'flow');
+  scheduled12.h.states['sun.sun'].attributes.elevation=-25;
+  scheduled12.backdrop();assert.equal(scheduled12.shell.dataset.style,'glass');
+  for(const skin of ['flow','glass']){
+    grouped.shell.dataset.style=skin;
+    assert.equal(grouped.bubble,true);
+    assert.match(grouped.roomCategories(bubbleRoom),/data-category="lights"/);
+    assert.equal(grouped.landscape(),'');
+    grouped.m.weather='weather.sample';
+    grouped.h.states['weather.sample']={state:'sunny',attributes:{temperature:19}};
+    assert.match(grouped.landscape(),/19°/);
+    assert.equal(grouped.landscape().includes('<svg'),skin==='flow');
+    delete grouped.h.states['weather.sample'];
+  }
+  scheduled12.m.watch=['media_player.sample'];
+  scheduled12.m.names={};
+  scheduled12.h.states['media_player.sample']={state:'playing',attributes:{friendly_name:'Test',media_title:'<example>',supported_features:1}};
+  assert.match(scheduled12.miniPlayer(),/text|&lt;example&gt;/);
+  assert.match(scheduled12.miniPlayer(),/mini:media_player.sample:media_pause/);
+  assert.doesNotMatch(scheduled12.miniPlayer(),/media_next_track/);
+  scheduled12.personal.player='0';
+  assert.equal(scheduled12.miniPlayer(),'');
+
+
+  // Flow mode is local and never replaces the other designs' background.
+  const fp=newBrowser('flow13');
+  fp.theme='flow';fp.mode='dusk';fp.save();
+  fp.h.states['sun.sun']={attributes:{elevation:-20}};
+  fp.backdrop();
+  assert.equal(fp.shell.dataset.flow,'day');
+  fp.paint=()=>fp.backdrop();fp.menu=()=>{};fp.dialog.querySelector=()=>null;
+  await fp.act('flowMode:night');
+  assert.equal(newBrowser('flow13').flowMode,'night');
+  assert.equal(newBrowser('other13').flowMode,'day');
+  for(const name of ['classic','bubble','glass']){
+    fp.theme=name;fp.backdrop();
+    assert.equal(fp.shell.dataset.flow,undefined);
+    assert.equal(fp.shell.dataset.tone,'dusk');
+  }
+  fp.theme='flow';fp.backdrop();
+  assert.equal(fp.shell.dataset.flow,'night');
+  await fp.act('flowMode:auto');
+  assert.equal(fp.shell.dataset.flow,'night');
+  fp.h.states['sun.sun'].attributes.elevation=25;
+  fp.backdrop();assert.equal(fp.shell.dataset.flow,'day');
+  fp.personal.nightMode='clock';
+  const hr=new Date().getHours();
+  fp.personal.nightFrom=String(hr);fp.personal.nightTo=String((hr+1)%24);
+  fp.backdrop();assert.equal(fp.shell.dataset.flow,'night');
+  await fp.act('flowMode:day');
+  assert.equal(fp.shell.dataset.flow,'day');
+  assert.equal(fp.mode,'dusk');
+
   console.log('HEEM checks passed');
 })().catch(err=>{console.error(err);process.exitCode=1});

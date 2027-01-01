@@ -29,6 +29,20 @@ No sales, paid installations, commercial hosting, business use, ad-supported ver
 
 HEEM is source-available. Install it through a HACS **custom repository**. The noncommercial terms exclude it from the default HACS catalog.
 
+## v2.0.0-rc.13 · Dark mode for HEEM Flow
+
+- Select HEEM Flow in the three-dot menu. Under HEEM Flow · Color mode, choose Light (default), Dark or Automatic. The same setting is in This device.
+- Automatic follows the existing day and night schedule. Use the device clock for custom start and end times. The default uses the sun elevation with a clock fallback.
+- Flow remembers its palette separately for this user, dashboard and browser. Glass, Bubble and Classic retain their background preferences.
+
+## v2.0.0-rc.12 · Flow, Glass and device designs
+
+- Open **⋯ → This device → Design for this device** and choose Classic, HEEM Bubble, HEEM Flow or HEEM Glass. Save on each device. Administrators can also open **Settings → Design for this device**. The design buttons in the appearance menu apply immediately.
+- Profiles are local to the browser or app, Home Assistant user and dashboard. Clearing local storage resets the selection. Choose Dashboard default to follow the administrator's default. Existing Hybrid and Liquid Glass selections continue to work.
+- Day and night choices take precedence over the base design. Set both to Current for a fixed design. The quick picker updates the active scheduled design when one is set.
+- Flow uses a light palette and illustrated weather. Glass uses an alpine background or your configured wallpaper, with adjustable glass opacity. Both reuse room categories, custom cards, status colors and full-card dimming. An active or paused media player can appear above the dock. Tap its title for device controls or disable Mini player in This device.
+- Weather appears when a weather entity is available. If no home section order is configured, Flow and Glass prioritize the summary, suggestions, rooms and favorites.
+
 ## v2.0.0-rc.11 · Room categories and full-card dimming
 
 - In HEEM Settings → Rooms → select a room → Room categories, use the handles or arrows to reorder sections, add a named category and choose a section for each entity. Press Save. Automatic grouping remains the default.
@@ -54,7 +68,7 @@ Choose **⋯ → Design → HEEM Bubble** for this browser, or set **Settings �
 
 ## Try HEEM 2.0
 
-[v2.0.0-rc.10](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.10) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
+[v2.0.0-rc.13](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.13) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
 
 ## v2.0.0-rc.8
 
@@ -111,17 +125,17 @@ Open **⋯ → This device** to choose a start page, sidebar behavior, idle retu
 - Swipe a lit dimmable tile to adjust brightness, tap to switch it or hold to open its controls. Tap other devices for details. Door contacts display status only.
 - Check temperatures, open contacts and warnings from the top row. A missing contact is flagged as unknown.
 - Pin camera previews, then expand a feed to request live video. Streaming requires a compatible camera and Home Assistant setup.
-- Choose **Classic**, **Hybrid** or **Liquid Glass** in **⋯ → Appearance**. Each browser remembers the theme for the current Home Assistant user. Select **Dusk** for the sunset look above.
+- Choose **Classic**, **HEEM Bubble**, **HEEM Flow** or **HEEM Glass** in **⋯ → Appearance**. Each browser remembers the theme for the current Home Assistant user. Select **Dusk** for the sunset look above.
 
 ## Install with HACS
 
 1. Select **Add to Home Assistant** above, confirm your instance and open HEEM in HACS or Marketplace. If the link is unavailable, open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
-2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.10**.
+2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.13**.
 3. Check **Settings → Dashboards → ⋮ → Resources**. If the HEEM module is missing, add `/hacsfiles/ha-heem/ha-heem.js` as a JavaScript module. Keep an existing HACS version parameter. Use only one copy of the resource.
 4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Settings** as an administrator. Keep the existing dashboard.
 5. For a new installation, open **Settings → Dashboards → Add dashboard** and choose **HEEM** under community dashboards when available. Create the dashboard, open it, then use **⋯ → Settings**.
 
-**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.10/dist/ha-heem.js) as /config/www/ha-heem-rc10.js and switch the existing module to /local/ha-heem-rc10.js?v=2.0.0-rc.10. Keep only one HEEM resource active.
+**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.13/dist/ha-heem.js) as /config/www/ha-heem-rc13.js and switch the existing module to /local/ha-heem-rc13.js?v=2.0.0-rc.13. Keep only one HEEM resource active.
 
 ## Rooms and collection dates
 
@@ -259,7 +273,7 @@ strategy:
 
 | Setting | Behavior |
 | --- | --- |
-| `default_theme` | `bubble`, `hybrid`, `classic` or `liquid`. A saved choice takes priority. |
+| `default_theme` | `classic`, `bubble`, `flow` or `glass`. Legacy `hybrid` and `liquid` are recognized. A saved choice takes priority. |
 | `appearance` | `auto`, `day`, `dusk` or `night`. Auto uses sun elevation, a clock fallback and a weather tint. |
 | `discover` | Adds supported visible devices by area, using the entity assignment before the device assignment. Select false for manual rooms only. |
 | `exclude` | List of entity IDs to omit, including explicit mappings. |

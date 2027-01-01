@@ -29,6 +29,12 @@ No sales, paid installations, commercial hosting, business use, ad-supported ver
 
 HEEM is source-available. Install it through a HACS **custom repository**. The noncommercial terms exclude it from the default HACS catalog.
 
+## v2.0.0-rc.11 · Room categories and full-card dimming
+
+- In HEEM Settings → Rooms → select a room → Room categories, use the handles or arrows to reorder sections, add a named category and choose a section for each entity. Press Save. Automatic grouping remains the default.
+- Hide in room removes the entity from the Bubble popup and its expanded device list. Shortcuts stay unchanged. Empty categories disappear. Reset categories restores automatic grouping for that room.
+- Slide across an active dimmable light card to preview 1–100% brightness. Release to apply. Tap to toggle. Hold still and release to open details. Vertical swipes scroll.
+
 ## v2.0.0-rc.10 · Mobile layout, rooms and cameras
 
 - Keep dashboard scrolling vertical. In Bubble, extra room shortcuts and summary buttons wrap onto new rows. Dimmable lights retain horizontal brightness gestures.

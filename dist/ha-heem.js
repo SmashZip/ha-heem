@@ -52,7 +52,7 @@ not liable for losses or damages arising from its use.
 
 Project: https://github.com/SmashZip/ha-heem
 */
-/* HEEM 2.0.0-rc.10 | Home Assistant dashboard strategy + responsive panel
+/* HEEM 2.0.0-rc.11 | Home Assistant dashboard strategy + responsive panel
  * Standalone ES module. All household configuration comes from Lovelace.
  */
 const CSS = `:host{display:block;width:100%;height:var(--zh-height,100dvh);container-type:inline-size;isolation:isolate;text-align:left}
@@ -663,6 +663,17 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 .shell .feed .native{overflow:hidden}
 @container zone (max-width:610px){.inside .feeds{grid-template-columns:minmax(0,1fr)}}
 
+
+.shell .tile.on[data-dim]{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;isolation:isolate}
+.shell .tile.on[data-dim]>*{pointer-events:none}
+.shell .tile.on[data-dim] .track{display:none}
+.shell .tile.on[data-dim]:after{content:'';position:absolute;inset:0 auto 0 0;width:var(--level);background:#f4a22555;pointer-events:none;z-index:-1}
+.shell[data-style=bubble] .tile.on[data-dim]{background:linear-gradient(to right,#94561d var(--level),#29292b var(--level))!important;color:white}
+.shell[data-style=bubble] .tile.on[data-dim] :is(i,small){color:#ffe0ac}
+.shell[data-style=bubble] .tile.on[data-dim]:after{display:none}
+.shell .tile.on[data-dim].sliding{transform:none;box-shadow:inset 0 0 0 2px #ffc45b}
+.shell .tile.on[data-dim].sliding small{font-weight:700;font-variant-numeric:tabular-nums}
+.shell .category .floor span{overflow-wrap:anywhere;min-width:0}
 `;
 const list = o => Object.keys(o || {});
 const unique = a => [...new Set(a)];
@@ -852,6 +863,36 @@ function layoutFor(c,over={}){
   const order=unique([...(over.order||[]),...(c.sections||[]),...list(names)]).filter(k=>Object.hasOwn(names,k));
   return {order,hidden:(over.hidden||c.hidden_sections||[]).filter(k=>k!=='summary'),sizes:{...c.sizes,...over.sizes},heights:{...c.heights,...over.heights},titles:{...c.titles,...over.titles},items:{...c.item_order,...over.items}};
 }
+const standardCategories=[
+      ['security','Sicherheit','shield-half-full'],['heating','Heizung','thermometer'],
+      ['lights','Lichter','lightbulb'],['media','Media','play-box'],
+      ['switches','Schalter','power-socket-eu'],['mowers','Mähroboter','robot-mower'],
+      ['other','Weitere Geräte & Sensoren','devices']
+    ];
+function autoCategory(id,h,m){
+    const d=domain(id),dc=h.states[id]?.attributes?.device_class;
+    if(['lock','alarm_control_panel','cover','camera','siren'].includes(d)||
+      m.openings.includes(id)||m.alarms.includes(id)||
+      (d==='binary_sensor'&&[...contacts,...hazards,'motion','tamper','lock','problem'].includes(dc)))return 'security';
+    if(['climate','water_heater','humidifier','fan'].includes(d)||d==='sensor'&&['temperature','humidity'].includes(dc))return 'heating';
+    if(d==='light')return 'lights';
+    if(['media_player','remote'].includes(d))return 'media';
+    if(d==='switch')return 'switches';
+    if(d==='lawn_mower')return 'mowers';
+    return 'other';
+  }
+function categoryList(room){
+  const cfg=room.room_categories||{};
+  const all=new Map(standardCategories.map(row=>[row[0],row]));
+  for(const [k,name] of Object.entries(cfg.custom||{})){
+    if(/^custom_[0-9]+$/.test(k)&&typeof name==='string'&&name.trim())all.set(k,[k,name,'shape-outline',true]);
+  }
+  return orderItems([...all.keys()],Array.isArray(cfg.order)?cfg.order:[]).map(k=>all.get(k));
+}
+function assignedCategory(room,id,keys,automatic){
+  const choice=room.room_categories?.assign?.[id];
+  return choice==='hidden'||keys.includes(choice)?choice:automatic;
+}
 const orderItems=(ids,order=[])=>unique([...order,...ids]).filter(id=>ids.includes(id));
 function reorder(ids,from,to){
   const a=[...ids];
@@ -909,6 +950,12 @@ function validateConfig(config){
     if(!object(v)||typeof v.name!=='string'||!v.name.trim())throw Error('Name fehlt');
   for(const r of config.rooms||[]){
     for(const k of ['controls','ignored','aliases','entity_order'])if(r[k]!=null&&!strings(r[k]))throw Error('Ungültig · '+k);
+    if(r.room_categories!=null){
+      const x=r.room_categories;
+      if(!object(x)||x.order!=null&&!strings(x.order)||x.custom!=null&&(!object(x.custom)||Object.entries(x.custom).some(([k,v])=>!/^custom_[0-9]+$/.test(k)||typeof v!=='string'||!v.trim()||v.length>60)))throw Error('Raumkategorien');
+      const available=categoryList(r).map(([k])=>k);
+      if(x.assign!=null&&(!object(x.assign)||Object.values(x.assign).some(k=>k!=='hidden'&&!available.includes(k))))throw Error('Raumkategorien');
+    }
     if(r.entities!=null&&!object(r.entities))throw Error('Ungültiger Raum');
   }
   return config;
@@ -940,7 +987,16 @@ function supports(h,id,action){
   return (valid(s)||(d==='scene'&&s?.state==='unknown'))&&h.connected!==false&&flag!==undefined&&(!flag||!!(s.attributes.supported_features&flag))&&(!h.services?.[d]||!!h.services[d][action]);
 }
 
-const translationRows=`Lichter|Lights|Lumières|Luuchten
+const translationRows=`Raumkategorien|Room categories|Catégories de la pièce|Raumkategorien
+Neue Kategorie|New category|Nouvelle catégorie|Nei Kategorie
+Kategorie hinzufügen|Add category|Ajouter une catégorie|Kategorie derbäisetzen
+Kategorien zurücksetzen|Reset categories|Réinitialiser les catégories|Kategorien zerécksetzen
+Im Raum ausblenden|Hide in room|Masquer dans la pièce|Am Raum verstoppen
+Eindeutigen Namen eingeben|Enter a unique name|Saisissez un nom unique|Gitt en eenzegaartegen Numm an
+Kategorie entfernen und Geräte automatisch zuordnen?|Remove category and return its devices to automatic grouping?|Supprimer la catégorie et rétablir le classement automatique des appareils ?|Kategorie läschen an Apparater automatesch zouuerdnen?
+Leere Kategorien bleiben ausgeblendet. Schnellzugriffe bleiben unverändert.|Empty categories stay hidden. Room shortcuts are unchanged.|Les catégories vides restent masquées. Les raccourcis ne changent pas.|Eidel Kategorië bleiwen ausgeblent. D'Ofkierzunge bleiwen onverännert.
+Keine sichtbaren Geräte|No visible devices|Aucun appareil visible|Keng siichtbar Apparater
+Lichter|Lights|Lumières|Luuchten
 Media|Media|Médias|Medien
 Kälter|Decrease temperature|Baisser la température|Temperatur erof
 Wärmer|Increase temperature|Augmenter la température|Temperatur erop
@@ -1641,6 +1697,13 @@ async function writeDashboard(h,path,base,config){
   await h.callWS({type:'lovelace/config/save',url_path:path,config:{...current,strategy:{...config,type:'custom:heem'}}});
 }
 const editorCSS=`
+.catAssign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ffffff14}
+.catAssign span,.catOrder .grow{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.catAssign select{width:100%;text-overflow:ellipsis}
+.catNew{margin:12px 0 24px}.catNew input{flex:1}
+.catOrder small{background:#ffffff14;padding:3px 7px;border-radius:20px;flex:none}
+@container(max-width:370px){.catAssign{grid-template-columns:minmax(0,1fr);gap:6px}.item.catOrder{gap:2px}}
+
 details.waste-rule{background:#ffffff0b;border-radius:17px;margin:6px 0;padding:10px 12px}
 .waste-rule summary{display:flex;align-items:center;gap:12px;min-height:36px;font-size:16px;cursor:pointer}
 .waste-rule summary:after{content:'⌄';margin-left:auto}.waste-rule[open] summary:after{content:'⌃'}
@@ -1852,7 +1915,7 @@ class HeemEditor extends HTMLElement {
     const top=reset?0:this.q('main')?.scrollTop||0;
     const p=this.page,c=this.c;
     this.lang=this.overrideLang||langOf(c,this.h);
-    const title=p==='catalog'?'Zum Dashboard hinzufügen':p==='view'?'Ansicht bearbeiten':p==='block'?'Karten':p==='index'?'Einstellungen':p==='room'?'Raum bearbeiten':p==='controls'?'Schnellzugriffe':pages[p][0];
+    const title=p==='catalog'?'Zum Dashboard hinzufügen':p==='view'?'Ansicht bearbeiten':p==='block'?'Karten':p==='index'?'Einstellungen':p==='room'?'Raum bearbeiten':p==='controls'?'Schnellzugriffe':p==='categories'?'Raumkategorien':pages[p][0];
     const back=p==='index'?'':button('back',ic('chevron-left'),'','aria-label="Zurück"');
     this.shadowRoot.innerHTML=`<style>${editorCSS}</style><div class="frame"><header>${back}<h2 class="grow">${title}</h2><small class="accent">HEEM</small></header><main>${this.content()}</main><div role="alert" class="error"></div>${this.onSave?`<footer>${button('cancel','Abbrechen')}${button('save','Speichern','save',this.dirty?'':'disabled')}</footer>`:''}</div>`;
     this.q('main').lang=this.lang;this.iconPicker();this.previewCard();translateUI(this.shadowRoot,this.lang);
@@ -2298,11 +2361,66 @@ class HeemEditor extends HTMLElement {
     if(op==='newCar'){const el=this.q('details:last-of-type');el.open=true;el.scrollIntoView({block:'nearest'})}
     return true;
   }
+  categoryEditor(model){
+    const room=model.rooms[this.room],groups=categoryList(room),r=this.rooms[this.room];
+    const keys=groups.map(([key])=>key);
+    const titles=Object.fromEntries(groups.map(([key,title,,custom])=>[key,custom?title:translateText(title,this.lang)]));
+    this.items=groups.map(([key])=>[key,titles[key]]);
+    this.categoryIds=list(room.entities).filter(id=>!this.c.exclude?.includes(id));
+    const counts=new Map(keys.map(k=>[k,0]));
+    const entities=this.categoryIds.map((id,i)=>{
+      const auto=autoCategory(id,this.h,model),key=assignedCategory(room,id,keys,auto);
+      if(key!=='hidden')counts.set(key,counts.get(key)+1);
+      const label=esc(room.entities[id]||this.name(id));
+      const options={'':translateText('Automatisch',this.lang)+' · '+titles[auto],hidden:translateText('Im Raum ausblenden',this.lang),...titles};
+      const current=r.room_categories?.assign?.[id]||'';
+      return `<label class="catAssign"><span data-raw>${label}<small>${esc(id)}</small></span><select data-cat-id="${i}" data-raw aria-label="${label} · ${esc(id)}">${list(options).map(k=>`<option value="${esc(k)}"${k===current?' selected':''}>${esc(options[k])}</option>`).join('')}</select></label>`;
+    }).join('');
+    const rows=groups.map(([key,,,custom],i)=>{
+      const name=esc(titles[key]);
+      const ctrl=(op,icon,title,disabled=false)=>button(op+':'+i,ic(icon),op==='handle'?'handle':'',`aria-label="${title} · ${name}" ${disabled?'disabled':''}`);
+      return `<div class="item catOrder" data-i="${i}">${ctrl('handle','drag-horizontal-variant','Sortieren')}<span class="grow" data-raw>${name}</span><small>${counts.get(key)}</small>${custom?ctrl('dropCategory','minus-circle-outline','Entfernen'):''}${ctrl('up','chevron-up','Nach oben',!i)}${ctrl('down','chevron-down','Nach unten',i===groups.length-1)}</div>`;
+    }).join('');
+    return '<p data-raw>'+esc(room.name)+'</p><p>Am Griff ziehen oder mit den Pfeilen sortieren.</p>'+rows+
+      '<div class="line catNew"><input type="text" maxlength="60" data-cat-name aria-label="Neue Kategorie" placeholder="Neue Kategorie">'+button('addCategory',ic('plus'),'','aria-label="Kategorie hinzufügen"')+'</div>'+
+      '<h3>Geräte</h3><p>Leere Kategorien bleiben ausgeblendet. Schnellzugriffe bleiben unverändert.</p>'+
+      (entities||'<p>Noch keine Einträge.</p>')+button('resetCategories',ic('restore')+'Kategorien zurücksetzen','add');
+  }
+  saveCategories(layout){
+    const r=this.rooms[this.room];
+    if(layout)r.room_categories=layout;else delete r.room_categories;
+    this.c.rooms=this.rooms;
+    this.changed();this.render();
+  }
+  categoryAction(op,i){
+    const r=this.rooms[this.room],layout=r.room_categories||{};
+    if(op==='resetCategories'){
+      if(window.confirm(translateText('Kategorien zurücksetzen',this.lang)+'?'))this.saveCategories(null);
+    }else if(op==='addCategory'){
+      const input=this.q('[data-cat-name]'),name=input.value.trim();
+      if(!name||this.items.some(([,title])=>norm(title)===norm(name))){
+        this.q('.error').textContent=translateText('Eindeutigen Namen eingeben',this.lang);
+        input.focus();return;
+      }
+      const custom={...layout.custom};
+      let n=1;while(Object.hasOwn(custom,'custom_'+n))n++;
+      custom['custom_'+n]=name;
+      this.saveCategories({...layout,custom});
+      this.q('[data-cat-name]')?.focus({preventScroll:true});
+    }else if(op==='dropCategory'){
+      const key=this.items[i]?.[0];
+      if(!Object.hasOwn(layout.custom||{},key)||!window.confirm(translateText('Kategorie entfernen und Geräte automatisch zuordnen?',this.lang)))return;
+      const custom={...layout.custom};delete custom[key];
+      const assign=Object.fromEntries(Object.entries(layout.assign||{}).filter(([,v])=>v!==key));
+      this.saveCategories({custom,assign,order:this.items.map(([k])=>k).filter(k=>k!==key)});
+    }
+  }
   floorFields(r){
     const floor=areaFloor(this.h,r);
     const names=unique([...Object.values(this.h.floors||{}).map(f=>f.name),...this.rooms.map(x=>x.floor)].filter(Boolean));
     return `<label class="field"><span>Etage</span><input type="text" list="floors" data-field="floor" value="${esc(r.floor)}" placeholder="${esc(floor?.name||'Automatisch')}"></label><datalist id="floors">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`+
-      button('controls',ic('gesture-tap-button')+'Schnellzugriffe bearbeiten','add');
+      button('controls',ic('gesture-tap-button')+'Schnellzugriffe bearbeiten','add')+
+      button('categories',ic('shape-outline')+'Raumkategorien','add');
   }
   quickSetup(room){
     const r=this.rooms[this.room],ids=roomControls(room,this.h);
@@ -2404,6 +2522,7 @@ class HeemEditor extends HTMLElement {
     // Keep automatically discovered entities dynamic until their own list is edited.
     this.rooms=m.rooms.map((r,i)=>({...r,entities:c.rooms?.[i]?.entities||{}}));
     let intro='',add='',items=[],details='';
+    if(p==='categories')return this.categoryEditor(m);
     if(p==='controls'){
       ({intro,items,details}=this.quickSetup(m.rooms[this.room]));
     }else if(p==='sections'){
@@ -2457,6 +2576,16 @@ class HeemEditor extends HTMLElement {
   }
   input(t){
     const c=this.c,p=this.page,{field:k,label,section}=t.dataset;
+    if(p==='categories'){
+      if(t.dataset.catId===undefined)return;
+      const i=Number(t.dataset.catId),id=this.categoryIds[i],value=t.value;
+      if(!id||value&&value!=='hidden'&&!this.items.some(([key])=>key===value))return;
+      const layout=this.rooms[this.room].room_categories||{},assign={...layout.assign};
+      if(value)assign[id]=value;else delete assign[id];
+      this.saveCategories({...layout,assign});
+      this.q('[data-cat-id="'+i+'"]')?.focus({preventScroll:true});
+      return;
+    }
     if(this.visualInput(t,k)||this.extraInput(t,k)||this.setupInput(t,k))return;
     if(t.hasAttribute('data-search'))return this.search(t.value);
     if(section){
@@ -2482,7 +2611,11 @@ class HeemEditor extends HTMLElement {
   }
   storeItems(reorder=true){
     const p=this.page,c=this.c,ids=this.items.map(([id])=>id);
-    if(p==='controls'){this.rooms[this.room].controls=ids;c.rooms=this.rooms}
+    if(p==='categories'){
+      const r=this.rooms[this.room];
+      r.room_categories={...r.room_categories,order:ids};c.rooms=this.rooms;
+    }
+    else if(p==='controls'){this.rooms[this.room].controls=ids;c.rooms=this.rooms}
     else if(p==='rooms')c.rooms=ids.map(i=>this.rooms[i]);
     else if(p==='sections'||p==='exclude'||p==='openings'||p==='alarms')c[p]=ids;
     else if(p==='room'){
@@ -2505,10 +2638,11 @@ class HeemEditor extends HTMLElement {
     if(!action||this.busy)return;
     const [op,v]=action.split(':'),i=+v,c=this.c,p=this.page;
     if(op==='handle')return;
+    if(p==='categories'&&['addCategory','dropCategory','resetCategories'].includes(op))return this.categoryAction(op,i);
     if(op==='pickType')return this.chooseCatalogCard(i);
     if(this.visualAction(op,v))return;
     try{if(this.extraAction(op,v))return}catch(e){this.q('.error').textContent=translateText(e.message,this.lang);return}
-    if(op==='controls'||op==='types'){
+    if(op==='controls'||op==='types'||op==='categories'){
       this.picking=false;this.page=op;return this.render(true);
     }
     if(op==='clearTint'){
@@ -2541,7 +2675,7 @@ class HeemEditor extends HTMLElement {
     }
     if(['page','back','room'].includes(op)){
       this.picking=false;this.renaming=false;
-      this.page=op==='page'?v:op==='room'?'room':['catalog','block'].includes(p)?(this.viewBlock?'view':this.roomBlock?'room':'blocks'):p==='view'?'views':p==='room'?'rooms':p==='controls'?'room':'index';
+      this.page=op==='page'?v:op==='room'?'room':['catalog','block'].includes(p)?(this.viewBlock?'view':this.roomBlock?'room':'blocks'):p==='view'?'views':p==='room'?'rooms':['categories','controls'].includes(p)?'room':'index';
       if(op==='room')this.room=i;
       return this.render(true);
     }
@@ -2576,6 +2710,7 @@ class HeemEditor extends HTMLElement {
       if(p==='room'){
         const r=this.rooms[this.room];r.ignored=unique([...(r.ignored||[]),id]);
         if(r.controls)r.controls=r.controls.filter(x=>x!==id);
+        if(r.room_categories?.assign)delete r.room_categories.assign[id];
       }
       if(p==='openings'||p==='alarms')c['auto_'+p]=false;
       this.items.splice(i,1);this.storeItems();
@@ -3704,6 +3839,11 @@ class HeemPanel extends HTMLElement {
     this.held=null;const id=b.dataset.do.slice(7);
     this.gesture={id,b,pointer:e.pointerId,x:e.clientX,y:e.clientY,initial:this.percent(id),canDim:this.dimmable(id)&&!!b.querySelector('.track')};
     b.setPointerCapture(e.pointerId);
+    // A stationary press on a dimmer opens details on release, so a slow drag can still start.
+    if(this.gesture.canDim&&b.classList.contains('tile')){
+      this.gesture.started=Date.now();
+      return;
+    }
     this.hold=setTimeout(()=>{this.gesture=null;this.held=b;if(b.dataset?.entity)this.shortcutAction(b,'hold');else this.info(id)},550);
   }
   moveLight(e){
@@ -3712,11 +3852,12 @@ class HeemPanel extends HTMLElement {
     const dx=Math.abs(e.clientX-g.x),dy=Math.abs(e.clientY-g.y);
     if(!g.sliding&&Math.max(dx,dy)<7)return;
     this.stopHold();this.held=g.b;
-    if(!g.sliding&&(!g.canDim||dy>dx)){g.scroll=true;return}
+    if(!g.sliding&&(!g.canDim||dy>=dx)){g.scroll=true;return}
     const track=g.b.querySelector('.track');
-    if(!track||!this.dimmable(g.id)){g.scroll=true;return}
+    if(!track||!this.dimmable(g.id)||g.b.dataset.do!=='toggle:'+g.id){g.scroll=true;return}
     const quick=g.b.classList.contains('rc');
-    const rect=(quick?g.b.parentElement:track).getBoundingClientRect();
+    const rect=(quick?g.b.parentElement:g.b).getBoundingClientRect();
+    if(!rect.width)return;
     const pct=quick?g.initial+100*(e.clientX-g.x)/rect.width:100*(e.clientX-rect.left)/rect.width;
     g.sliding=true;g.pct=Math.max(1,Math.min(100,Math.round(pct)));
     g.b.style.setProperty('--level',g.pct+'%');g.b.classList.add('sliding');
@@ -3724,8 +3865,12 @@ class HeemPanel extends HTMLElement {
   }
   endLight(e){
     const g=this.gesture;if(!g||e&&e.pointerId!==g.pointer)return;
+    if(e?.type==='pointerup'&&g.b&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY))this.moveLight(e);
     this.stopHold();this.gesture=null;
-    if(e?.type==='pointerup'&&g.sliding&&!g.scroll&&this.dimmable(g.id))this.brightness(g.id,g.pct);
+    if(e?.type==='pointerup'&&g.started!=null&&!g.sliding&&!g.scroll&&Date.now()-g.started>=550&&g.b.isConnected&&g.b.dataset.do==='toggle:'+g.id){
+      this.held=g.b;return this.info(g.id);
+    }
+    if(e?.type==='pointerup'&&g.sliding&&!g.scroll&&this.dimmable(g.id)&&g.b?.isConnected&&g.b.dataset.do==='toggle:'+g.id&&!this.pending.has(g.id))this.brightness(g.id,g.pct);
     else if(g.sliding)this.paint();
   }
   async camera(id){
@@ -3931,34 +4076,20 @@ class HeemPanel extends HTMLElement {
       'rc'+(!valid(s)?' dim':''),attrs+style+(caption?' data-caption':'')+(status?` data-room-state="${status}"`:''));
   }
   get bubble(){return this.shell?.dataset?.style==='bubble'}
-  roomCategory(id){
-    const d=domain(id),dc=this.h.states[id]?.attributes?.device_class;
-    if(['lock','alarm_control_panel','cover','camera','siren'].includes(d)||
-      this.m.openings.includes(id)||this.m.alarms.includes(id)||
-      (d==='binary_sensor'&&[...contacts,...hazards,'motion','tamper','lock','problem'].includes(dc)))return 'security';
-    if(['climate','water_heater','humidifier','fan'].includes(d)||d==='sensor'&&['temperature','humidity'].includes(dc))return 'heating';
-    if(d==='light')return 'lights';
-    if(['media_player','remote'].includes(d))return 'media';
-    if(d==='switch')return 'switches';
-    if(d==='lawn_mower')return 'mowers';
-    return 'other';
-  }
   roomCategories(room){
-    const groups=[
-      ['security','Sicherheit','shield-half-full'],['heating','Heizung','thermometer'],
-      ['lights','Lichter','lightbulb'],['media','Media','play-box'],
-      ['switches','Schalter','power-socket-eu'],['mowers','Mähroboter','robot-mower'],
-      ['other','Weitere Geräte & Sensoren','devices']
-    ];
+    const groups=categoryList(room),keys=groups.map(([k])=>k);
     const items=new Map(groups.map(([key])=>[key,[]]));
-    for(const id of list(room.entities))items.get(this.roomCategory(id)).push(id);
-    return groups.map(([key,title,icon])=>{
+    for(const id of list(room.entities)){
+      const key=assignedCategory(room,id,keys,autoCategory(id,this.h,this.m));
+      items.get(key)?.push(id);
+    }
+    return groups.map(([key,title,icon,custom])=>{
       const ids=items.get(key);
       if(!ids.length)return '';
       const wide=id=>['cover','climate','media_player'].includes(domain(id));
       const ordered=room.manual_order?ids:[...ids.filter(id=>!wide(id)),...ids.filter(wide)];
       const tiles=ordered.map(id=>this.categoryTile(room,id,wide(id))).join('');
-      return `<section class="category" data-category="${key}"><h2 class="floor">${ic(icon)}${title}</h2><div class="grid">${tiles}</div></section>`;
+      return `<section class="category" data-category="${key}"><h2 class="floor">${ic(icon)}${custom?'<span data-raw>'+esc(title)+'</span>':esc(title)}</h2><div class="grid">${tiles}</div></section>`;
     }).join('');
   }
   roomCommands(id){
@@ -4007,7 +4138,7 @@ class HeemPanel extends HTMLElement {
     const expand=button('go:r'+i,ic('arrow-expand'),'round','aria-label="'+esc(translateText('Vollbild',this.lang))+'"');
     const close=button('close',ic('close'),'round','aria-label="'+esc(translateText('Schließen',this.lang))+'"');
     return '<div class="grip" aria-hidden="true"></div><div class="row"><div class="roomTitle"><i>'+ic(room.icon||'home-outline')+'</i><h2 data-raw>'+esc(room.name)+'</h2></div>'+expand+close+'</div>'+
-      this.roomCategories(room)+'<div role="alert" class="deviceError"></div>';
+      (this.roomCategories(room)||'<p>Keine sichtbaren Geräte</p>')+'<div role="alert" class="deviceError"></div>';
   }
   openBubbleRoom(i){
     const room=this.m.rooms[i];

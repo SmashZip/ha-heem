@@ -1,5 +1,14 @@
 # HEEM changelog
 
+## v2.0.0-rc.14 · Graphite and Porcelain
+
+- Choose HEEM Flow in the three-dot menu. Under Flow room cards, choose Graphite for a compact list or Porcelain for tiles. For the demo pairings, set Graphite to Dark and Porcelain to Light. Both support Light, Dark and Automatic. Existing Flow users start with tiles and retain their color mode.
+- Layout and color mode are stored per user, dashboard and browser. Room shortcuts are shared dashboard settings. Other designs keep their existing layouts.
+- In automatic mode, Flow shows up to three active device shortcuts per room, prioritizing alerts and a mix of device types. Each icon represents one entity. Tap the room name for all devices.
+- In Settings → Rooms → select a room → Edit shortcuts, choose and reorder up to eight devices. Edit the MDI icon, active color, label, tap, double tap or hold action. Editing a shortcut saves the current selection as a manual list. Use automatic selection to resume dynamic selection.
+- Manual shortcuts default to Always show, so an off light can be turned back on. Set Visibility in Flow to Only when active or Hide in Flow for individual shortcuts. A hidden shortcut is still available in the room unless separately excluded. An empty manual list intentionally shows no shortcuts.
+- Lights, switches and fans toggle directly by default. Blinds, media, sensors and climate open controls or details. Drag supported lit lights to dim. Layout and color combinations can be changed without reconfiguring shortcuts.
+
 ## v2.0.0-rc.13 · Dark mode for HEEM Flow
 
 - Select HEEM Flow in the three-dot menu. Under HEEM Flow · Color mode, choose Light (default), Dark or Automatic. The same setting is in This device.

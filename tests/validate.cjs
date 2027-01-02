@@ -802,5 +802,34 @@ const hass = {
   assert.equal(fp.shell.dataset.flow,'day');
   assert.equal(fp.mode,'dusk');
 
+  // RC14 presets are local. Automatic icons reflect live devices, manual choices keep order.
+  await fp.act('flowLayout:list');
+  assert.equal(fp.shell.dataset.rooms,'list');
+  assert.equal(newBrowser('flow13').flowLayout,'list');
+  assert.equal(newBrowser('other13').flowLayout,'tiles');
+  await fp.act('flowLayout:unknown');
+  assert.equal(fp.flowLayout,'list');
+  fp.theme='glass';fp.backdrop();assert.equal(fp.shell.dataset.rooms,undefined);
+  const local14={...bubbleRoom,entities:{...bubbleRoom.entities,'light.b':'Lamp B','switch.b':'Outlet'}};
+  const calls14=[];
+  const h14={...bh,states:{...bh.states,'light.a':{state:'off',attributes:{}},'light.b':{state:'on',attributes:{}},'switch.b':{state:'on',attributes:{}}},callService:async(...a)=>calls14.push(a)};
+  const ui14=Object.assign(Object.create(panel.prototype),{c:{},lang:'en',pending:new Set(),shell:{dataset:{style:'flow'}},h:h14,m:{...bp.m,lights:['light.a','light.b'],rooms:[local14]}});
+  assert.deepEqual([...ui14.flowControls(local14)],['binary_sensor.window','light.b','cover.shade']);
+  assert.match(ui14.floorCards(),/toggle:light.b/);
+  assert.match(ui14.floorCards(),/info:binary_sensor.window/);
+  for(const id of ['light.b','binary_sensor.window','cover.shade','media_player.tv'])h14.states[id]={state:'unavailable',attributes:{}};
+  assert.deepEqual([...ui14.flowControls(local14)],['switch.b']);
+  await ui14.act('toggle:switch.b');
+  assert.equal(calls14.length,1);assert.equal(calls14[0][1],'turn_off');
+  assert.equal(calls14[0][2].entity_id,'switch.b');
+  local14.controls=['light.a','switch.b','light.b','binary_sensor.window'];
+  local14.control_options={'light.a':{visibility:'active'},'switch.b':{visibility:'hidden'},'light.b':{tap:'info',icon:'mdi:star',color:'#b26317'}};
+  assert.deepEqual([...ui14.flowControls(local14)],['light.b','binary_sensor.window']);
+  assert.match(ui14.floorCards(),/mdi:star/);
+  assert.match(ui14.floorCards(),/info:light.b/);
+  h14.states['light.a'].state='on';
+  assert.equal(ui14.flowControls(local14)[0],'light.a');
+  ui14.shell.dataset.style='bubble';
+  assert.match(ui14.floorCards(),/toggle:switch.b/);
   console.log('HEEM checks passed');
 })().catch(err=>{console.error(err);process.exitCode=1});

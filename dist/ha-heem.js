@@ -52,7 +52,7 @@ not liable for losses or damages arising from its use.
 
 Project: https://github.com/SmashZip/ha-heem
 */
-/* HEEM 2.0.0-rc.13 | Home Assistant dashboard strategy + responsive panel
+/* HEEM 2.0.0-rc.14 | Home Assistant dashboard strategy + responsive panel
  * Standalone ES module. All household configuration comes from Lovelace.
  */
 const CSS = `:host{display:block;width:100%;height:var(--zh-height,100dvh);container-type:inline-size;isolation:isolate;text-align:left}
@@ -682,23 +682,23 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
  --warm:var(--highlight);--space:11px
 }
 .shell[data-style=flow]{
- --ink:#192f29;--surface:#fff;--design-rim:#10251c0b;--fog:none;
- --softInk:#516760;--sub:#edf2ed;--highlight:#27694e;--sheet:#f4f6f1;--player-key:#16372e
+ --ink:#28252a;--surface:#fff;--design-rim:#10251c0b;--fog:none;
+ --softInk:#706b70;--sub:#efece8;--highlight:#6955b1;--sheet:#faf8f5;--player-key:#41365f
 }
-.shell[data-style=flow] .sky{background:#f4f6f1!important;filter:none}
+.shell[data-style=flow] .sky{background:#faf8f5!important;filter:none}
 .shell[data-style=flow] .sky:after{background:none}
 .shell[data-style=flow] :is(h1,h2,.summary button){text-shadow:none}
-.shell[data-style=flow] :is(nav.glass,aside.glass){--ink:#fff;background:#1d3933;color:white;--gold:#c5f9d5}
-.shell[data-style=flow] :is(nav,aside) button[aria-current]{background:#ffffff21;color:#c5f9d5}
-.shell[data-style=flow] dialog:not(.bubbleSheet){--glass:#29463e;--mat:#29463e;--ink:white;--warm:#ffca87;--edge:inset 0 0 0 1px #ffffff18;background:#15332d;color:white}
+.shell[data-style=flow] :is(nav.glass,aside.glass){--ink:#fff;background:#28262e;color:white;--gold:#d2c5ff}
+.shell[data-style=flow] :is(nav,aside) button[aria-current]{background:#ffffff21;color:#d2c5ff}
+.shell[data-style=flow] dialog:not(.bubbleSheet){--glass:#383444;--mat:#383444;--ink:white;--warm:#ffca87;--edge:inset 0 0 0 1px #ffffff18;background:#201f27;color:white}
 .shell[data-style=flow] main :is(h3,.dim,.roomhead small,.event small,.health small,.tile small){color:var(--softInk)}
 .shell[data-style=flow] main :is(.banner,.overlay,.photo,.photo small,.editbar,.edithead,.reorderItems,.spot,.notice){color:white}
-.shell[data-style=flow] main :is(.editbar,.edithead,.reorderItems){background:#1d3933;border-radius:20px}
-.shell[data-style=flow] .summary ha-icon{color:#26785b}
+.shell[data-style=flow] main :is(.editbar,.edithead,.reorderItems){background:#28262e;border-radius:20px}
+.shell[data-style=flow] .summary ha-icon{color:#6955b1}
 .shell[data-style=flow] .roomcard:nth-child(4n+2){--tone:#ffedc7;--glyph:#895009}
 .shell[data-style=flow] .roomcard:nth-child(4n+3){--tone:#ebe3fc;--glyph:#695391}
 .shell[data-style=flow] .roomcard:nth-child(4n+4){--tone:#dcebf9;--glyph:#295e96}
-.shell[data-style=flow] .roomhead i{background:var(--tone,#dceee5);color:var(--bubbleIcon,var(--glyph,#236754))}
+.shell[data-style=flow] .roomhead i{background:var(--tone,#ece6fb);color:var(--bubbleIcon,var(--glyph,#6955b1))}
 .shell[data-style=flow] .roomgrid .rc[data-room-state]:not([data-tinted]),.shell[data-style=flow] main .countChip{
  background:color-mix(in srgb,var(--lit-edge,var(--count)) 22%,white);
  color:color-mix(in srgb,var(--lit-edge,var(--count)) 54%,#121a19)
@@ -707,9 +707,9 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 .shell[data-style=flow] .roomgrid .rc[data-room-state=alert]:not([data-tinted]){background:#ffe0dc;color:#962c25}
 .shell[data-style=flow] .countChip ha-icon{color:inherit}
 .shell[data-style=flow] [data-tinted]{color:white}
-.shell[data-style=flow] .roomActions.thermostat{background:#e8eee8}
+.shell[data-style=flow] .roomActions.thermostat{background:#eae6f0}
 .shell[data-style=flow] .inlineCmd[data-do$=":media_play"]{color:white}
-.shell[data-style=flow] .bubbleSheet .grip:before{background:#192f2930}
+.shell[data-style=flow] .bubbleSheet .grip:before{background:#28252a30}
 .shell[data-style=flow] .category .tile[data-room-state] i{color:var(--lit-base,#854e00)}
 .shell[data-style=flow] :is(.roomTitle i,main .tile i,.category .tile i){background:var(--sub)}
 .shell[data-style=flow] :is(.tile.on,.category .tile.on){background:linear-gradient(to right,#ffca72 var(--level,100%),#f6ead4 var(--level,100%))!important;color:#392915}
@@ -778,24 +778,24 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 }
 @media(prefers-reduced-transparency:reduce){.shell[data-style=glass]{--surface:#203552;--fog:none}}
 
-.shell[data-style=flow] .category .tile:not([data-room-state]) i{color:#49645b}
+.shell[data-style=flow] .category .tile:not([data-room-state]) i{color:#635d70}
 .shell[data-style=flow] .category .tile.on i{background:#ffdf9a}
 .shell[data-style=flow] .category .tile[data-room-state=alert] i{background:#fce0d9;color:#9a2831}
 .shell[data-style=flow] .category .tile[data-room-state=open] i{background:#daeefa;color:#215e92}
 .shell[data-style=flow] .category .tile[data-room-state=media] i{background:#eee3fc;color:#69449c}
 .shell[data-style=flow] .category .tile[data-room-state=heating] i{background:#ffebda;color:#994612}
 .shell[data-style=flow] main .roomcard.photo .roomhead small{color:#fff}
-.shell[data-style=flow] main :is(.choices,.quick,.primary){background:#dceee5;color:#184836}
-.shell[data-style=flow] main .choices button[aria-pressed=true]{background:#24694e;color:white}
+.shell[data-style=flow] main :is(.choices,.quick,.primary){background:#ece6fb;color:#453a5b}
+.shell[data-style=flow] main .choices button[aria-pressed=true]{background:#6955b1;color:white}
 .shell[data-style=flow] main .vehicle h3{color:var(--ink)}
 .shell[data-style=flow] main .vehicle{background:white;color:var(--ink)}
-.shell[data-style=flow] main .vehicle button{border-color:#16372e21}
-.shell[data-style=flow] .roomgrid .photo .rc:not([data-room-state]){background:#fff;color:#203e34}
-.shell[data-style=flow] .bubbleSheet .roomTitle small{color:#526a61}
-.shell[data-style=flow] .miniBar{background:#daebe0;box-shadow:0 0 0 1px #16372e10,0 6px 16px #16372e26}
+.shell[data-style=flow] main .vehicle button{border-color:#41365f21}
+.shell[data-style=flow] .roomgrid .photo .rc:not([data-room-state]){background:#fff;color:#292431}
+.shell[data-style=flow] .bubbleSheet .roomTitle small{color:#696174}
+.shell[data-style=flow] .miniBar{background:#eeeaf5;box-shadow:0 0 0 1px #41365f10,0 6px 16px #41365f26}
 .shell[data-style=glass] .miniBar{background:#132740f2}
 .shell[data-style=flow] .landscape .land{max-width:730px;right:0;left:auto}
-.shell[data-style=flow] .landscape{background:linear-gradient(#b9daca,#ffe4ae 68%)}
+.shell[data-style=flow] .landscape{background:linear-gradient(#c6c4df,#ffe4ae 68%)}
 @container(min-width:730px){.shell[data-style=flow] .landscape .land{mask-image:linear-gradient(90deg,transparent,black 24%)}}
 .shell[data-style=flow] main :is(.flowNode span,.zoneName small,.fuelGauge small,.pickup small){color:var(--softInk)}
 .shell[data-style=flow] main :is(.flowNode ha-icon,.todayLink){color:var(--highlight)}
@@ -807,12 +807,12 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 
 /* Flow keeps its layout and switches its own palette independently. */
 .shell[data-style=flow][data-flow=night]{
- color-scheme:dark;--ink:#eff8f3;--softInk:#b1c9bf;--sub:#2b3e38;--surface:#1b2b26;--sheet:#101e1a;
- --highlight:#a2e3bf;--design-rim:#d6ffed12;--player-key:#305849;
+ color-scheme:dark;--ink:#faf9ff;--softInk:#b3b2bf;--sub:#303038;--surface:#222228;--sheet:#19191f;
+ --highlight:#bbafff;--design-rim:#d6ffed12;--player-key:#564b78;
  --edge:inset 0 1px 0 #e0ffef0c,inset 0 0 0 1px var(--design-rim),0 4px 10px #0209061c
 }
-.shell[data-style=flow][data-flow=night] .sky{background:#0d1714!important}
-.shell[data-flow=night] :is(aside.glass,nav.glass){background:#172a23;box-shadow:inset 0 0 0 1px #b2ffe922,0 6px 24px #0005}
+.shell[data-style=flow][data-flow=night] .sky{background:#141418!important}
+.shell[data-flow=night] :is(aside.glass,nav.glass){background:#222228;box-shadow:inset 0 0 0 1px #d7cdff22,0 6px 24px #0005}
 .shell[data-flow=night] .landscape{background:linear-gradient(#142439,#44607a 68%);color:white;text-shadow:0 1px 4px #071525}
 .shell[data-flow=night] .landscape:after{background:linear-gradient(90deg,#0716208c,transparent 58%)}
 .shell[data-flow=night] .land stop:first-child{stop-color:#142439}
@@ -822,30 +822,65 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 .shell[data-flow=night] .land [fill="#92b9a2"]{fill:#344d63}
 .shell[data-flow=night] .land [fill="#fff4cc"]{fill:#a1bccd}
 .shell[data-flow=night] .land [fill="#659985"]{fill:#223e4c}
-.shell[data-flow=night] .land [fill="#347464"]{fill:#19353b}
-.shell[data-flow=night] .land [fill="#a5bf76"]{fill:#34584e}
+.shell[data-flow=night] .land [fill="#347464"]{fill:#2b2a41}
+.shell[data-flow=night] .land [fill="#a5bf76"]{fill:#524d69}
 .shell[data-flow=night] .land [fill="#f3deb1"]{fill:#657c84}
 .shell[data-flow=night] .land [fill="#bd5c3a"]{fill:#382d33}
 .shell[data-flow=night] .land [fill="#804636"]{fill:#ffcc78}
-.shell[data-flow=night] .land [fill="#488467"]{fill:#20443e}
-.shell[data-flow=night] .land [fill="#205948"],.shell[data-flow=night] .land [fill="#20594d"]{fill:#0a2324}
-.shell[data-style=flow][data-flow=night] .roomhead i{background:color-mix(in srgb,var(--glyph,#419777) 38%,#142721);color:var(--bubbleIcon,var(--tone,#a4e7c7))}
+.shell[data-flow=night] .land [fill="#488467"]{fill:#3d3951}
+.shell[data-flow=night] .land [fill="#205948"],.shell[data-flow=night] .land [fill="#20594d"]{fill:#252535}
+.shell[data-style=flow][data-flow=night] .roomhead i{background:color-mix(in srgb,var(--glyph,#9280ce) 38%,#24222c);color:var(--bubbleIcon,var(--tone,#c6baff))}
 .shell[data-style=flow][data-flow=night] .roomgrid .rc[data-room-state]:not([data-tinted]),.shell[data-style=flow][data-flow=night] main .countChip{
- background:color-mix(in srgb,var(--lit-edge,var(--count)) 23%,#13241e);
+ background:color-mix(in srgb,var(--lit-edge,var(--count)) 23%,#22222b);
  color:color-mix(in srgb,var(--lit-edge,var(--count)) 42%,white)
 }
 .shell[data-style=flow][data-flow=night] .roomgrid .rc[data-room-state=lit]:not([data-tinted]),.shell[data-style=flow][data-flow=night] main .countChip[data-do$=":lights"]{background:#513b19;color:#ffda8b}
 .shell[data-style=flow][data-flow=night] .summary ha-icon,.shell[data-style=flow][data-flow=night] .category .tile:not([data-room-state]) i{color:var(--softInk)}
-.shell[data-style=flow][data-flow=night] .category .tile[data-room-state] i{background:color-mix(in srgb,var(--lit-edge,#ebac46) 18%,#13211e);color:var(--lit-icon,#ffd28c)}
+.shell[data-style=flow][data-flow=night] .category .tile[data-room-state] i{background:color-mix(in srgb,var(--lit-edge,#ebac46) 18%,#24232c);color:var(--lit-icon,#ffd28c)}
 .shell[data-style=flow][data-flow=night] :is(.tile.on,.category .tile.on){background:linear-gradient(to right,#88511c var(--level,100%),#322a20 var(--level,100%))!important;color:#fff4de}
 .shell[data-style=flow][data-flow=night] .category .tile.on[data-room-state=lit] :is(i,small),.shell[data-style=flow][data-flow=night] main .tile.on :is(i,small){color:#ffe3a9}
-.shell[data-style=flow][data-flow=night] :is(.roomActions.thermostat,.roomgrid .photo .rc:not([data-room-state])){background:#10201c;color:var(--ink)}
+.shell[data-style=flow][data-flow=night] :is(.roomActions.thermostat,.roomgrid .photo .rc:not([data-room-state])){background:#17171d;color:var(--ink)}
 .shell[data-style=flow][data-flow=night] .bubbleSheet .grip:before{background:#aac9be70}
 .shell[data-style=flow][data-flow=night] .bubbleSheet .roomTitle small{color:var(--softInk)}
 .shell[data-style=flow][data-flow=night] main :is(.vehicle,.choices,.quick,.primary){background:var(--surface);color:var(--ink)}
 .shell[data-style=flow][data-flow=night] main .vehicle button{border-color:#b4d7c424}
 .shell[data-style=flow][data-flow=night] main .pickup:is(.hero,.mini){background:color-mix(in srgb,var(--tint) 16%,var(--surface))}
-.shell[data-style=flow][data-flow=night] .miniBar{background:#21392f;box-shadow:inset 0 0 0 1px #b2ffe91c,0 6px 24px #0006}
+.shell[data-style=flow][data-flow=night] .miniBar{background:#292832;box-shadow:inset 0 0 0 1px #b2ffe91c,0 6px 24px #0006}
+
+/* Flow room layouts. Keep controls as siblings of the room opener. */
+.shell[data-style=flow] .roomgrid .roomcard{gap:9px;padding:12px;border-radius:20px;align-self:stretch}
+.shell[data-style=flow] .roomgrid .roomhead{gap:8px;min-width:0;text-align:left}
+.shell[data-style=flow] .roomgrid .roomhead :is(b,small){white-space:normal;overflow-wrap:anywhere}
+.shell[data-style=flow] .roomgrid .roomhead i{width:29px;height:32px;background:none;color:var(--bubbleIcon,var(--highlight))}
+.shell[data-style=flow] .roomgrid .photo .roomhead i{color:white}
+.shell[data-style=flow] .roomgrid .controls{gap:4px;justify-content:flex-start;flex-wrap:wrap}
+.shell[data-style=flow] .roomgrid .rc:not([data-caption]){flex:0 1 40px;min-width:32px;min-height:40px;padding:0}
+.shell[data-style=flow] .roomgrid .rc ha-icon{--mdc-icon-size:20px}
+.shell[data-style=flow] .roomgrid .shortcutPages[data-size=large] .rc{min-height:48px}
+.shell[data-style=flow] .roomgrid .shortcutPages[data-size=small] .rc{min-height:34px;flex-basis:34px}
+.shell[data-style=flow] .roomgrid .rc[data-dim]{touch-action:pan-y pinch-zoom}
+.shell[data-style=flow] .roomgrid .rc:focus-visible{outline:2px solid var(--highlight);outline-offset:1px}
+.shell[data-style=flow][data-rooms=tiles] .roomgrid .roomcard[data-light]:not(.photo){background:color-mix(in srgb,#ffba50 20%,var(--surface))}
+.shell[data-style=flow][data-rooms=list] .roomgrid{grid-template-columns:1fr;gap:0;border-radius:21px;background:var(--surface)}
+.shell[data-style=flow][data-rooms=list] .roomgrid .roomcard{display:flex;flex-flow:row wrap;align-items:center;gap:6px;padding:10px 12px}
+.shell[data-style=flow][data-rooms=list] .roomgrid .roomcard:not(.photo){background:none;border-radius:0;box-shadow:none}
+.shell[data-style=flow][data-rooms=list] .roomgrid .roomcard+.roomcard{border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.shell[data-style=flow][data-rooms=list] .roomhead{flex:1 1 125px;width:auto}
+.shell[data-style=flow][data-rooms=list] .shortcutPages{flex:0 1 128px;max-width:100%;margin-left:auto;align-items:stretch}
+.shell[data-style=flow][data-rooms=list] .shortcutPages .controls{justify-content:flex-end}
+.shell[data-style=flow][data-rooms=list] .roomcard .countBar{order:3;flex:1 0 100%}
+.shell[data-style=flow] .roomgrid .rc[data-room-state=media]:not([data-tinted]){background:#e8ddff;color:#633da8}
+.shell[data-style=flow] .roomgrid .rc[data-room-state=open]:not([data-tinted]){background:#dcecff;color:#16589b}
+.shell[data-style=flow] .roomgrid .rc[data-room-state=heating]:not([data-tinted]){background:#ffe5cb;color:#a33e11}
+.shell[data-style=flow][data-flow=night] .roomgrid .rc[data-room-state=media]:not([data-tinted]){background:#41305c;color:#ceb0ff}
+.shell[data-style=flow][data-flow=night] .roomgrid .rc[data-room-state=open]:not([data-tinted]){background:#213c5a;color:#89c5ff}
+.shell[data-style=flow][data-flow=night] .roomgrid .rc[data-room-state=alert]:not([data-tinted]){background:#54292d;color:#ffaba2}
+.shell[data-style=flow][data-flow=night] .roomgrid .rc[data-room-state=heating]:not([data-tinted]){background:#512e23;color:#ffb079}
+.shell[data-style=flow][data-rooms=tiles] .roomgrid .shortcutPages:not([data-size=large]) .rc:not([data-caption]){
+ flex-basis:min(40px,calc((100% - 8px) / 3));min-height:36px
+}
+.shell[data-style=flow] .roomgrid .rc[data-room-state=running]:not([data-tinted]){background:#e5ddfa;color:#573591}
+.shell[data-style=flow][data-flow=night] .roomgrid .rc[data-room-state=running]:not([data-tinted]){background:#41305c;color:#ceb0ff}
 
 `;
 const list = o => Object.keys(o || {});
@@ -865,6 +900,7 @@ const land=`<svg class="land" viewBox="0 0 400 148" preserveAspectRatio="none"><
 const designs={classic:'Classic',bubble:'HEEM Bubble',flow:'HEEM Flow',glass:'HEEM Glass'};
 const themes={...designs,hybrid:'Hybrid',liquid:'Liquid Glass'};
 const availableDesigns=value=>['liquid','hybrid'].includes(value)?{...designs,[value]:themes[value]}:designs;
+const flowLayouts={list:'Graphite · Liste',tiles:'Porcelain · Kacheln'};
 const flowModes={day:'Hell',night:'Dunkel',auto:'Automatisch'};
 const modes = {auto:'Automatisch',day:'Hell',dusk:'Abend',night:'Dunkel'};
 const classes = {temperature:'thermometer',humidity:'water-percent',battery:'battery-medium',door:'door',window:'window-closed-variant',garage_door:'garage-variant',smoke:'smoke-detector-outline',motion:'motion-sensor',presence:'account-outline',power:'flash-outline',energy:'lightning-bolt-outline',occupancy:'account-outline',moisture:'water-alert-outline'};
@@ -1166,6 +1202,13 @@ function supports(h,id,action){
 }
 
 const translationRows=`
+Raumkarten in Flow|Flow room cards|Cartes des pièces Flow|Raumkaarten am Flow
+Graphite · Liste|Graphite · List|Graphite · Liste|Graphite · Lëscht
+Porcelain · Kacheln|Porcelain · Tiles|Porcelain · Tuiles|Porcelain · Kachelen
+Sichtbarkeit in Flow|Visibility in Flow|Visibilité dans Flow|Visibilitéit am Flow
+Immer anzeigen|Always show|Toujours afficher|Ëmmer weisen
+Nur wenn aktiv|Only when active|Si actif uniquement|Nëmme wann aktiv
+In Flow ausblenden|Hide in Flow|Masquer dans Flow|Am Flow verstoppen
 HEEM Flow · Farbmodus|HEEM Flow · Color mode|HEEM Flow · Mode de couleur|HEEM Flow · Faarfmodus
 Automatisch folgt dem Tag- und Nachtplan dieses Geräts.|Automatic follows this device’s day and night schedule.|Le mode automatique suit les horaires jour et nuit de cet appareil.|Automatesch follegt dem Dag- an Nuetsplang vun dësem Apparat.
 Design für dieses Gerät|Design for this device|Design pour cet appareil|Design fir dësen Apparat
@@ -1558,7 +1601,7 @@ Zum Dimmen wischen|Swipe to dim
 Zurückblättern|Previous
 Öffnet|Opening|Ouverture|Geet op
 ＋ Gerät aus diesem Raum wählen|＋ Choose a device in this room
-Bis zu acht Tasten, vier pro Seite. Wischen zum Blättern, ziehen zum Sortieren.|Up to eight shortcuts, four per page. Swipe between pages. Drag to reorder.|Huit raccourcis, quatre par page. Balayez pour changer de page.|Aacht Ofkierzungen, véier pro Säit. Wëscht fir ze bliederen.
+Bis zu acht Tasten. Ziehen zum Sortieren. Flow zeigt automatisch bis zu drei aktive Geräte.|Drag to order up to eight shortcuts. Automatic Flow shows up to three active devices.|Faites glisser jusqu’à huit raccourcis. Flow affiche automatiquement trois appareils actifs au maximum.|Bis zu aacht Ofkierzungen. Zitt fir ze sortéieren. Flow weist automatesch bis zu dräi aktiv Apparater.
 * Nicht alle Lichter sind erreichbar.|* Some lights are unavailable.
 24 Stunden|24 hours
 48 Stunden|48 hours
@@ -2622,12 +2665,13 @@ class HeemEditor extends HTMLElement {
       return `<h3>${esc(room.entities[id])}</h3>`+
         this.field('icon'+i,'Symbol (MDI)',opt.icon||quickGlyph(id,this.h))+
         this.field('label'+i,'Kurztext',opt.label||'')+
+        this.field('visibility'+i,'Sichtbarkeit in Flow',opt.visibility||'always',{always:'Immer anzeigen',active:'Nur wenn aktiv',hidden:'In Flow ausblenden'})+
         ['tap','double','hold'].map((key,j)=>this.field(key+i,['Beim Tippen','Double tap','Hold'][j],opt[key]||[Object.hasOwn(taps,'auto')?'auto':'info','none','info'][j],
           {...(j?{none:'Off'}:{}),...taps,...Object.fromEntries(Object.entries(dockPages(this.c)).map(([k,v])=>[k,'↗ '+v[0]]))})).join('')+
         `<label class="field"><span>Aktive Farbe</span><input type="color" class="pickerColor" data-field="color${i}" value="${safeTint(opt.color||'#3688ed')}"></label>`+
         button('clearTint:'+i,'Standardfarbe','add');
     }).join('');
-    return {intro:`<p>${esc(r.name)} · Bis zu acht Tasten, vier pro Seite. Wischen zum Blättern, ziehen zum Sortieren.</p>`+
+    return {intro:`<p>${esc(r.name)} · Bis zu acht Tasten. Ziehen zum Sortieren. Flow zeigt automatisch bis zu drei aktive Geräte.</p>`+
       button('controlAuto','Automatisch auswählen','add')+pick,items:ids.map(id=>[id,room.entities[id]]),details};
   }
   calendarFields(){
@@ -2669,6 +2713,7 @@ class HeemEditor extends HTMLElement {
     }
     if(this.page==='controls'&&k){
       const r=this.rooms[this.room],id=this.items[Number(k.slice(-1))][0];
+      if(!Array.isArray(r.controls))r.controls=this.items.map(([entity])=>entity);
       r.control_options={...r.control_options,[id]:{...r.control_options?.[id],[k.slice(0,-1)]:t.value}};
       c.rooms=this.rooms;this.changed();return true;
     }
@@ -3239,6 +3284,7 @@ class HeemPanel extends HTMLElement {
     }else if(!localWrite(this.key,{...localRead(this.key),mode:this.mode}))this.toast('Einstellung nur für diese Sitzung gespeichert.');
     this.backdrop();
   }
+  get flowLayout(){return this.personal?.flowLayout==='list'?'list':'tiles'}
   get flowMode(){
     const pref=this.personal?.flowMode;
     return Object.hasOwn(flowModes,pref)?pref:'day';
@@ -3254,8 +3300,9 @@ class HeemPanel extends HTMLElement {
     const selected=night?p.nightTheme:p.dayTheme;
     this.shell.dataset.style=Object.hasOwn(themes,selected)?selected:this.theme;
     if(this.shell.dataset.style==='flow'){
+      this.shell.dataset.rooms=this.flowLayout;
       this.shell.dataset.flow=this.flowMode==='auto'?(night?'night':'day'):this.flowMode;
-    }else delete this.shell.dataset.flow;
+    }else {delete this.shell.dataset.flow;delete this.shell.dataset.rooms}
     this.shell.dataset.tone=this.shell.dataset.flow||(this.mode==='auto'?auto:this.mode);
     this.shell.classList.toggle('cloud',this.mode==='auto'&&['cloudy','rainy','pouring','fog','lightning','snowy','lightning-rainy','snowy-rainy'].includes(w));
   }
@@ -3615,6 +3662,7 @@ class HeemPanel extends HTMLElement {
     const hours=Object.fromEntries(Array.from({length:24},(_,i)=>[String(i),String(i).padStart(2,'0')+':00']));
     this.show(`<div class="row"><h2>Dieses Gerät</h2>${button('close',ic('close'),'round','aria-label="Schließen"')}</div>
       ${select('design','Design für dieses Gerät',{'':'Dashboard-Standard',...availableDesigns(this.override)},this.override||'')}
+      ${select('flowLayout','Raumkarten in Flow',flowLayouts,this.flowLayout)}
       ${select('flowMode','HEEM Flow · Farbmodus',flowModes,this.flowMode)}
       ${select('glassOpacity','Glasdeckkraft',{'':'Standard',10:'10%',20:'20%',35:'35%',50:'50%',70:'70%',85:'85%'},p.glassOpacity||'')}
       ${select('player','Miniplayer',{'1':'Ein','0':'Aus'},p.player||'1')}
@@ -3947,7 +3995,7 @@ class HeemPanel extends HTMLElement {
     if(op==='date')return this.changeDate(v);
     if(op==='day'){this.selected=this.selected===+v?null:+v;return this.paint()}
     if(op==='retry'){this.range=null;return this.paint()}
-    if(op==='toggle'&&['switch','fan'].includes(domain(v))&&this.m.rooms.some(r=>roomControls(r,this.h).includes(v))){
+    if(op==='toggle'&&['switch','fan'].includes(domain(v))&&this.m.rooms.some(r=>(this.shell?.dataset?.style==='flow'?this.flowControls(r):roomControls(r,this.h)).includes(v))){
       const state=this.h.states[v]?.state;
       if(!['on','off'].includes(state)||this.h.connected===false)return this.toast('Gerät nicht erreichbar.');
       if(this.pending.has(v))return;
@@ -3968,6 +4016,12 @@ class HeemPanel extends HTMLElement {
       b.textContent=translateText(expanded?'Verkleinern':'Vollbild',this.lang);
       b.setAttribute('aria-pressed',String(expanded));
       return;
+    }
+    if(op==='flowLayout'){
+      if(this.shell.dataset.style!=='flow'||!Object.hasOwn(flowLayouts,v))return;
+      this.personal={...this.personal,flowLayout:v};
+      if(!localWrite(this.localKey,this.personal))this.toast('Einstellung nur für diese Sitzung gespeichert.');
+      this.paint();this.menu();this.dialog.querySelector(`[data-do="flowLayout:${v}"]`)?.focus();return;
     }
     if(op==='flowMode'){
       if(this.shell.dataset.style!=='flow'||!Object.hasOwn(flowModes,v))return;
@@ -4014,7 +4068,7 @@ class HeemPanel extends HTMLElement {
     <h3>Design für dieses Gerät</h3>${choices(availableDesigns(this.shell.dataset.style),'theme')}
     ${this.personal?.dayTheme||this.personal?.nightTheme?button('profile',ic('clock-outline')+'Zeitplan aktiv','setup'):''}
     ${this.shell.dataset.style==='flow'
-      ?'<h3>HEEM Flow · Farbmodus</h3>'+choices(flowModes,'flowMode')+'<p>Automatisch folgt dem Tag- und Nachtplan dieses Geräts.</p>'
+      ?'<h3>Raumkarten in Flow</h3>'+choices(flowLayouts,'flowLayout')+'<h3>HEEM Flow · Farbmodus</h3>'+choices(flowModes,'flowMode')+'<p>Automatisch folgt dem Tag- und Nachtplan dieses Geräts.</p>'
       :'<h3>Hintergrund</h3>'+choices(modes,'mode')+'<p>Automatisch folgt dem Sonnenstand und Wetter. Die Auswahl gilt für diesen Browser.</p>'}
     ${customViews(this.c).length?'<h3>Eigene Ansichten</h3><div class="quick">'+customViews(this.c).map(v=>button('go:'+viewKey(v),ic(v.icon||'view-dashboard-outline')+esc(v.title),'','data-raw')).join('')+'</div>':''}
     <div class="quick">${['energy2','weather2','security','garage2','cams','tech','people','calendar','waste'].map(k=>button('go:'+k,ic(extra[k]?.[1]||mainNav[k][1])+esc(k==='waste'?'Abfallkalender':k==='calendar'?'Alle Termine':(extra[k]||mainNav[k])[0]))).join('')}</div>
@@ -4439,6 +4493,24 @@ class HeemPanel extends HTMLElement {
     if(error)this.q('.deviceError').textContent=error;
     translateUI(this.dialog,this.lang);
   }
+  flowControls(r){
+    // Manual selections keep their order and remain usable when switched off.
+    if(Array.isArray(r.controls))return roomControls(r,this.h).filter(id=>{
+      const mode=r.control_options?.[id]?.visibility;
+      return mode!=='hidden'&&(mode!=='active'||this.roomStatus(id));
+    });
+    // Search all devices, including a second lamp if the first lamp is off.
+    const candidates=list(r.entities).filter(id=>['light','switch','fan','cover','media_player','climate','lock','lawn_mower','binary_sensor','vacuum','alarm_control_panel'].includes(domain(id))
+      &&r.control_options?.[id]?.visibility!=='hidden'&&this.roomStatus(id));
+    const priority=['alert','lit','open','moving','media','heating','cooling','running'];
+    candidates.sort((a,b)=>priority.indexOf(this.roomStatus(a))-priority.indexOf(this.roomStatus(b)));
+    const byKind=new Map();
+    for(const id of candidates){
+      const key=domain(id)==='binary_sensor'?domain(id)+this.h.states[id].attributes?.device_class:domain(id);
+      if(!byKind.has(key))byKind.set(key,id);
+    }
+    return unique([...byKind.values(),...candidates]).slice(0,3);
+  }
   floorCards(){
     const floors=new Map();
     this.m.rooms.forEach((r,i)=>{
@@ -4447,13 +4519,15 @@ class HeemPanel extends HTMLElement {
       const level=floor?.level??(/erdgeschoss|^eg$/i.test(name)?0:/untergeschoss|keller|^ug$/i.test(name)?-1:parseInt(name,10));
       const glyph=floor?.icon||(/außen|aussen|outdoor/i.test(name)?'home-floor-a':Number.isInteger(level)&&level>=-2&&level<=3?'home-floor-'+(level<0?'negative-':'')+Math.abs(level):'home-outline');
       if(!floors.has(name))floors.set(name,{glyph,cards:[],level:Number.isFinite(level)?level:-100});
-      const ids=roomControls(r,this.h);
+      const flow=this.shell?.dataset?.style==='flow';
+      const ids=flow?this.flowControls(r):roomControls(r,this.h);
       const head=button((this.bubble?'bubbleRoom:':'go:r')+i,`<i>${ic(r.icon||'home-outline')}</i><span><b data-raw>${esc(r.name)}</b><small>${esc(this.roomReading(r))}</small></span>`,'roomhead');
+      const perRow=flow?3:4;
       const controls=ids.length?'<div class="shortcutPages" data-shape="'+esc(r.shape||'round')+'" data-size="'+esc(r.button_size||'standard')+'">'+
-        [ids.slice(0,4),ids.slice(4)].filter(a=>a.length).map(a=>'<div class="controls">'+a.map(id=>this.quickControl(r,id)).join('')+'</div>').join('')+'</div>':'';
+        Array.from({length:Math.ceil(ids.length/perRow)},(_,n)=>ids.slice(n*perRow,(n+1)*perRow)).filter(a=>a.length).map(a=>'<div class="controls">'+a.map(id=>this.quickControl(r,id)).join('')+'</div>').join('')+'</div>':'';
       const photo=knownImage(r.image);
       const lit=list(r.entities).some(id=>active(this.h.states[id]));
-      const style=` data-active="${lit}" style="${r.tint?'--bubbleIcon:'+safeTint(r.tint)+';':''}--room:${safeTint(r.tint||this.c.accent||'#ffca87')};${photo?'background-image:linear-gradient(#08102566,#0b1425b3),url(&quot;'+esc(photo)+'&quot;)!important':''}"`;
+      const style=` data-active="${lit}"${flow&&list(r.entities).some(id=>domain(id)==='light'&&this.roomStatus(id)==='lit')?' data-light':''} style="${r.tint?'--bubbleIcon:'+safeTint(r.tint)+';':''}--room:${safeTint(r.tint||this.c.accent||'#ffca87')};${photo?'background-image:linear-gradient(#08102566,#0b1425b3),url(&quot;'+esc(photo)+'&quot;)!important':''}"`;
       floors.get(name).cards.push(`<section class="glass roomcard${photo?' photo':''}"${style}>${head}${this.countBar('r'+i,true)}${controls}</section>`);
     });
     if(!floors.size)return '<p class="first">Noch keine Räume eingerichtet.</p>';

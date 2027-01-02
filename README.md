@@ -29,6 +29,15 @@ No sales, paid installations, commercial hosting, business use, ad-supported ver
 
 HEEM is source-available. Install it through a HACS **custom repository**. The noncommercial terms exclude it from the default HACS catalog.
 
+## v2.0.0-rc.14 · Graphite and Porcelain
+
+- Choose HEEM Flow in the three-dot menu. Under Flow room cards, choose Graphite for a compact list or Porcelain for tiles. For the demo pairings, set Graphite to Dark and Porcelain to Light. Both support Light, Dark and Automatic. Existing Flow users start with tiles and retain their color mode.
+- Layout and color mode are stored per user, dashboard and browser. Room shortcuts are shared dashboard settings. Other designs keep their existing layouts.
+- In automatic mode, Flow shows up to three active device shortcuts per room, prioritizing alerts and a mix of device types. Each icon represents one entity. Tap the room name for all devices.
+- In Settings → Rooms → select a room → Edit shortcuts, choose and reorder up to eight devices. Edit the MDI icon, active color, label, tap, double tap or hold action. Editing a shortcut saves the current selection as a manual list. Use automatic selection to resume dynamic selection.
+- Manual shortcuts default to Always show, so an off light can be turned back on. Set Visibility in Flow to Only when active or Hide in Flow for individual shortcuts. A hidden shortcut is still available in the room unless separately excluded. An empty manual list intentionally shows no shortcuts.
+- Lights, switches and fans toggle directly by default. Blinds, media, sensors and climate open controls or details. Drag supported lit lights to dim. Layout and color combinations can be changed without reconfiguring shortcuts.
+
 ## v2.0.0-rc.13 · Dark mode for HEEM Flow
 
 - Select HEEM Flow in the three-dot menu. Under HEEM Flow · Color mode, choose Light (default), Dark or Automatic. The same setting is in This device.
@@ -68,7 +77,7 @@ Choose **⋯ → Design → HEEM Bubble** for this browser, or set **Settings �
 
 ## Try HEEM 2.0
 
-[v2.0.0-rc.13](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.13) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
+[v2.0.0-rc.14](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.14) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
 
 ## v2.0.0-rc.8
 
@@ -130,12 +139,12 @@ Open **⋯ → This device** to choose a start page, sidebar behavior, idle retu
 ## Install with HACS
 
 1. Select **Add to Home Assistant** above, confirm your instance and open HEEM in HACS or Marketplace. If the link is unavailable, open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
-2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.13**.
+2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.14**.
 3. Check **Settings → Dashboards → ⋮ → Resources**. If the HEEM module is missing, add `/hacsfiles/ha-heem/ha-heem.js` as a JavaScript module. Keep an existing HACS version parameter. Use only one copy of the resource.
 4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Settings** as an administrator. Keep the existing dashboard.
 5. For a new installation, open **Settings → Dashboards → Add dashboard** and choose **HEEM** under community dashboards when available. Create the dashboard, open it, then use **⋯ → Settings**.
 
-**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.13/dist/ha-heem.js) as /config/www/ha-heem-rc13.js and switch the existing module to /local/ha-heem-rc13.js?v=2.0.0-rc.13. Keep only one HEEM resource active.
+**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.14/dist/ha-heem.js) as /config/www/ha-heem-rc14.js and switch the existing module to /local/ha-heem-rc14.js?v=2.0.0-rc.14. Keep only one HEEM resource active.
 
 ## Rooms and collection dates
 

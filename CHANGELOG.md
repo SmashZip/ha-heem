@@ -1,5 +1,13 @@
 # HEEM changelog
 
+## v2.0.0-rc.15 · Activity notifications and full-screen rooms
+
+- Open **Alerts** in the default navigation, **⋯ → Alerts**, or **Settings → Notifications**. Custom docks keep their assigned buttons. If Alerts is absent, use the bell on Home.
+- As a Home Assistant administrator, select the registered Companion App phone and tap **Use this phone**. This selects the destination for this browser, dashboard and user. HEEM cannot identify the physical phone automatically. Check the recipient before enabling a rule.
+- Tap **Add** and search for a sensor, or open a room sensor and choose **Activity notifications**. Set From and To, a delay in seconds and optional quiet hours, then **Create and enable**. No YAML import is required.
+- Each sensor and phone pair has an independent Home Assistant automation. Use the switch to pause or resume it, or tap its name to edit. Choosing a different phone leaves existing rules running.
+- Room names now open a full dashboard page in every design. Use Back to return. Device controls, categorized groups, brightness gestures, shortcuts and custom cards remain available.
+
 ## v2.0.0-rc.14 · Graphite and Porcelain
 
 - Choose HEEM Flow in the three-dot menu. Under Flow room cards, choose Graphite for a compact list or Porcelain for tiles. For the demo pairings, set Graphite to Dark and Porcelain to Light. Both support Light, Dark and Automatic. Existing Flow users start with tiles and retain their color mode.

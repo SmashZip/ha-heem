@@ -29,6 +29,14 @@ No sales, paid installations, commercial hosting, business use, ad-supported ver
 
 HEEM is source-available. Install it through a HACS **custom repository**. The noncommercial terms exclude it from the default HACS catalog.
 
+## v2.0.0-rc.15 · Activity notifications and full-screen rooms
+
+- Open **Alerts** in the default navigation, **⋯ → Alerts**, or **Settings → Notifications**. Custom docks keep their assigned buttons. If Alerts is absent, use the bell on Home.
+- As a Home Assistant administrator, select the registered Companion App phone and tap **Use this phone**. This selects the destination for this browser, dashboard and user. HEEM cannot identify the physical phone automatically. Check the recipient before enabling a rule.
+- Tap **Add** and search for a sensor, or open a room sensor and choose **Activity notifications**. Set From and To, a delay in seconds and optional quiet hours, then **Create and enable**. No YAML import is required.
+- Each sensor and phone pair has an independent Home Assistant automation. Use the switch to pause or resume it, or tap its name to edit. Choosing a different phone leaves existing rules running.
+- Room names now open a full dashboard page in every design. Use Back to return. Device controls, categorized groups, brightness gestures, shortcuts and custom cards remain available.
+
 ## v2.0.0-rc.14 · Graphite and Porcelain
 
 - Choose HEEM Flow in the three-dot menu. Under Flow room cards, choose Graphite for a compact list or Porcelain for tiles. For the demo pairings, set Graphite to Dark and Porcelain to Light. Both support Light, Dark and Automatic. Existing Flow users start with tiles and retain their color mode.
@@ -55,7 +63,7 @@ HEEM is source-available. Install it through a HACS **custom repository**. The n
 ## v2.0.0-rc.11 · Room categories and full-card dimming
 
 - In HEEM Settings → Rooms → select a room → Room categories, use the handles or arrows to reorder sections, add a named category and choose a section for each entity. Press Save. Automatic grouping remains the default.
-- Hide in room removes the entity from the Bubble popup and its expanded device list. Shortcuts stay unchanged. Empty categories disappear. Reset categories restores automatic grouping for that room.
+- Hide in room removes the entity from the room page. Shortcuts stay unchanged. Empty categories disappear. Reset categories restores automatic grouping for that room.
 - Slide across an active dimmable light card to preview 1–100% brightness. Release to apply. Tap to toggle. Hold still and release to open details. Vertical swipes scroll.
 
 ## v2.0.0-rc.10 · Mobile layout, rooms and cameras
@@ -67,17 +75,17 @@ HEEM is source-available. Install it through a HACS **custom repository**. The n
 
 ## v2.0.0-rc.9 · HEEM Bubble
 
-Choose **⋯ → Design → HEEM Bubble** for this browser, or set **Settings → Design & language → Default theme** and save. Choose **Classic** in the same list to return to full-page rooms. Hybrid and Liquid Glass remain available. Existing themes are preserved on installation. Device-specific day and night schedules take precedence. Set both to Current for manual switching.
+Choose **⋯ → Design → HEEM Bubble** for this browser, or set **Settings → Design & language → Default theme** and save. All designs use full-page rooms from RC15 onward. Hybrid and Liquid Glass remain available. Existing themes are preserved on installation. Device-specific day and night schedules take precedence. Set both to Current for manual switching.
 
 - Open Rooms for a floor-by-floor view. Active lights use yellow, blinds blue, media purple and alerts coral. Custom shortcut colors take priority.
 - Tap a summary to see matching devices. Choose the categories under Settings → Summaries. Counts with missing readings use an asterisk or dash.
-- Tap the room name to open a live sheet. Close it with ×, Escape or a downward swipe on the handle. Expand it for the complete room including custom cards. Rooms with only custom cards open directly. Disable Bubble room pop-ups in Design & language if preferred.
+- Tap a room name to open its full page, including custom cards.
 - Under Settings → Rooms, choose a room and edit shortcuts. Drag to reorder, set tap, double-tap and hold actions, and choose icons, sizes or colors. Bubble shows up to four controls per row, with more controls below.
 - Set wallpaper, opacity and motion in Design & language. Enhanced Glass remains optional and off by default. Review calendar days, pinned waste types and suggestion rules to control when reminders appear.
 
 ## Try HEEM 2.0
 
-[v2.0.0-rc.14](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.14) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
+[v2.0.0-rc.15](https://github.com/SmashZip/ha-heem/releases/tag/v2.0.0-rc.15) is a cumulative pre-release. Back up your dashboard before updating. The resource is shared by all HEEM dashboards on this instance.
 
 ## v2.0.0-rc.8
 
@@ -111,7 +119,17 @@ Tap a device for controls or hold a light tile. Available features depend on the
 
 Players can show artwork, transport, volume and source controls. Directional keys require a remote on the same Home Assistant device that understands the displayed commands. Fans and purifiers can show speed, presets and linked filter or air quality sensors. Mowers can show battery sensors, start, pause and dock controls. Open **Home Assistant** in a control panel for native details, or disable **Device controls** in Design & language.
 
-**Settings → Suggestions** controls seven on-screen reminders. These cover a garage left open, heating with a window open in the same room, tomorrow’s pinned collection, low batteries, lights left on when all selected people are away, rain during irrigation and vehicle service due within 14 days. The default garage delay is 30 minutes. Use the close button to dismiss a suggestion for an hour. HEEM runs these checks in the open dashboard. It sends no background notifications and takes no automatic device actions.
+**Settings → Suggestions** controls seven on-screen reminders. These cover a garage left open, heating with a window open in the same room, tomorrow’s pinned collection, low batteries, lights left on when all selected people are away, rain during irrigation and vehicle service due within 14 days. The default garage delay is 30 minutes. Use the close button to dismiss a suggestion for an hour. HEEM runs these checks in the open dashboard. Suggestions do not send push notifications. Use Alerts for background notifications.
+
+### Activity notifications
+
+**Requirements.** HEEM uses the same administrator configuration API as the Home Assistant automation editor. Home Assistant must support UI-managed automations, the current plural triggers/conditions/actions syntax (2024.10 or later) and loading automations.yaml. Register the receiving phone with the Companion App, allow notifications and check that its notify.mobile_app_* action appears in Developer Tools → Actions. HEEM does not send an automatic test notification.
+
+**Example.** To get an alert after a garage contact stays open for 30 minutes, select the contact in Alerts, choose Any → Open, enter 1800 seconds, and tap Create and enable. The sensor must change after the rule is enabled. For immediate activity in either direction use Any → Any and 0. For motion choose Detected. For other sensors use exact raw state strings from Developer Tools → States. Avoid unrestricted numeric sensors that update frequently.
+
+**Delivery.** Unknown, unavailable, startup and attribute-only changes are ignored. A state change during the delay cancels that pending alert. A restart or automation reload clears pending delays. Quiet hours use the Home Assistant time zone at delivery, including overnight ranges. Suppressed events are not replayed. Each rule has one recipient and one combination of filters and delay. To notify a second phone, select it and create the corresponding rule.
+
+**Management.** The Home Assistant server runs these automations even with the dashboard closed. A browser remembers its chosen recipient locally. Other administrators managing the same sensor and phone see the same rule. A dashboard backup does not include automations. Back up Home Assistant before changing rules. Disabling a rule keeps it for later. To remove it, delete the matching HEEM automation in Settings → Automations & scenes in Home Assistant. Uninstalling the dashboard does not delete automations. If you rename a sensor or replace a phone, review its old rules there. If a rule is edited outside HEEM, HEEM refuses to overwrite an unrecognized configuration. Inspect its trace in Home Assistant if delivery fails. A confirmed switch shows the automation state, not a delivery receipt.
 
 ### More views
 
@@ -139,12 +157,12 @@ Open **⋯ → This device** to choose a start page, sidebar behavior, idle retu
 ## Install with HACS
 
 1. Select **Add to Home Assistant** above, confirm your instance and open HEEM in HACS or Marketplace. If the link is unavailable, open **HACS → ⋮ → Custom repositories**. Add `https://github.com/SmashZip/ha-heem` as **Dashboard**.
-2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.14**.
+2. Open **HEEM Dashboard Strategy**. Choose **Download** or **Redownload**, enable pre-releases if offered and select **v2.0.0-rc.15**.
 3. Check **Settings → Dashboards → ⋮ → Resources**. If the HEEM module is missing, add `/hacsfiles/ha-heem/ha-heem.js` as a JavaScript module. Keep an existing HACS version parameter. Use only one copy of the resource.
 4. Reload the frontend. If you already have a HEEM dashboard, open it and go to **⋯ → Settings** as an administrator. Keep the existing dashboard.
 5. For a new installation, open **Settings → Dashboards → Add dashboard** and choose **HEEM** under community dashboards when available. Create the dashboard, open it, then use **⋯ → Settings**.
 
-**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.14/dist/ha-heem.js) as /config/www/ha-heem-rc14.js and switch the existing module to /local/ha-heem-rc14.js?v=2.0.0-rc.14. Keep only one HEEM resource active.
+**Manual install** · Download [ha-heem.js](https://github.com/SmashZip/ha-heem/raw/v2.0.0-rc.15/dist/ha-heem.js) as /config/www/ha-heem-rc15.js and switch the existing module to /local/ha-heem-rc15.js?v=2.0.0-rc.15. Keep only one HEEM resource active.
 
 ## Rooms and collection dates
 

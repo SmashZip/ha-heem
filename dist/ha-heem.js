@@ -52,7 +52,7 @@ not liable for losses or damages arising from its use.
 
 Project: https://github.com/SmashZip/ha-heem
 */
-/* HEEM 2.0.0-rc.14 | Home Assistant dashboard strategy + responsive panel
+/* HEEM 2.0.0-rc.15 | Home Assistant dashboard strategy + responsive panel
  * Standalone ES module. All household configuration comes from Lovelace.
  */
 const CSS = `:host{display:block;width:100%;height:var(--zh-height,100dvh);container-type:inline-size;isolation:isolate;text-align:left}
@@ -587,21 +587,8 @@ nav.glass button span{max-width:100%;overflow:hidden;white-space:nowrap;text-ove
  .shell[data-style=bubble] .roomhead i{width:32px;height:32px}
  .shell[data-style=bubble] .controls{gap:4px}
 }
-dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:100%;border-radius:29px 29px 0 0;max-height:min(85dvh,var(--zh-height));overscroll-behavior:contain;background:#19191b}
-.bubbleSheet article{padding:0 16px calc(22px + env(safe-area-inset-bottom,0px))}
-.bubbleSheet .grip{height:28px;display:grid;place-items:center;touch-action:none;cursor:grab}
-.bubbleSheet .grip:before{content:'';width:42px;height:5px;border-radius:4px;background:#ffffff42}
-.bubbleSheet .roomTitle{flex:1;min-width:0;overflow-wrap:anywhere}
-.bubbleSheet .roomTitle small{color:#bdbdc2;display:block;margin-top:3px}
-.bubbleSheet .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
-.bubbleSheet .tile{border-radius:23px}
-.bubbleSheet .tile:not(.on,.warn){background:#ffffff0c!important}
-.bubbleSheet .tile[data-room-state] i{color:var(--lit-icon,#ffdb45)}
-.bubbleSheet .tile[data-room-state=lit] i{color:#493505}
 .shell .themeOptions{display:grid;grid-template-columns:1fr 1fr}
-@keyframes heemRise{from{transform:translateY(60%);opacity:.2}}
 @media(prefers-reduced-motion:no-preference){
- .shell:not([data-motion=off]) .bubbleSheet[open]{animation:heemRise .23s cubic-bezier(.15,.72,.3,1)}
  .shell[data-style=bubble]:not([data-motion=off]) :is(.rc,.roomhead,.countChip){transition:background-color .19s,color .19s,transform .15s}
  .shell[data-style=bubble] :is(.rc:not(.sliding),.roomhead,.countChip):active{transform:scale(.96)}
 }
@@ -615,7 +602,7 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 /* Keep sideways scrolling inside intentional controls, never on the dashboard. */
 :host{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 .shell,.shell>main,.shell .wrap,.content,.builder,.zone,.inside,.roomgrid,.roomcard,.native{min-width:0;max-width:100%}
-.shell>main,dialog.bubbleSheet{overflow-x:hidden;overscroll-behavior-x:none}
+.shell>main{overflow-x:hidden;overscroll-behavior-x:none}
 .shell .wrap{overflow-x:clip}
 .shell :is(.native,.rail2,.vehicles,.countBar,.shortcutPages){overscroll-behavior-x:contain}
 .shell .native{overflow-x:auto}
@@ -630,12 +617,6 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 .shell:is([data-style=bubble],[data-style=flow],[data-style=glass]) .shortcutPages:has(.controls+.controls) .controls{flex:auto}
 .shell:is([data-style=bubble],[data-style=flow],[data-style=glass]) .roomcard:has(.controls+.controls) .roomhead:after{display:none}
 .shell:is([data-style=bubble],[data-style=flow],[data-style=glass]) .roomcard:has(.shortcutPages){align-self:stretch}
-.shell:is([data-style=bubble],[data-style=flow],[data-style=glass]) .bubbleSheet{max-height:92dvh;background:#1c1c1d}
-.bubbleSheet .roomTitle{display:flex;align-items:center;gap:10px;border-radius:32px;background:#28282a;padding:7px 12px 7px 7px}
-.bubbleSheet .roomTitle h2{font-size:.98em;letter-spacing:-.02em;margin:0}
-.bubbleSheet .roomTitle i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#0004}
-.bubbleSheet .row .round{flex:none;width:44px;height:44px}
-.bubbleSheet .deviceError:empty{display:none}
 .shell:is([data-style=bubble],[data-style=flow],[data-style=glass]) .category .floor{margin:20px 10px 13px;gap:18px;font-size:clamp(16px,4cqw,20px)}
 .shell:is([data-style=bubble],[data-style=flow],[data-style=glass]) .category .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
 .shell:is([data-style=bubble],[data-style=flow],[data-style=glass]) .category .tile,.shell:is([data-style=bubble],[data-style=flow],[data-style=glass]) .categoryRow{border-radius:29px;min-height:56px;background:#29292b!important;color:#eee;box-shadow:none;padding:7px 9px;gap:9px;letter-spacing:0;font-size:.94rem}
@@ -690,7 +671,7 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 .shell[data-style=flow] :is(h1,h2,.summary button){text-shadow:none}
 .shell[data-style=flow] :is(nav.glass,aside.glass){--ink:#fff;background:#28262e;color:white;--gold:#d2c5ff}
 .shell[data-style=flow] :is(nav,aside) button[aria-current]{background:#ffffff21;color:#d2c5ff}
-.shell[data-style=flow] dialog:not(.bubbleSheet){--glass:#383444;--mat:#383444;--ink:white;--warm:#ffca87;--edge:inset 0 0 0 1px #ffffff18;background:#201f27;color:white}
+.shell[data-style=flow] dialog{--glass:#383444;--mat:#383444;--ink:white;--warm:#ffca87;--edge:inset 0 0 0 1px #ffffff18;background:#201f27;color:white}
 .shell[data-style=flow] main :is(h3,.dim,.roomhead small,.event small,.health small,.tile small){color:var(--softInk)}
 .shell[data-style=flow] main :is(.banner,.overlay,.photo,.photo small,.editbar,.edithead,.reorderItems,.spot,.notice){color:white}
 .shell[data-style=flow] main :is(.editbar,.edithead,.reorderItems){background:#28262e;border-radius:20px}
@@ -709,7 +690,6 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 .shell[data-style=flow] [data-tinted]{color:white}
 .shell[data-style=flow] .roomActions.thermostat{background:#eae6f0}
 .shell[data-style=flow] .inlineCmd[data-do$=":media_play"]{color:white}
-.shell[data-style=flow] .bubbleSheet .grip:before{background:#28252a30}
 .shell[data-style=flow] .category .tile[data-room-state] i{color:var(--lit-base,#854e00)}
 .shell[data-style=flow] :is(.roomTitle i,main .tile i,.category .tile i){background:var(--sub)}
 .shell[data-style=flow] :is(.tile.on,.category .tile.on){background:linear-gradient(to right,#ffca72 var(--level,100%),#f6ead4 var(--level,100%))!important;color:#392915}
@@ -755,8 +735,6 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 :is(.shell[data-style=flow],.shell[data-style=glass]) .roomhead small{color:var(--softInk)}
 :is(.shell[data-style=flow],.shell[data-style=glass]) .rc:not([data-room-state],[data-tinted]){background:var(--sub);color:var(--softInk);box-shadow:none}
 :is(.shell[data-style=flow],.shell[data-style=glass]) .floor:after{background:currentColor;opacity:.16;height:3px}
-:is(.shell[data-style=flow],.shell[data-style=glass]) dialog.bubbleSheet{background:var(--sheet);color:var(--ink)}
-:is(.shell[data-style=flow],.shell[data-style=glass]) .bubbleSheet :is(.roomTitle,.row .round){background:var(--sub)}
 :is(.shell[data-style=flow],.shell[data-style=glass]) .category :is(.categoryRow,.tile:not(.on)){background:var(--surface)!important;color:var(--ink);box-shadow:var(--edge)}
 :is(.shell[data-style=flow],.shell[data-style=glass]) .category .tile:not(.on) small{color:var(--softInk)}
 :is(.shell[data-style=flow],.shell[data-style=glass]) .category .categoryRow .tile{background:transparent!important;box-shadow:none}
@@ -791,7 +769,6 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 .shell[data-style=flow] main .vehicle{background:white;color:var(--ink)}
 .shell[data-style=flow] main .vehicle button{border-color:#41365f21}
 .shell[data-style=flow] .roomgrid .photo .rc:not([data-room-state]){background:#fff;color:#292431}
-.shell[data-style=flow] .bubbleSheet .roomTitle small{color:#696174}
 .shell[data-style=flow] .miniBar{background:#eeeaf5;box-shadow:0 0 0 1px #41365f10,0 6px 16px #41365f26}
 .shell[data-style=glass] .miniBar{background:#132740f2}
 .shell[data-style=flow] .landscape .land{max-width:730px;right:0;left:auto}
@@ -801,7 +778,6 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 .shell[data-style=flow] main :is(.flowNode ha-icon,.todayLink){color:var(--highlight)}
 .shell[data-style=flow] main .week .today b{box-shadow:inset 0 0 0 2px var(--highlight)}
 .shell[data-style=flow] main .pickup:is(.hero,.mini){background:color-mix(in srgb,var(--tint) 15%,white)}
-.shell[data-style=flow] .bubbleSheet p{color:var(--softInk)}
 .shell[data-style=flow] main .vehicle button{scroll-margin-bottom:180px}
 
 
@@ -840,8 +816,6 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 .shell[data-style=flow][data-flow=night] :is(.tile.on,.category .tile.on){background:linear-gradient(to right,#88511c var(--level,100%),#322a20 var(--level,100%))!important;color:#fff4de}
 .shell[data-style=flow][data-flow=night] .category .tile.on[data-room-state=lit] :is(i,small),.shell[data-style=flow][data-flow=night] main .tile.on :is(i,small){color:#ffe3a9}
 .shell[data-style=flow][data-flow=night] :is(.roomActions.thermostat,.roomgrid .photo .rc:not([data-room-state])){background:#17171d;color:var(--ink)}
-.shell[data-style=flow][data-flow=night] .bubbleSheet .grip:before{background:#aac9be70}
-.shell[data-style=flow][data-flow=night] .bubbleSheet .roomTitle small{color:var(--softInk)}
 .shell[data-style=flow][data-flow=night] main :is(.vehicle,.choices,.quick,.primary){background:var(--surface);color:var(--ink)}
 .shell[data-style=flow][data-flow=night] main .vehicle button{border-color:#b4d7c424}
 .shell[data-style=flow][data-flow=night] main .pickup:is(.hero,.mini){background:color-mix(in srgb,var(--tint) 16%,var(--surface))}
@@ -882,6 +856,30 @@ dialog.bubbleSheet{inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:
 .shell[data-style=flow] .roomgrid .rc[data-room-state=running]:not([data-tinted]){background:#e5ddfa;color:#573591}
 .shell[data-style=flow][data-flow=night] .roomgrid .rc[data-room-state=running]:not([data-tinted]){background:#41305c;color:#ceb0ff}
 
+.alerts15{max-width:680px;margin:18px auto;display:grid;gap:14px}
+.alertBox,.alertForm,.aField{display:grid;gap:10px;min-width:0}
+.alertBox{padding:18px;border-radius:22px}
+.alertBox .row{justify-content:space-between;flex-wrap:wrap}
+.alertBox h2,.alertDialog h2{flex:1;margin:0;font-size:19px;min-width:120px}
+.alertBox :is(small,b),.alertDialog :is(small,b){white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.alertBox small,.alertDialog small{font-size:13px;opacity:.82}
+.aField{gap:6px;font-size:14px}
+.aField :is(select,input),.alertFind{width:100%;min-width:0;max-width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #8886;border-radius:13px;min-height:44px;background:#8882;color:inherit;padding:9px}
+.aField option{background:#24232b;color:#fff}
+.alertLine,.aEdit,.aQuiet,.aBtn,.aToggle{display:flex;align-items:center;gap:10px}
+.alertLine{border-top:1px solid #8884;padding:8px 0}
+.aEdit{flex:1;min-width:0;min-height:48px;width:100%;text-align:left;padding:6px 0;justify-content:space-between}
+.aEdit span{min-width:0;flex:1}
+.aBtn,.aToggle{justify-content:center;min-height:44px;border-radius:25px;padding:8px 15px;background:#cebeff;color:#241744;font-weight:650}
+.aToggle{min-width:66px;background:#85849140;color:inherit}
+.aToggle[aria-checked=true]{background:#7655c3;color:white}
+.aQuiet input{width:21px;height:21px;accent-color:#9271e8}
+.aPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.alertDialog .deviceError:empty{display:none}
+.alertDialog .row{justify-content:space-between;margin-bottom:14px}
+.alertDialog .alertResults .aEdit{border-bottom:1px solid #8884}
+.alertDialog .deviceError{color:#ffb5a7}
+.alerts15 .aBtn:disabled{opacity:.5}
 `;
 const list = o => Object.keys(o || {});
 const unique = a => [...new Set(a)];
@@ -894,7 +892,7 @@ const ic = name => `<ha-icon icon="${esc(name?.includes(':')?name:'mdi:'+name)}"
 const button = (action,body,cls='',attrs='') => `<button type="button" class="${cls}" data-do="${esc(action)}" ${attrs}>${body}</button>`;
 const mainNav = {home:['HEEM','home'],rooms:['Räume','sofa'],waste:['Kalender','calendar-month-outline'],more:['Mehr','dots-horizontal']};
 const secondaryNav={cams:['Kameras','video-outline'],tech:['Technik','cog-outline']};
-const extra = {...secondaryNav,energy2:['Energie','lightning-bolt'],weather2:['Wetter','weather-partly-cloudy'],garage2:['Garage','garage'],people:['Personen','account-multiple-outline'],calendar:['Kalender','calendar-month-outline'],lights:['Licht','lightbulb-outline'],climate:['Klima','thermometer'],security:['Sicherheit','shield-outline']};
+const extra = {...secondaryNav,alerts:['Alerts','bell-outline'],energy2:['Energie','lightning-bolt'],weather2:['Wetter','weather-partly-cloudy'],garage2:['Garage','garage'],people:['Personen','account-multiple-outline'],calendar:['Kalender','calendar-month-outline'],lights:['Licht','lightbulb-outline'],climate:['Klima','thermometer'],security:['Sicherheit','shield-outline']};
 const land=`<svg class="land" viewBox="0 0 400 148" preserveAspectRatio="none"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9daca"/><stop offset=".68" stop-color="#ffe4ae"/></linearGradient><path id="pine" d="M0 0l-6 17h3l-6 12h4l-7 12h24L5 29h4L3 17h3Z"/></defs><path fill="url(#sky)" d="M0 0h400v148H0z"/><g class="nightArt"><path fill="#fff0c8" d="M288 21a25 25 0 1 0 18 37 26 26 0 0 1-18-37"/><path fill="#d2edff" d="M146 32h2v2h-2zM233 20h3v3h-3zM311 13h2v2h-2zM193 51h2v2h-2zM359 26h3v3h-3zM204 16h2v2h-2zM166 23h2v2h-2zM324 42h2v2h-2zM249 55h2v2h-2z"/></g><g class="sunnyArt"><circle cx="278" cy="50" r="29" fill="#fff3ba"/><path fill="#fff9da" d="M145 39q6-7 14-6 10-21 25-2 10-2 15 7zM319 24q6-5 11-4 10-14 21 0 8 0 10 4z"/></g><path fill="#92b9a2" d="M110 118l75-56 12 4 23-19 41 36 42-29 17 10 30-28 50 39v73H90"/><path fill="#fff4cc" d="M194 69l26-22 26 23-20-10-4 10-10-8zM330 55l20-19 23 18-21-9-3 8-7-5z"/><path fill="#659985" d="M130 131l65-51 35 14 45-16 21 6 65-23 39 15v72H110"/><path fill="#347464" d="M130 148q98-65 129-48t141-18v66"/><path fill="#a5bf76" d="M0 119Q108 135 206 108T400 144v6H0"/><path fill="#f3deb1" d="M243 96v22h42V96l-12-11h-18z"/><path fill="#bd5c3a" d="M238 98l15-16h25l12 16z"/><path fill="#804636" d="M250 104h7v13h-7zM268 103h8v8h-8z"/><path fill="#488467" d="M0 132Q87 112 203 148Q331 89 400 107v45H0"/><path fill="#205948" d="M125 148Q279 106 400 134v20"/><g fill="#20594d">${[175,188,198,308,324,342,360,374,396].map((x,i)=>`<use href="#pine" transform="translate(${x} ${i<3?90-i*6:111-i*9}) scale(${.57+i*.17})"/>`).join('')}</g></svg>`
 
 const designs={classic:'Classic',bubble:'HEEM Bubble',flow:'HEEM Flow',glass:'HEEM Glass'};
@@ -1644,7 +1642,22 @@ windy-variant|Windy
 hail|Hail
 lightning|Lightning
 exceptional|Exceptional conditions`;
-const studioWords=new Map(`Doppeltippen|Double tap|Double appui|Duebel tippen
+const studioWords=new Map(`Meldungen|Alerts|Alertes|Alarmer
+Benachrichtigungen|Notifications|Notifications|Notifikatiounen
+Aktivitätsmeldungen|Activity notifications|Notifications d’activité|Aktivitéitsmeldungen
+Telefon auswählen|Choose a phone|Choisir un téléphone|Telefon auswielen
+Dieses Telefon verwenden|Use this phone|Utiliser ce téléphone|Dësen Telefon benotzen
+Sensor auswählen|Choose a sensor|Choisir un capteur|Sensor auswielen
+Ruhezeiten|Quiet hours|Heures silencieuses|Rouzäiten
+Speichern und aktivieren|Save and enable|Enregistrer et activer|Späicheren an aktivéieren
+Erstellen und aktivieren|Create and enable|Créer et activer|Erstellen an aktivéieren
+Verzögerung in Sekunden|Delay in seconds|Délai en secondes|Verspéidung a Sekonnen
+Telefon der Companion App|Companion App phone|Téléphone de l’application|Telefon vun der Companion App
+Sensoren suchen|Search sensors|Rechercher des capteurs|Sensore sichen
+Beliebig|Any|Tous|All
+Benachrichtigungen aktiviert|Notifications enabled|Notifications activées|Notifikatiounen aktivéiert
+Benachrichtigungen deaktiviert|Notifications disabled|Notifications désactivées|Notifikatiounen desaktivéiert
+Doppeltippen|Double tap|Double appui|Duebel tippen
 Halten|Hold|Appui long|Gedréckt halen
 Tastenform|Button shape|Forme des boutons|Form vun de Knäppercher
 Tastengröße|Button size|Taille des boutons|Gréisst vun de Knäppercher
@@ -1999,9 +2012,64 @@ textarea{background:#111c35;color:white;width:100%;border-radius:12px;border:0;p
 
 `;
 const carSensors={fuel:'Fuel / battery',range:'Range',lock:'Locks',windows:'Windows',odometer:'Odometer'};
+// One persistent, UI-editable HA automation per Companion App endpoint and sensor.
+// Length-prefixing the endpoint prevents collisions between underscores in the two IDs.
+const sensor15=id=>/^(binary_sensor|sensor)\.[a-z0-9_]+$/.test(id);
+const phones15=h=>list(h.services?.notify).filter(k=>/^mobile_app_[a-z0-9_]+$/.test(k)).sort();
+const key15=(phone,id)=>'heem15_'+phone.length+'_'+phone+'_'+id.replace('.','_');
+const endpoint15=(phone,id)=>'config/automation/config/'+key15(phone,id);
+function rules15(h,phone){
+  const prefix=key15(phone,'');
+  const found=new Map();
+  for(const [entity,s] of Object.entries(h.states)){
+    const key=s.attributes?.id;
+    if(!entity.startsWith('automation.')||typeof key!=='string'||!key.startsWith(prefix))continue;
+    const id=key.slice(prefix.length).replace(/^(binary_sensor|sensor)_/,'$1.');
+    if(sensor15(id)&&key===key15(phone,id))found.set(id,{entity,state:s.state});
+  }
+  return found;
+}
+function build15(phone,id,o){
+  const time=/^(?:[01]\d|2[0-3]):[0-5]\d$/;
+  if(!sensor15(id)||!/^mobile_app_[a-z0-9_]+$/.test(phone))throw Error('Choose a sensor and Companion App phone.');
+  if(!Number.isInteger(o.delay)||o.delay<0||o.delay>86400)throw Error('Enter 0–86400 whole seconds.');
+  if([o.from,o.to].some(v=>typeof v!=='string'||v.length>255||/[{}\r\n]/.test(v)||['unavailable','unknown'].includes(v))||o.from&&o.from===o.to)throw Error('Use two different known states or leave a filter blank.');
+  if(o.quiet&&(!time.test(o.start)||!time.test(o.end)||o.start===o.end))throw Error('Choose two different quiet times.');
+  const trigger={trigger:'state',entity_id:id,to:null};
+  if(o.delay)trigger.for={seconds:o.delay};
+  const conditions=[{condition:'template',value_template:"{{ trigger is defined and trigger.from_state is defined and trigger.from_state is not none and trigger.to_state is not none and trigger.from_state.state not in ['unknown','unavailable',''] and trigger.to_state.state not in ['unknown','unavailable',''] and trigger.from_state.state != trigger.to_state.state and (not heem_from or trigger.from_state.state == heem_from) and (not heem_to or trigger.to_state.state == heem_to) }}"}];
+  if(o.quiet)conditions.push({condition:'not',conditions:[{condition:'time',after:o.start+':00',before:o.end+':00'}]});
+  return {
+    alias:'HEEM · '+id+' · '+phone.slice(11),
+    description:'HEEM activity v1 · '+key15(phone,id),
+    variables:{heem_from:o.from,heem_to:o.to},
+    triggers:[trigger],conditions,
+    actions:[{action:'notify.'+phone,data:{
+      title:'HEEM · {{ trigger.to_state.name }}',
+      message:"{% set s = trigger.to_state %}{% set d = s.attributes.get('device_class', '') %}{% set pair = ['Closed','Open'] if d in ['door','garage_door','window','opening'] else ['Clear','Detected'] if d in ['motion','occupancy','presence'] else ['Off','On'] %}{% macro label(v) %}{% if trigger.entity_id.startswith('binary_sensor.') and v in ['on','off'] %}{{ pair[1 if v == 'on' else 0] }}{% else %}{{ v }}{{ s.attributes.get('unit_of_measurement') or '' }}{% endif %}{% endmacro %}{{ label(trigger.from_state.state) }} → {{ label(s.state) }}"+(o.delay?' · '+o.delay+' s':'')
+    }}],mode:'parallel',max:10
+  };
+}
+const canonical15=v=>JSON.stringify(v,(_,o)=>o&&typeof o==='object'&&!Array.isArray(o)?Object.fromEntries(list(o).sort().map(k=>[k,o[k]])):o);
+async function read15(h,phone,id){
+  let raw;
+  try{raw=await h.callApi('GET',endpoint15(phone,id))}
+  catch(e){if(e?.status_code===404)return null;throw e}
+  if(!raw||typeof raw!=='object')throw Error('Could not verify automation.');
+  const {id:stored,...rule}=raw;
+  const quiet=rule.conditions?.[1]?.conditions?.[0];
+  const options={from:rule.variables?.heem_from,to:rule.variables?.heem_to,delay:rule.triggers?.[0]?.for?.seconds??0,
+    quiet:!!quiet,start:quiet?.after?.slice(0,5)||'22:00',end:quiet?.before?.slice(0,5)||'07:00'};
+  const conflict='Automation changed outside HEEM. Review it in Home Assistant.';
+  if(stored!==undefined&&stored!==key15(phone,id)||rule.description!=='HEEM activity v1 · '+key15(phone,id))throw Error(conflict);
+  if(canonical15(rule)!==canonical15(build15(phone,id,options)))throw Error(conflict);
+  return options;
+}
+
 const dockPages=c=>({...mainNav,...extra,calendar:['Alle Termine','calendar-month-outline'],...viewMap(c)});
 function dockFor(c){
   const pages=dockPages(c),keys=Array.from({length:5},(_,i)=>c['dock'+i]??list(mainNav)[i]);
+  if(!keys[4]&&c.dock4==null)keys[4]='alerts';
   const order=unique(keys.filter(k=>Object.hasOwn(pages,k)));
   return order.length?Object.fromEntries(order.map(k=>[k,pages[k]])):mainNav;
 }
@@ -2368,7 +2436,6 @@ class HeemEditor extends HTMLElement {
       return `<p>HEEM · ${step+1} / 3</p>${run[step]()}<div class="line">${step?button('wizardPrev','Zurück','add'):''}${button('wizardNext',step===2?'Fertig':'Weiter','add')}</div>`;
     }
     if(p==='design2')return f('default_theme','Standarddesign',c.default_theme||'hybrid',availableDesigns(c.default_theme||'hybrid'))+
-      f('bubble_sheets',({de:'Bubble · Raum-Pop-ups',fr:'Bubble · Fiches des pièces',lb:'Bubble · Raumfënsteren'})[this.lang]||'Bubble · Room pop-ups',c.bubble_sheets!==false)+
       f('language','Sprache',langOf(c,this.h),languageNames)+f('sheets','Gerätesteuerung',c.sheets!==false)+
       f('spacing','Spacing',c.spacing||'standard',{standard:'Comfortable',compact:'Compact',wide:'Spacious'})+
       f('animation','Motion',c.animation||'standard',{standard:'Standard',off:'Off',soft:'Subtle',full:'Expressive'})+
@@ -2732,13 +2799,13 @@ class HeemEditor extends HTMLElement {
     if(p==='index'){
       const m=generateModel(c,this.h);
       const note={views:customViews(c).length,counts:countKeys(c).length,wizard:'1 · 2 · 3',design2:languageNames[this.lang],energy2:'kW · kWh',weather2:'° · mm',rules:list(ruleNames).length,garage2:c.vehicles?.length||0,blocks:c.blocks?.length||0,backup:'JSON',types:'Farben, Pins & Hinweise',general:'Design, Wetter & Erkennung',sections:'Anzeigen & sortieren',exclude:(c.exclude||[]).length,rooms:m.rooms.length,openings:m.openings.length,alarms:m.alarms.length};
-      return (this.openProfile&&!this.dirty?button('deviceProfile',ic('tablet')+'Design für dieses Gerät','add'):'')+'<p>Änderungen gelten für alle Nutzer dieses Dashboards.</p><div class="menu">'+list(pages).map(k=>
+      return (this.openAlerts&&!this.dirty?button('notifications',ic('bell-outline')+'Notifications','add'):'')+(this.openProfile&&!this.dirty?button('deviceProfile',ic('tablet')+'Design für dieses Gerät','add'):'')+'<p>Änderungen gelten für alle Nutzer dieses Dashboards.</p><div class="menu">'+list(pages).map(k=>
         button('page:'+k,ic(pages[k][1])+`<span class="grow">${pages[k][0]}<small>${note[k]??list(m[k]).length}</small></span>`+ic('chevron-right'))).join('')+'</div>';
     }
     if(p==='dock'){
       const opts={'':'Off',...Object.fromEntries(Object.entries(dockPages(c)).map(([k,v])=>[k,v[0]]))};
       return f('dock_style','Dock',c.dock_style||'standard',{standard:'Standard',floating:'Floating',clear:'Transparent'})+
-        f('dock_hide','Hide on scroll',!!c.dock_hide)+Array.from({length:5},(_,i)=>f('dock'+i,'Slot '+(i+1),c['dock'+i]??list(mainNav)[i]??'',opts)).join('')+
+        f('dock_hide','Hide on scroll',!!c.dock_hide)+Array.from({length:5},(_,i)=>f('dock'+i,'Slot '+(i+1),c['dock'+i]??list(mainNav)[i]??'alerts',opts)).join('')+
         '<p>Repeated destinations appear once. The top menu stays available.</p>';
     }
     if(p==='views')return this.viewList();
@@ -2871,6 +2938,7 @@ class HeemEditor extends HTMLElement {
   async action(action){
     if(!action||this.busy)return;
     const [op,v]=action.split(':'),i=+v,c=this.c,p=this.page;
+    if(op==='notifications'&&!this.dirty)return this.openAlerts?.();
     if(op==='deviceProfile'&&!this.dirty)return this.openProfile?.();
     if(op==='handle')return;
     if(p==='categories'&&['addCategory','dropCategory','resetCategories'].includes(op))return this.categoryAction(op,i);
@@ -3008,10 +3076,16 @@ class HeemPanel extends HTMLElement {
     root.innerHTML=`<style>${CSS}</style><div class="shell"><div class="sky"></div><aside class="glass"></aside><main><div class="wrap"><header></header><div class="vista"></div><div class="content"></div></div></main><div class="miniBar"></div><nav class="glass"></nav><button type="button" class="ambient" data-do="wake" hidden></button><dialog></dialog><div class="notice" role="status"></div></div>`;
     this.q=s=>root.querySelector(s);
     this.shell=this.q('.shell');this.dialog=this.q('dialog');
+    root.addEventListener('change',e=>{
+      if(e.target.matches('.phoneChoice')){
+        this.phoneDraft15=e.target.value;
+        this.paint();
+      }
+    });
     this.modernEvents();
     this.liveEvents();this.sheetEvents();this.touchWall();
     this.dialog.addEventListener('click',e=>{if(e.target===this.dialog&&!this.q('heem-strategy-editor'))this.dialog.close()});
-    this.dialog.addEventListener('close',()=>{if(!this.dialog.open){this.bulkChoice=null;this.dialog.innerHTML='';this.fullCard=null;this.deviceId=null;this.bubbleRoom=null}});
+    this.dialog.addEventListener('close',()=>{if(!this.dialog.open){this.bulkChoice=null;this.dialog.innerHTML='';this.fullCard=null;this.deviceId=null;this.editToken15=null}});
     root.addEventListener('click',e=>{
       const b=e.target.closest('button[data-do]'); if(!b)return;
       if(this.held===b && e.detail!==0){this.held=null;return}
@@ -3095,7 +3169,7 @@ class HeemPanel extends HTMLElement {
     if(this.dialog.open&&prev&&prev.states!==h.states)this.q('.spot')?.oninput?.();
     if(!this.m||document.hidden)return;
     if(prev&&(prev.connected!==h.connected||(this.m.agendaSources||list(this.m.calendars)).some(id=>prev.states[id]!==h.states[id])))this.range=null;
-    if(registryChanged||!prev||prev.user?.id!==h.user?.id||prev.connected!==h.connected||this.m.watch.some(id=>prev.states[id]!==h.states[id]))this.paint();
+    if((this.page==='alerts'&&(prev?.services?.notify!==h.services?.notify||prev?.states!==h.states&&[...new Set([...list(prev?.states),...list(h.states)])].some(id=>id.startsWith('automation.')&&prev?.states[id]!==h.states[id])))||registryChanged||!prev||prev.user?.id!==h.user?.id||prev.connected!==h.connected||this.m.watch.some(id=>prev.states[id]!==h.states[id]))this.paint();
   }
   get hass(){return this.h}
   getCardSize(){return 10}
@@ -3262,7 +3336,7 @@ class HeemPanel extends HTMLElement {
     const localKey=key+'.profile.'+(window.location?.pathname?.split('/')[1]||'default');
     if(this.key===key&&this.localKey===localKey)return;
     this.lastPlayer=null;this.key=key;
-    this.localKey=localKey;
+    this.localKey=localKey;this.phoneDraft15=this.phone15=this.edit15=this.editToken15=this.awaitPhone15=null;
     this.personal=localRead(this.localKey);
     this.lang=this.personal.language||langOf(this.c,this.h);
     if(this.isConnected){this.page=this.personal.first||'home';this.wakeLock()}
@@ -3341,6 +3415,11 @@ class HeemPanel extends HTMLElement {
     this.dialog?.close();this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));
   }
   info(id){
+    if(sensor15(id)&&this.h.user?.is_admin&&this.dialog&&this.h.states[id]){
+      this.show('<div class="row"><h2 data-raw>'+esc(labelOf(this.h,id))+'</h2>'+button('close',ic('close'),'round','aria-label="Close"')+'</div><p data-raw>'+esc(this.describe(id))+'</p>'+
+        button('activity:'+id,ic('bell-outline')+'Activity notifications','setup')+button('native:'+id,ic('information-outline')+'Details','setup'),'alertDialog');
+      return;
+    }
     if(this.c.sheets===false||!this.dialog||!['light','climate','fan','cover','media_player','lawn_mower','switch'].includes(domain(id))||!valid(this.h.states[id])||!this.m.watch.includes(id))return this.native(id);
     this.show(this.deviceSheet(id),'sheet');
     this.deviceId=id;this.dialog.setAttribute('aria-label',this.m.names[id]||labelOf(this.h,id));
@@ -3707,6 +3786,14 @@ class HeemPanel extends HTMLElement {
       this.q('.pinCheck').focus();return;
     }
     if(op==='personalLayout'||op==='sharedLayout'){this.resetLocal=false;return this.startLayout(op==='sharedLayout')}
+    if(['activity','alertToggle','choosePhone','addAlert'].includes(op)){
+      if(!this.h.user?.is_admin||this.alertBusy)return;
+      if(op==='activity')return this.editAlert(value.id);
+      if(this.dialog.open)this.dialog.close();
+      if(op==='choosePhone')return this.choosePhone(value.chosen);
+      if(op==='addAlert')return this.pickAlert();
+      return this.changeAlert({...value,key:this.localKey},value.state);
+    }
     if(op==='profile')return this.profile();
     if(op==='settings'||op==='config')return this.settings(value);
   }
@@ -3953,8 +4040,147 @@ class HeemPanel extends HTMLElement {
     return this.dataCards(['garageTemp','garageHumidity'])+(this.m.doors.length?this.heading('Garagentore')+this.tiles(this.m.doors):'')+
       (cards?'<div class="vehicles">'+cards+'</div>':'<p class="first">Fahrzeug hinzufügen</p>')+(linked?this.viewBody(linked):'')+this.configure('garage2');
   }
+  alertPhone(){return this.phone15||localRead(this.localKey+'.alertPhone','')}
+  alertOptions(){
+    const phone=this.phoneDraft15??this.alertPhone(),phones=phones15(this.h);
+    return '<label class="aField">Companion App phone<select class="phoneChoice"><option value="">Choose a phone</option>'+
+      phones.map(k=>'<option value="'+k+'" '+(k===phone?'selected':'')+'>'+esc(k.slice(11).replaceAll('_',' '))+'</option>').join('')+'</select></label>';
+  }
+  choosePhone(phone){
+    if(!phones15(this.h).includes(phone))return this.toast('Choose a phone');
+    this.phone15=phone;this.phoneDraft15=null;
+    if(!localWrite(this.localKey+'.alertPhone',phone))this.toast('Phone selected for this session only.');
+    this.paint();
+    const id=this.awaitPhone15;this.awaitPhone15=null;
+    if(id)this.editAlert(id);
+  }
+  alertsPage(){
+    if(!this.h.user?.is_admin)return '<p>Home Assistant administrator access is required to manage phone alerts.</p>';
+    const phone=this.alertPhone(),phones=phones15(this.h),available=phones.includes(phone);
+    const saved=available?rules15(this.h,phone):new Map();
+    const device='<div class="alertBox glass">'+this.alertOptions()+button('choosePhone','Use this phone','aBtn')+
+      '<small>Choose the recipient for this browser. Switching phones leaves existing alerts running.</small></div>';
+    const head='<div class="alerts15">';
+    if(!phones.length)return head+'<p>No Companion App notification actions found. Register a phone, enable notifications and reconnect.</p></div>';
+    if(this.phoneDraft15!=null&&this.phoneDraft15!==phone)return head+device+'</div>';
+    if(!available)return head+device+(phone?'<p>The previous phone is unavailable. Check its automations in Home Assistant.</p>':'')+'</div>';
+    const entries=[...saved].map(([id,r])=>{
+      const on=r.state==='on',name=labelOf(this.h,id),ok=['on','off'].includes(r.state);
+      return '<div class="alertLine">'+button('activity:'+id,ic('bell-outline')+'<span><b data-raw>'+esc(name)+'</b><small>'+esc(id)+'</small></span>','aEdit')+
+        button('alertToggle:'+id+':'+r.state,on?'On':ok?'Off':'—','aToggle','role="switch" aria-checked="'+on+'" aria-label="'+esc(name)+'"'+(!ok||this.alertBusy||this.h.connected===false?' disabled':''))+'</div>';
+    }).join('');
+    return head+device+'<div class="alertBox glass"><div class="row"><h2>Activity notifications</h2>'+button('addAlert',ic('plus')+' Add','aBtn')+'</div>'+
+      (entries||'<p>No alerts for this phone yet. Add a sensor to get started.</p>')+
+      '<small>Tap a name to edit. Home Assistant runs these rules even with HEEM closed.</small></div></div>';
+  }
+  pickAlert(){
+    this.show('<div class="row"><h2>Choose a sensor</h2>'+button('close',ic('close'),'round')+'</div><input class="alertFind" type="search" placeholder="Search sensors" aria-label="Search sensors"><div class="alertResults"></div>','alertDialog');
+    const input=this.q('.alertFind'),out=this.q('.alertResults');
+    const ids=list(this.h.states).filter(id=>sensor15(id)&&!this.c.exclude?.includes(id)&&!hidden(this.h.entities?.[id]));
+    input.oninput=()=>{
+      const rows=ids.filter(id=>norm(id+' '+labelOf(this.h,id)).includes(norm(input.value))).slice(0,60);
+      out.innerHTML=rows.map(id=>button('activity:'+id,'<span data-raw><b>'+esc(labelOf(this.h,id))+'</b><small>'+esc(id)+'</small></span>'+ic('chevron-right'),'aEdit')).join('')||'<p>No matching sensors</p>';
+    };
+    input.oninput();input.focus();
+  }
+  async editAlert(id){
+    if(!sensor15(id)||!this.h.user?.is_admin||this.alertBusy)return;
+    const phone=this.alertPhone(),key=this.localKey;
+    if(!phones15(this.h).includes(phone)){
+      this.phoneDraft15=null;this.dialog.close();this.go('alerts');this.awaitPhone15=id;return;
+    }
+    const token=this.editToken15={};
+    this.show('<p>Loading activity settings…</p>','alertDialog');
+    let original;
+    try{
+      original=await read15(this.h,phone,id);
+      if(!original&&rules15(this.h,phone).has(id))throw Error('Automation unavailable. Check Home Assistant.');
+    }catch(e){
+      if(this.editToken15===token&&this.dialog.open&&this.dialog.classList.contains('alertDialog'))this.show('<p>'+esc(e.message||'Cannot read automation. Check administrator access.')+'</p>'+button('close','Close','setup'));
+      return;
+    }
+    if(this.editToken15!==token||!this.dialog.open||!this.dialog.classList.contains('alertDialog')||key!==this.localKey)return;
+    this.edit15={id,phone,original,key};
+    const o=original||{from:'',to:'',delay:0,quiet:false,start:'22:00',end:'07:00'};
+    const s=this.h.states[id],kind=s?.attributes.device_class;
+    const labels=['window','door','garage_door','opening'].includes(kind)?['Open','Closed']:['motion','occupancy','presence'].includes(kind)?['Detected','Clear']:['On','Off'];
+    const field=(k,title)=>'<label class="aField">'+title+(domain(id)==='binary_sensor'&&['','on','off'].includes(o[k])?
+      '<select name="'+k+'">'+['','on','off'].map((v,i)=>'<option value="'+v+'" '+(v===o[k]?'selected':'')+'>'+(i?labels[i-1]:'Any')+'</option>').join('')+'</select>':
+      '<input name="'+k+'" maxlength="255" value="'+esc(o[k])+'" placeholder="Any raw state">')+'</label>';
+    this.show('<div class="row"><h2>Activity notifications</h2>'+button('close',ic('close'),'round','aria-label="Close"')+'</div><div class="alertForm"><b data-raw>'+esc(labelOf(this.h,id))+'</b><small data-raw>'+esc(id)+' · '+esc(s?.state||'Missing')+'<br>notify.'+esc(phone)+'</small>'+
+      '<div class="aPair">'+field('from','From')+field('to','To')+'</div>'+
+      (domain(id)==='sensor'?'<small>Use exact sensor values. Leaving both blank can send frequent alerts.</small>':'')+
+      '<label class="aField">Delay in seconds<input name="delay" type="number" min="0" max="86400" step="1" value="'+o.delay+'"></label><small>0 sends immediately. A change during the delay cancels that alert.</small>'+
+      '<label class="aQuiet"><input type="checkbox" name="quiet" '+(o.quiet?'checked':'')+'> Quiet hours</label><div class="aPair">'+
+      ['start','end'].map((k,i)=>'<label class="aField">'+(i?'Until':'From')+'<input type="time" name="'+k+'" value="'+o[k]+'"></label>').join('')+'</div><small>Home Assistant local time. Alerts due during quiet hours are skipped.</small>'+
+      '<div role="alert" class="deviceError"></div>'+button('saveAlert',original?'Save and enable':'Create and enable','aBtn')+'</div>','alertDialog');
+    this.dialog.setAttribute('aria-label','Activity notifications');this.dialog.scrollTop=0;
+  }
+  async changeAlert(edit,expected){
+    if(this.alertBusy||!edit)return;
+    const {id,phone,original,key}=edit,h=this.h,form=this.q('.alertForm');
+    const current=()=>this.localKey===key&&this.h.user?.id===h.user?.id&&this.h.user?.is_admin&&this.h.connected!==false&&this.alertPhone()===phone&&phones15(this.h).includes(phone);
+    const live=()=>rules15(this.h,phone).get(id);
+    const check=()=>{if(!current())throw Error('Check connection, phone and administrator access.')};
+    const wait=async match=>{
+      for(let n=0;n<40;n++){check();const r=live();if(r&&match(r))return r;await new Promise(resolve=>setTimeout(resolve,200))}
+      throw Error('Not confirmed. Check the automation in Home Assistant before retrying.');
+    };
+    this.alertBusy=true;this.paint();
+    if(form)form.querySelectorAll('input,select,button').forEach(el=>el.disabled=true);
+    try{
+      check();
+      if(!sensor15(id))throw Error('Invalid sensor.');
+      let options;
+      if(expected===undefined){
+        if(!form||!h.states[id])throw Error('Sensor unavailable.');
+        const get=k=>form.querySelector('[name="'+k+'"]');
+        options={from:get('from').value.trim(),to:get('to').value.trim(),delay:get('delay').valueAsNumber,quiet:get('quiet').checked,start:get('start').value,end:get('end').value};
+        build15(phone,id,options);
+      }
+      const before=await read15(h,phone,id);
+      check();
+      if(expected===undefined){
+        if(!form.isConnected||!this.dialog.open||this.edit15!==edit)return;
+        if(canonical15(before)!==canonical15(original)||!before&&live())throw Error('Settings changed. Reopen this sensor.');
+        const rule=build15(phone,id,options);
+        if(!before&&list(this.h.states).some(entity=>entity.startsWith('automation.')&&this.h.states[entity].attributes?.id===key15(phone,id)))throw Error('An automation with this ID already exists. Check Home Assistant.');
+        if(canonical15(options)!==canonical15(before)){
+          await this.h.callApi('POST',endpoint15(phone,id),rule);
+          check();
+          const saved=await read15(this.h,phone,id);
+          if(!saved||canonical15(build15(phone,id,saved))!==canonical15(rule))throw Error('Could not verify saved settings.');
+        }
+      }else if(!before||!['on','off'].includes(expected)||live()?.state!==expected)throw Error('Status changed. Reopen Alerts.');
+      const want=expected==='on'?'off':'on';
+      const r=await wait(a=>['on','off'].includes(a.state));
+      if(r.state!==want){
+        check();
+        if(live()?.entity!==r.entity)throw Error('Automation changed.');
+        await this.h.callService('automation',want==='on'?'turn_on':'turn_off',{entity_id:r.entity,...(want==='off'?{stop_actions:true}:{})});
+        await wait(a=>a.state===want);
+      }
+      if(current()){
+        if(form?.isConnected&&this.edit15===edit)this.dialog.close();
+        this.toast(want==='on'?'Notifications enabled':'Notifications disabled');
+      }
+    }catch(e){
+      const msg=e.status_code?'Home Assistant rejected the request ('+e.status_code+'). Check permissions and automation settings.':e.message||'Could not update notifications.';
+      if(form?.isConnected&&this.dialog.open)form.querySelector('.deviceError').textContent=msg;
+      else this.toast(msg);
+    }finally{
+      this.alertBusy=false;
+      if(form?.isConnected)form.querySelectorAll('input,select,button').forEach(el=>el.disabled=false);
+      this.paint();
+    }
+  }
   async act(action){
     const [op,v,arg]=action.split(':');
+    if(['activity','alertToggle','choosePhone','addAlert'].includes(op)){
+      if(!this.h.user?.is_admin||this.alertBusy)return;
+      return this.authorize(op,{id:v,state:arg,phone:this.alertPhone(),chosen:this.q('.phoneChoice')?.value});
+    }
+    if(op==='saveAlert'&&this.dialog.open&&this.q('.alertForm'))return this.changeAlert(this.edit15);
     if(op==='mini'){
       if(this.h.connected!==false&&v===this.activePlayer()&&['media_play','media_pause','media_next_track'].includes(arg)&&this.roomCommands(v).some(([cmd])=>cmd===arg)){this.lastPlayer=v;return this.send(v,arg)}
       return;
@@ -3963,7 +4189,7 @@ class HeemPanel extends HTMLElement {
       const error=this.q('.deviceError');if(error)error.textContent='';
       return this.roomCommand(v,arg);
     }
-    if(op==='bubbleRoom'&&/^\d+$/.test(v))return this.openBubbleRoom(+v);
+
     if(op==='adjustZone'&&this.page==='climate'&&this.m.climate.includes(v)&&domain(v)==='climate'){
       const temperature=temperatureStep(this.h.states[v],Number(arg));
       if(temperature!==null)await this.send(v,'set_temperature',{temperature});
@@ -4053,6 +4279,9 @@ class HeemPanel extends HTMLElement {
     }
   }
   go(page){
+    if(page!=='alerts')this.phoneDraft15=this.awaitPhone15=null;
+    if(/^r\d+$/.test(page)&&!this.m.rooms[Number(page.slice(1))])return;
+    if(/^r\d+$/.test(page)&&this.page!==page)this.fromRoom15=this.page==='home'?'home':'rooms';
     if(page==='waste'){this.cursor=null;this.selected=null}
     clearTimeout(this.tapWait?.timer);this.tapWait=null;this.stopHold();this.page=page;this.paint();
     this.shell.classList.toggle('dockAway',false);this.q('main').scrollTop=0;this.q('h1')?.focus({preventScroll:true});
@@ -4071,7 +4300,7 @@ class HeemPanel extends HTMLElement {
       ?'<h3>Raumkarten in Flow</h3>'+choices(flowLayouts,'flowLayout')+'<h3>HEEM Flow · Farbmodus</h3>'+choices(flowModes,'flowMode')+'<p>Automatisch folgt dem Tag- und Nachtplan dieses Geräts.</p>'
       :'<h3>Hintergrund</h3>'+choices(modes,'mode')+'<p>Automatisch folgt dem Sonnenstand und Wetter. Die Auswahl gilt für diesen Browser.</p>'}
     ${customViews(this.c).length?'<h3>Eigene Ansichten</h3><div class="quick">'+customViews(this.c).map(v=>button('go:'+viewKey(v),ic(v.icon||'view-dashboard-outline')+esc(v.title),'','data-raw')).join('')+'</div>':''}
-    <div class="quick">${['energy2','weather2','security','garage2','cams','tech','people','calendar','waste'].map(k=>button('go:'+k,ic(extra[k]?.[1]||mainNav[k][1])+esc(k==='waste'?'Abfallkalender':k==='calendar'?'Alle Termine':(extra[k]||mainNav[k])[0]))).join('')}</div>
+    <div class="quick">${['alerts','energy2','weather2','security','garage2','cams','tech','people','calendar','waste'].map(k=>button('go:'+k,ic(extra[k]?.[1]||mainNav[k][1])+esc(k==='waste'?'Abfallkalender':k==='calendar'?'Alle Termine':(extra[k]||mainNav[k])[0]))).join('')}</div>
     <div class="buttons">${button('personalLayout',ic('view-dashboard-edit')+'Layout bearbeiten','entrytool')}${button('profile',ic('tablet')+'Dieses Gerät','entrytool')}</div>
     ${this.h.user?.is_admin?button('sharedLayout',ic('view-grid-plus')+'Gemeinsames Layout','setup'):''}
     ${this.h.user?.is_admin?button('settings',ic('tune-variant')+'Einstellungen','setup'):''}`);
@@ -4087,6 +4316,7 @@ class HeemPanel extends HTMLElement {
       if(!dialog.open||!loading.isConnected)return;
       const editor=document.createElement('heem-strategy-editor');
       editor.setAttribute('standalone','');
+      editor.openAlerts=()=>{this.dialog.close();this.go('alerts')};
       editor.openProfile=()=>this.profile();
       editor.overrideLang=this.personal?.language;editor.backupKey=this.localKey+'.backup';
       if(start&&Object.hasOwn(pages,start))editor.page=start;
@@ -4445,7 +4675,7 @@ class HeemPanel extends HTMLElement {
     return `<div class="categoryRow">${tile}${controls?'<div class="roomActions '+(climate?'thermostat':'')+'">'+controls+'</div>':''}</div>`;
   }
   async roomCommand(id,key){
-    const room=this.dialog.open?(this.dialog.classList.contains('bubbleSheet')?this.bubbleRoom:null):
+    const room=this.dialog.open?null:
       (/^r\d+$/.test(this.page)?this.m.rooms[Number(this.page.slice(1))]:null);
     if(!this.bubble||!room||!this.m.rooms.includes(room)||!Object.hasOwn(room.entities,id)||
        !this.m.watch.includes(id)||!this.roomCommands(id).some(([cmd])=>cmd===key))return;
@@ -4456,42 +4686,6 @@ class HeemPanel extends HTMLElement {
     }
     const data=key==='volume_mute'?{is_volume_muted:!this.h.states[id].attributes.is_volume_muted}:{};
     return this.send(id,key,data,domain(id)==='cover'&&key!=='stop_cover');
-  }
-  bubbleSheetContent(i){
-    const room=this.m.rooms[i];
-    const expand=button('go:r'+i,ic('arrow-expand'),'round','aria-label="'+esc(translateText('Vollbild',this.lang))+'"');
-    const close=button('close',ic('close'),'round','aria-label="'+esc(translateText('Schließen',this.lang))+'"');
-    return '<div class="grip" aria-hidden="true"></div><div class="row"><div class="roomTitle"><i>'+ic(room.icon||'home-outline')+'</i><h2 data-raw>'+esc(room.name)+'</h2></div>'+expand+close+'</div>'+
-      (this.roomCategories(room)||'<p>Keine sichtbaren Geräte</p>')+'<div role="alert" class="deviceError"></div>';
-  }
-  openBubbleRoom(i){
-    const room=this.m.rooms[i];
-    if(!room)return;
-    if(!this.bubble||this.c.bubble_sheets===false||!list(room.entities).length)return this.go('r'+i);
-    this.bubbleRoom=room;
-    this.show(this.bubbleSheetContent(i),'bubbleSheet');
-    this.dialog.setAttribute('aria-label',room.name);
-    this.dialog.scrollTop=0;
-    const grip=this.dialog.querySelector('.grip');
-    let start=null;
-    grip.onpointerdown=e=>{
-      if(!e.isPrimary||e.button!==0)return;
-      grip.setPointerCapture(e.pointerId);start=e.clientY;
-    };
-    grip.onpointerup=e=>{
-      if(start!=null&&e.clientY-start>60)this.dialog.close();
-      start=null;
-    };
-    grip.onpointercancel=()=>{start=null};
-  }
-  refreshBubbleRoom(){
-    if(!this.dialog.open||!this.dialog.classList.contains('bubbleSheet'))return;
-    const i=this.m.rooms.indexOf(this.bubbleRoom);
-    if(i<0||!this.bubble)return this.dialog.close();
-    const error=this.q('.deviceError')?.textContent;
-    this.sync(this.dialog.firstElementChild,this.bubbleSheetContent(i));
-    if(error)this.q('.deviceError').textContent=error;
-    translateUI(this.dialog,this.lang);
   }
   flowControls(r){
     // Manual selections keep their order and remain usable when switched off.
@@ -4521,7 +4715,7 @@ class HeemPanel extends HTMLElement {
       if(!floors.has(name))floors.set(name,{glyph,cards:[],level:Number.isFinite(level)?level:-100});
       const flow=this.shell?.dataset?.style==='flow';
       const ids=flow?this.flowControls(r):roomControls(r,this.h);
-      const head=button((this.bubble?'bubbleRoom:':'go:r')+i,`<i>${ic(r.icon||'home-outline')}</i><span><b data-raw>${esc(r.name)}</b><small>${esc(this.roomReading(r))}</small></span>`,'roomhead');
+      const head=button('go:r'+i,`<i>${ic(r.icon||'home-outline')}</i><span><b data-raw>${esc(r.name)}</b><small>${esc(this.roomReading(r))}</small></span>`,'roomhead');
       const perRow=flow?3:4;
       const controls=ids.length?'<div class="shortcutPages" data-shape="'+esc(r.shape||'round')+'" data-size="'+esc(r.button_size||'standard')+'">'+
         Array.from({length:Math.ceil(ids.length/perRow)},(_,n)=>ids.slice(n*perRow,(n+1)*perRow)).filter(a=>a.length).map(a=>'<div class="controls">'+a.map(id=>this.quickControl(r,id)).join('')+'</div>').join('')+'</div>':'';
@@ -4680,6 +4874,7 @@ class HeemPanel extends HTMLElement {
     const people=()=>this.tiles(this.ordered('people'),m.people,'people');
     const view=customViews(this.c).find(v=>viewKey(v)===p);
     if(view)return this.viewBody(view);
+    if(p==='alerts')return this.alertsPage();
     if(p==='energy2')return this.energyPage();
     if(p==='weather2')return this.weatherPage();
     if(p==='garage2')return this.garagePage();
@@ -4794,16 +4989,15 @@ class HeemPanel extends HTMLElement {
     this.shell.classList.toggle('room-detail',!!room);
     const nav=entries=>list(entries).map(k=>button('go:'+k,ic(entries[k][1])+`<span>${esc(entries[k][0])}</span>`,'',p===k?'aria-current="page"':'')).join('');
     const rooms=Object.fromEntries(this.m.rooms.map((r,i)=>['r'+i,[r.name,r.icon||'home-outline']]));
-    this.sync(this.q('aside'),nav({home:mainNav.home,rooms:mainNav.rooms,waste:['Abfallkalender','calendar-month-outline'],...secondaryNav,energy2:extra.energy2,weather2:extra.weather2,security:extra.security,garage2:extra.garage2})+(list(views).length?'<h3>Eigene Ansichten</h3>'+nav(views):'')+'<h3>Räume</h3>'+nav(rooms)+'<h3>Mehr</h3>'+nav({people:extra.people,calendar:['Alle Termine','calendar']}));
+    this.sync(this.q('aside'),nav({home:mainNav.home,rooms:mainNav.rooms,alerts:extra.alerts,waste:['Abfallkalender','calendar-month-outline'],...secondaryNav,energy2:extra.energy2,weather2:extra.weather2,security:extra.security,garage2:extra.garage2})+(list(views).length?'<h3>Eigene Ansichten</h3>'+nav(views):'')+'<h3>Räume</h3>'+nav(rooms)+'<h3>Mehr</h3>'+nav({people:extra.people,calendar:['Alle Termine','calendar']}));
     this.sync(this.q('nav'),nav(personalDock(this.c,this.personal)));
     const title=p==='waste'?'Abfallkalender':p==='home'?(this.c.title||'HEEM'):room?.name||views[p]?.[0]||mainNav[p]?.[0]||extra[p]?.[0];
-    const back=p==='home'||Object.hasOwn(personalDock(this.c,this.personal),p)&&!!mainNav[p]?'':button('go:'+(room?'rooms':'home'),ic('chevron-left'),'round glass','aria-label="Zurück"');
-    this.sync(this.q('header'),back+`<h1 tabindex="-1">${p==='home'&&this.scenic?this.greeting():esc(title)}</h1>`+(p==='home'&&!this.scenic?this.weather():'')+button('spot',ic('magnify'),'glass round','aria-label="Search"')+button('menu',ic('dots-horizontal'),'glass round','aria-label="Darstellung und mehr"'));
+    const back=p==='home'||Object.hasOwn(personalDock(this.c,this.personal),p)&&!!mainNav[p]?'':button('go:'+(room?(this.fromRoom15||'rooms'):'home'),ic('chevron-left'),'round glass','aria-label="Zurück"');
+    this.sync(this.q('header'),back+`<h1 tabindex="-1">${p==='home'&&this.scenic?this.greeting():esc(title)}</h1>`+(p==='home'&&!this.scenic?this.weather():'')+(p==='home'&&!Object.hasOwn(personalDock(this.c,this.personal),'alerts')?button('go:alerts',ic('bell-outline'),'glass round','aria-label="Alerts"'):'')+button('spot',ic('magnify'),'glass round','aria-label="Search"')+button('menu',ic('dots-horizontal'),'glass round','aria-label="Darstellung und mehr"'));
     this.sync(this.q('.vista'),p==='home'&&!this.draft?this.landscape():'');
     this.sync(this.q('.miniBar'),this.miniPlayer());
     this.sync(this.q('.content'),(this.h.connected===false?'<p class="banner">Offline · Letzte bekannte Werte</p>':'')+this.body());
     for(const node of ['main','nav','aside'])translateUI(this.q(node),this.lang);
-    this.refreshBubbleRoom();
     this.mount();
   }
 }

@@ -506,7 +506,7 @@ const hass = {
 
   // RC4. Resolve only configured destinations and visible search results.
   const plus=vm.runInNewContext('({dockFor,findThings,matchesCard,screenSize})',context);
-  assert.deepEqual(Object.keys(plus.dockFor({})),['home','rooms','waste','more']);
+  assert.deepEqual(Object.keys(plus.dockFor({})),['home','rooms','waste','more','alerts']);
   assert.deepEqual(Object.keys(plus.dockFor({dock0:'garage2',dock1:'garage2',dock2:'',dock4:'bogus'})),['garage2','more']);
   assert.deepEqual([395,800,1440].map(plus.screenSize),['phone','tablet','desktop']);
   const isolated={...current,user:{is_admin:false}};
@@ -582,7 +582,7 @@ const hass = {
   assert.equal(tablet.quietHours(4,clockProfile,false),true);
   assert.equal(tablet.quietHours(7,clockProfile,true),false);
   assert.equal(tablet.quietHours(13,{},true),true);
-  assert.deepEqual(Object.keys(tablet.personalDock({},{shortcut0:'garage2',shortcut2:'hide'})),['garage2','rooms','more']);
+  assert.deepEqual(Object.keys(tablet.personalDock({},{shortcut0:'garage2',shortcut2:'hide'})),['garage2','rooms','more','alerts']);
   assert.ok(tablet.personalDock({},{shortcut0:'view_deleted'}).home);
 
   const premium=vm.runInNewContext('({wattsOf,serviceDistance,temperatureStep})',context);
@@ -604,32 +604,16 @@ const hass = {
   const bh={states:{...lightStates,'cover.shade':{state:'open',attributes:{device_class:'blind'}},'binary_sensor.window':{state:'on',attributes:{device_class:'window'}},'media_player.tv':{state:'playing',attributes:{}}},config:{unit_system:{temperature:'°C'}}};
   const bp=Object.assign(Object.create(panel.prototype),{page:'rooms',c:{},lang:'en',h:bh,shell:{dataset:{style:'bubble'}},m:{rooms:[bubbleRoom],names:bubbleRoom.entities,openings:['binary_sensor.window'],alarms:[],doors:[],lights:['light.a'],calendars:{},climate:[]},pending:new Set()});
   const grid=bp.floorCards();
-  assert.match(grid,/bubbleRoom:0/);
+  assert.match(grid,/go:r0/);
   assert.match(grid,/Room &amp; &lt;test&gt;/);
   assert.doesNotMatch(grid,/countBar compact/);
   for(const key of ['lit','open','alert','media'])assert.ok(grid.includes('data-room-state="'+key+'"'),key);
   assert.match(bp.body(),/count:home:lights/);
   assert.match(bp.summary(),/count:home:covers/);
-  assert.match(bp.bubbleSheetContent(0),/go:r0/);
-  assert.match(bp.bubbleSheetContent(0),/toggle:light.a/);
   bp.c.counts_grid=true;
   assert.match(bp.floorCards(),/countBar compact/);
   bp.c.counts_home=false;
   assert.doesNotMatch(bp.body(),/count:home:/);
-  bp.c.bubble_sheets=false;
-  bp.go=k=>bp.page=k;
-  bp.openBubbleRoom(0);
-  assert.equal(bp.page,'r0');
-  bp.shell.dataset.style='classic';
-  assert.match(bp.floorCards(),/go:r0/);
-  assert.doesNotMatch(bp.floorCards(),/bubbleRoom:/);
-  bp.shell.dataset.style='bubble';
-  bp.bubbleRoom=bubbleRoom;
-  bp.dialog={open:true,classList:{contains:()=>true},close(){this.open=false}};
-  bp.m.rooms=[];
-  bp.refreshBubbleRoom();
-  assert.equal(bp.dialog.open,false);
-
   const grouped=Object.assign(Object.create(panel.prototype),{h:bh,m:{...bp.m,rooms:[bubbleRoom],watch:Object.keys(bubbleRoom.entities)},c:{},lang:'en',shell:{dataset:{style:'bubble'}},page:'r0',dialog:{open:false},pending:new Set()});
   const sentRoom=[];
   grouped.send=(...args)=>sentRoom.push(args);
@@ -638,7 +622,7 @@ const hass = {
   bh.states['climate.radiator']={state:'heat',attributes:{temperature:20,target_temp_step:0.5,supported_features:1}};
   bubbleRoom.entities['climate.radiator']='Radiator';
   grouped.m.watch.push('climate.radiator');
-  for(const html of [grouped.bubbleSheetContent(0),grouped.body()]){
+  for(const html of [grouped.body()]){
     assert.deepEqual(Array.from(html.matchAll(/data-category="(\w+)"/g),x=>x[1]),['security','heating','lights','media']);
     assert.match(html,/roomCmd:cover.shade:stop_cover/);
     assert.doesNotMatch(html,/roomCmd:media_player.tv:media_next_track/);
@@ -658,12 +642,12 @@ const hass = {
   await grouped.roomCommand('cover.shade','open_cover');
   assert.equal(sentRoom.length,4);
   grouped.dialog={open:true,classList:{contains:k=>k==='bubbleSheet'}};
-  grouped.bubbleRoom=bubbleRoom;
+  // Room commands are rejected outside an active full-page room.
   await grouped.roomCommand('cover.shade','close_cover');
-  assert.equal(sentRoom.length,5);
+  assert.equal(sentRoom.length,4);
   bh.connected=false;
   await grouped.roomCommand('cover.shade','open_cover');
-  assert.equal(sentRoom.length,5);
+  assert.equal(sentRoom.length,4);
   const fourIds=['camera.porch','camera.patio','camera.garden','camera.yard'];
   const cams=Object.assign(Object.create(panel.prototype),{c:{camera_view:'live'},personal:{},localLayout:()=>({}),desired:new Map(),h:{states:{}},m:{cameras:{}}});
   for(const id of fourIds){cams.m.cameras[id]=id;cams.h.states[id]={state:'idle',attributes:{}}}
@@ -831,5 +815,71 @@ const hass = {
   assert.equal(ui14.flowControls(local14)[0],'light.a');
   ui14.shell.dataset.style='bubble';
   assert.match(ui14.floorCards(),/toggle:switch.b/);
+  // RC15 uses a separate ordinary HA automation per recipient and sensor.
+  const a15=vm.runInNewContext('({rules15,key15,phones15,build15,read15,endpoint15})',context);
+  const phone='mobile_app_pixel',other='mobile_app_ipad',sid='binary_sensor.porch';
+  const options15={from:'off',to:'on',delay:90,quiet:true,start:'22:30',end:'06:00'};
+  const key15=a15.key15(phone,sid),rule15=a15.build15(phone,sid,options15);
+  assert.notEqual(key15,a15.key15(other,sid));
+  assert.notEqual(key15,a15.key15(phone,'sensor.porch'));
+  assert.equal(rule15.actions[0].action,'notify.mobile_app_pixel');
+  assert.equal(rule15.triggers[0].for.seconds,90);
+  assert.equal(rule15.triggers[0].to,null);
+  assert.equal(rule15.conditions[1].conditions[0].before,'06:00:00');
+  const instant15=a15.build15(phone,sid,{...options15,delay:0,quiet:false});
+  assert.equal(instant15.conditions.length,1);
+  assert.ok(!instant15.triggers[0].for);
+  for(const opt of [{from:'{{ malicious }}'},{to:'off'},{delay:-1},{delay:1.2},{delay:86401},{start:'06:00'}])assert.throws(()=>a15.build15(phone,sid,{...options15,...opt}));
+  assert.throws(()=>a15.build15('notify.notify',sid,options15));
+  assert.throws(()=>a15.build15(phone,'light.kitchen',options15));
+  const remote15={},writes15=[],services15=[];
+  const h15={connected:true,user:{is_admin:true,id:'a'},states:{[sid]:state(sid,'off')},services:{notify:{mobile_app_pixel:{},mobile_app_ipad:{},notify:{}}},
+    async callApi(method,path,rule){
+      const id=path.split('/').pop();
+      if(method==='GET'){if(!remote15[id])throw {status_code:404};return structuredClone(remote15[id])}
+      assert.equal(method,'POST');writes15.push(id);
+      remote15[id]={id,...structuredClone(rule)};
+      this.states['automation.'+id]=state('automation.'+id,'on',{id});
+    },async callService(d,k,data){
+      assert.equal(d,'automation');services15.push([k,data.entity_id]);
+      this.states[data.entity_id].state=k==='turn_on'?'on':'off';
+    }};
+  const vals={...options15},error15={};
+  const form15={isConnected:true,querySelectorAll:()=>[],querySelector(k){
+    if(k==='.deviceError')return error15;
+    const value=vals[k.split('"')[1]];return {value,valueAsNumber:value,checked:value};
+  }};
+  const p15=Object.assign(Object.create(panel.prototype),{h:h15,localKey:'sample',phone15:phone,dialog:{open:true,close(){this.open=false}},
+    toast(t){this.last=t},paint(){},q(k){return k==='.alertForm'&&this.dialog.open?form15:null}});
+  const edit15=p15.edit15={id:sid,phone,original:null,key:'sample'};
+  await p15.changeAlert(edit15);
+  assert.deepEqual(writes15,[key15]);
+  assert.equal(a15.rules15(h15,phone).get(sid).state,'on');
+  assert.equal(a15.rules15(h15,other).size,0);
+  assert.match(p15.alertsPage(),/aria-checked="true"/);
+  await p15.changeAlert(edit15,'on');
+  assert.equal(services15[0][0],'turn_off');
+  await p15.changeAlert(edit15,'off');
+  assert.equal(services15[1][0],'turn_on');
+  p15.dialog.open=true;
+  await p15.changeAlert(edit15);
+  assert.match(error15.textContent,/changed/);
+  const before15=await a15.read15(h15,phone,sid);
+  vals.delay=300;
+  await p15.changeAlert(p15.edit15={...edit15,original:before15});
+  assert.equal(remote15[key15].triggers[0].for.seconds,300);
+  remote15[key15].actions.push({action:'light.turn_on'});
+  await assert.rejects(a15.read15(h15,phone,sid),/outside HEEM/);
+  await p15.changeAlert(edit15,'on');
+  assert.equal(services15.length,2);
+  h15.user.is_admin=false;
+  await p15.changeAlert(edit15,'on');assert.equal(services15.length,2);
+  assert.match(p15.alertsPage(),/administrator/);
+  assert.equal(writes15.length,2);
+  for(const style of ['classic','bubble','glass','flow']){
+    grouped.shell.dataset.style=style;
+    assert.match(grouped.floorCards(),/go:r0/);
+    assert.doesNotMatch(grouped.floorCards(),/bubbleRoom:/);
+  }
   console.log('HEEM checks passed');
 })().catch(err=>{console.error(err);process.exitCode=1});
